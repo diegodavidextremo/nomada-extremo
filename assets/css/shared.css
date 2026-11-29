@@ -120,6 +120,10 @@ body.actividades-page .ficha .ficha-img img{width:100%!important;height:auto!imp
 }
 #filtros-actividades .filter-panel { margin-top: 0; }
 .actividades-page #top-fichas { padding-block: clamp(24px, 4vw, 52px); }
+#resultados-actividades { padding-block: 1rem 2rem; }
+#resultados-actividades[hidden],
+#resultados-actividades .fichas-grid[hidden] { display: none !important; }
+#resultados-actividades .fichas-grid { margin-top: 0; }
 #top-fichas .titulo { margin: 0 0 1rem; }
 #top-fichas .editorial-top-content .editorial-top-facts {
   display: flex;

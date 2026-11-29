@@ -3,7 +3,15 @@
   'use strict';
   const panel=document.querySelector('.activities-filter-section .filter-panel');
   const cards=[...document.querySelectorAll('.ficha')];
-  if(!panel||!cards.length)return;
+  const results = document.getElementById('resultados-actividades');
+  if(!panel||!results||!cards.length)return;
+  const resultGrid = results.querySelector('.fichas-grid');
+  const positions = new Map(cards.map(card => {
+    const marker = document.createComment('catalog card position');
+    card.before(marker);
+    return [card, marker];
+  }));
+  const sections = new Set(cards.map(card => card.closest('section')).filter(Boolean));
   const norm=v=>String(v||'').toLocaleLowerCase('es-ES').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
   const dimNames={zona:'zona',medio:'medio',nivel:'nivel',tipo:'tipo',duracion:'duracion',grabacion:'grabacion',temporada:'temporada',validacion:'validacion'};
   const sectionMap={montana:['montaña','montaña','otoño-invierno'],vertical:['cuerda','vertical','otoño-invierno'],mar:['mar','agua','primavera-verano'],buceo:['mar','agua','todo el año'],aire:['aire','aire','todo el año'],barrancos:['río','agua','primavera-verano'],btt:['rueda','btt','otoño-invierno'],foil:['mar','agua','primavera-verano'],multiaventura:['montaña','multiaventura','todo el año']};
@@ -37,24 +45,40 @@
   const empty=document.createElement('div');empty.className='activity-filter-empty';empty.hidden=true;empty.setAttribute('role','status');empty.textContent='No hay actividades que coincidan con esta combinación. Prueba a limpiar algún filtro.';
   const featured = document.querySelector('#top-fichas');
   const familyNav = document.querySelector('.catalog-navigation');
-  featured?.before(empty);
+  results.append(empty);
   const hasFilters = () => Boolean(query || [...selected.values()].some(values => values.size));
   const matches=(card,key,values)=>!values.size||[...values].some(v=>norm(card.dataset[key]).split(',').some(item=>item.includes(v)||v.includes(item)));
   const translate=source=>window.noextTranslate?.(source)||source;
   function updateLabels(){tools.querySelector('.activity-filter-clear').textContent=translate('Limpiar filtros');tools.querySelector('.activity-filter-clear').hidden=!hasFilters();tools.querySelector('.activity-filter-count').textContent=visibleCount+' '+translate(visibleCount===1?'propuesta encontrada':'propuestas encontradas');empty.textContent=translate('No hay actividades que coincidan con esta combinación. Prueba a limpiar algún filtro.');}
   let visibleCount=cards.length;
   const selectedMatches=card=>[...selected].every(([k,v])=>matches(card,k,v))&&(!query||norm(card.dataset.search+' '+card.textContent).includes(query));
-  function apply(){saveFilters();visibleCount=0;cards.forEach(card=>{const show=selectedMatches(card);if(show){card.hidden=false;card.classList.remove('filtering-out');card.classList.add('filtering-in');window.setTimeout(()=>card.classList.remove('filtering-in'),260);visibleCount++;}else{card.classList.remove('filtering-in');card.classList.add('filtering-out');window.setTimeout(()=>{if(card.classList.contains('filtering-out'))card.hidden=true;},190);}});empty.hidden=visibleCount!==0;updateSections();
-    if (featured) featured.hidden = hasFilters();
-    if (familyNav) familyNav.hidden = hasFilters();
+  function apply(){
+    saveFilters();
+    const filtered = hasFilters();
+    visibleCount = 0;
+    for (const card of cards) {
+      const show = !filtered || selectedMatches(card);
+      card.hidden = !show;
+      if (show) visibleCount++;
+      if (filtered && show) {
+        if (resultGrid.children[visibleCount - 1] !== card) {
+          resultGrid.insertBefore(card, resultGrid.children[visibleCount - 1] || null);
+        }
+      } else {
+        const marker = positions.get(card);
+        if (marker.nextSibling !== card) marker.after(card);
+      }
+    }
+    for (const section of sections) section.hidden = filtered;
+    results.hidden = !filtered;
+    resultGrid.hidden = visibleCount === 0;
+    empty.hidden = visibleCount !== 0;
+    if (featured) featured.hidden = filtered;
+    if (familyNav) familyNav.hidden = filtered;
     updateLabels();
   }
   tools.querySelector('button').addEventListener('click',()=>{query='';search.querySelector('input').value='';selected.forEach(s=>s.clear());panel.querySelectorAll('.filter-chip').forEach(c=>{c.classList.remove('is-active');c.setAttribute('aria-pressed','false');});apply();});
   window.addEventListener('noext:languagechange',updateLabels);
-  const sections=[...new Set(cards.map(card=>card.closest('section')).filter(Boolean))];
-  const updateSections=()=>sections.forEach(section=>{section.hidden=!cards.some(card=>card.closest('section')===section&&selectedMatches(card));});
-  panel.addEventListener('click',updateSections);
-  panel.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' ')updateSections();});
   document.querySelectorAll('.catalog-navigation a').forEach(link=>link.addEventListener('click',()=>{document.querySelector('.catalog-navigation details').open=false;}));
   function saveFilters(){
     const url=new URL(location.href);

@@ -37,3 +37,5 @@ body:has(form) form:not(.search-form){border-radius:18px!important;box-shadow:0 
   background: #f1e8dc;
   color: #654623;
 }
+
+.packs-page .packs-hero-cta { margin-top: 1rem; }

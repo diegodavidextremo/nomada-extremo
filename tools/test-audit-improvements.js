@@ -34,6 +34,8 @@ const report={date:'2026-10-25',checks:[],pages:[],errors:[],missing:[],snapshot
  assert(await page.locator('#material-preparacion-home').isVisible());
  report.checks.push('Home: deep link opens all ancestor groups');
  await visit('packs.html');
+ await page.locator('.packs-hero-cta').click();
+ assert.equal(new URL(page.url()).hash, '#packs-brutales');
  const packCards = page.locator('.experience-card');
  assert.equal(await packCards.count(), 12);
  const lastPack = page.locator('#pack-elite-nomada');
@@ -74,6 +76,7 @@ const report={date:'2026-10-25',checks:[],pages:[],errors:[],missing:[],snapshot
  assert.equal(new URL(page.url()).hash, '#filtros-actividades');
  await page.locator('.filter-groups summary').click();await page.locator('.filter-chip').filter({hasText:/^Mar$/}).click();await page.waitForTimeout(350);
  const count=await page.locator('.ficha:visible').count();assert(count>0&&count<33);assert(page.url().includes('f-'));
+ assert.equal(await page.locator('#resultados-actividades .ficha:visible').count(),count);
  assert(!(await page.locator('#top-fichas').isVisible()));
  await page.locator('#kayak-mar .catalog-detail-link').click();
  assert(page.url().endsWith('kayak-mar.html'));
@@ -88,6 +91,8 @@ const report={date:'2026-10-25',checks:[],pages:[],errors:[],missing:[],snapshot
  await page.reload();await page.waitForTimeout(550);assert.equal(await page.locator('.ficha:visible').count(),count);
  await page.locator('.activity-filter-clear').click();await page.waitForTimeout(350);assert.equal(await page.locator('.ficha:visible').count(),33);
  assert(await page.locator('#top-fichas').isVisible());
+ assert.equal(await page.locator('#resultados-actividades .ficha').count(),0);
+ assert.equal(await page.locator('#mar #kayak-mar').count(),1);
  report.checks.push('Catalog: featured cards, filter shortcut, detail navigation and filter restoration');
  for(const file of ['audiovisual.html','grupos.html','transparencia-financiacion.html']){await visit(file);for(const region of await page.locator('.responsive-table,.finance-table-wrap').all()){assert.equal(await region.getAttribute('tabindex'),'0');assert.equal(await region.getAttribute('role'),'region');await region.focus();assert(await region.evaluate(e=>document.activeElement===e));}}
  report.checks.push('Scrollable tables accept keyboard focus');
