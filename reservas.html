@@ -213,11 +213,12 @@ const hints = {
   'Nómada Naturista': 'Solo mayores de edad, consentimiento informado, privacidad reforzada y no fotografías sin autorización expresa.',
   'Aire': 'Las experiencias aéreas quedan sujetas a meteorología, centro colaborador, normativa, peso, edad y validación operativa.'
 };
-function updateReservaDemo() {
+function updateReservaDemo(preferredActivity) {
   const familia = document.getElementById('resFamilia');
   const actividad = document.getElementById('resActividad');
   const list = actividadesPorFamilia[familia.value] || [];
-  actividad.innerHTML = list.map(a => `<option>${a}</option>`).join('');
+  actividad.replaceChildren(...list.map(name => new Option(name, name)));
+  if (list.includes(preferredActivity)) actividad.value = preferredActivity;
   document.getElementById('familyHint').textContent = hints[familia.value] || 'Actividad orientativa sujeta a disponibilidad orientativa, meteorología, nivel y documentación previa.';
   updateSummary();
 }
@@ -234,11 +235,21 @@ function updateSummary() {
   document.getElementById('sumDocs').textContent = actividad.includes('validación') ? 'Ficha + anexo + validación especial' : 'Ficha de participación + anexo si procede';
 }
 document.addEventListener('DOMContentLoaded', () => {
+  const family = document.getElementById('resFamilia');
+  // Keep the lookup keys stable when the visible option labels are translated.
+  for (const option of family.options) option.setAttribute('value', option.text);
+  const requested = new URLSearchParams(location.search).get('actividad');
+  const requestedFamily = Object.keys(actividadesPorFamilia).find(name => actividadesPorFamilia[name].includes(requested));
+  function initializeSelection() {
+    if (requestedFamily) family.value = requestedFamily;
+    updateReservaDemo(requested);
+  }
   ['resFamilia','resActividad','resFecha','resPersonas','resModalidad','resAudiovisual'].forEach(id => {
-    document.getElementById(id)?.addEventListener('change', id === 'resFamilia' ? updateReservaDemo : updateSummary);
+    document.getElementById(id)?.addEventListener('change', id === 'resFamilia' ? () => updateReservaDemo() : updateSummary);
     document.getElementById(id)?.addEventListener('input', updateSummary);
   });
-  updateReservaDemo();
+  document.getElementById('formReserva').addEventListener('reset', () => setTimeout(initializeSelection, 0));
+  initializeSelection();
 });
 </script>
 <script defer src="assets/js/chatbot.js?v=20261109"></script>

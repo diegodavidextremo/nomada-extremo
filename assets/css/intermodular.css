@@ -67,6 +67,16 @@
 .im-chapter .n3-grid p { font-size:.95rem; }
 .im-chapter h3 { margin-top:1.2rem; }
 .im-chapter .n3-grid h3:first-child { margin-top:0; }
+.im-chapter .im-pilot {
+  padding:clamp(1rem, 3vw, 1.65rem);
+  border:1px solid #cdd6d8;
+  border-radius:12px;
+  background:#edf2ed;
+}
+.im-pilot dl { margin:0; }
+.im-pilot dt { color:#173d49; font-weight:700; }
+.im-pilot dd { margin:0.25rem 0 0; }
+.im-pilot dd + dt { margin-top:0.85rem; }
 .im-pullquote { font:clamp(1.8rem,4vw,3rem)/1.2 var(--display); color:var(--color-sea); border-left:3px solid var(--color-sand); padding-left:1.5rem; margin-block:2rem; }
 .im-matrix-controls { display:grid; grid-template-columns:2fr 1fr auto; gap:1rem; align-items:end; margin:1.5rem 0; }
 .im-matrix-controls label { font-size:.8rem; font-weight:500; }
