@@ -231,6 +231,26 @@ body.modal-open { position:static !important; overflow:hidden; touch-action:auto
 .activities-page .activities-filter-section .grouped-filters { margin-top:0 !important; padding:1rem 1.25rem !important; border-radius:16px; box-shadow:none; }
 .activity-filter-tools { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:.6rem; }
 .activity-filter-tools .btn { width:auto !important; padding:.5rem .8rem; letter-spacing:.04em; }
+.catalog-share {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.5rem 1rem;
+  margin:1rem 0;
+}
+.catalog-share .btn { min-height:44px; white-space:normal; }
+.catalog-share label { display:grid; gap:.3rem; min-width:0; flex:1 1 16rem; }
+.catalog-share label[hidden], .catalog-share p:empty { display:none; }
+.catalog-share input { width:100%; min-width:0; padding:.55rem; }
+.catalog-share label, .catalog-share p { color:var(--mar); font-size:.86rem; }
+.actividades-page .ficha .catalog-photo-complete img {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
+}
 .filter-group-grid { gap:1rem; padding-top:1rem; }
 .filter-chip { min-height:40px; padding:.5rem .75rem; }
 .inline-whatsapp { display:inline-block; vertical-align:middle; margin-right:.5rem; border-radius:50%; }

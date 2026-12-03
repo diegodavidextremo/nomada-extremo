@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   let count=0;document.querySelectorAll('[data-pack-category]').forEach(card=>{card.hidden=button.dataset.packFilter!=='Todos'&&card.dataset.packCategory!==button.dataset.packFilter;if(!card.hidden)count++;});
   document.getElementById('pack-results').textContent=count+' '+(window.noextTranslate?.('propuestas')||'propuestas');
  }));
+ setupPackComparison(document.querySelector('#packs-brutales .experience-grid'));
  const config=document.getElementById('configurador');
  if(config){
   const summary=document.createElement('p');summary.className='experience-selection';summary.setAttribute('aria-live','polite');
@@ -34,3 +35,80 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(document.getElementById('material-marcas-pro'))document.querySelectorAll('.material-grid .material-card').forEach((card,index)=>{const glyph=document.createElement('span');glyph.className='experience-material-icon';glyph.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+materialIcons[index%materialIcons.length]+'</svg>';card.prepend(glyph);});
  const selected=new URLSearchParams(location.search).get('experiencia');if(selected){const textarea=document.querySelector('form textarea');if(textarea&&!textarea.value)textarea.value='Me interesa: '+selected+'.';}
 });
+
+function setupPackComparison(grid) {
+ if (!grid || !window.noextOpenModal) return;
+ const cards = [...grid.querySelectorAll('.experience-card[data-pack-category]')];
+ const selected = new Set();
+ const buttons = new Map();
+ const tr = source => window.noextTranslate?.(source) || source;
+ const title = card => card.querySelector('h3').textContent.trim();
+ const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+ const tools = document.createElement('div');
+ tools.className = 'pack-compare-tools';
+ tools.setAttribute('data-no-translate', '');
+ tools.hidden = true;
+ tools.innerHTML = '<p role="status"></p><button class="btn btn-mar" type="button" data-pack-compare-open></button><button class="btn btn-outline" type="button" data-pack-compare-clear></button>';
+ grid.before(tools);
+ const open = tools.querySelector('[data-pack-compare-open]');
+ const clear = tools.querySelector('[data-pack-compare-clear]');
+
+ function update() {
+  tools.hidden = selected.size === 0;
+  tools.querySelector('p').textContent = selected.size === 1
+   ? tr('Selecciona otro pack para comparar.')
+   : [...selected].map(title).join(' · ');
+  open.textContent = tr('Ver comparación');
+  open.disabled = selected.size < 2;
+  clear.textContent = tr('Limpiar selección');
+  for (const [card, button] of buttons) {
+   const active = selected.has(card);
+   button.textContent = tr(active ? 'Quitar de comparación' : 'Comparar');
+   button.setAttribute('aria-pressed', String(active));
+   button.setAttribute('aria-label', button.textContent + ' · ' + title(card));
+   button.disabled = !active && selected.size === 2;
+  }
+ }
+
+ function showComparison() {
+  if (selected.size !== 2) return;
+  const packs = [...selected];
+  const text = (card, selector) => card.querySelector(selector).textContent.trim();
+  const rows = [
+   ['Duración', card => text(card, '.experience-card__meta span:first-child')],
+   ['Nivel', card => text(card, '.experience-card__meta span:last-child')],
+   ['Disciplinas', card => text(card, '.experience-card__combo')],
+   ['Requisitos', card => text(card, 'details p')],
+   ['Precio orientativo', card => [...card.querySelectorAll('.experience-card__footer strong, .experience-card__footer small:last-child')].map(node => node.textContent.trim()).join(' · ')]
+  ];
+  const headers = packs.map(card => '<th scope="col">' + escape(title(card)) + '</th>').join('');
+  const body = rows.map(([label, value]) => '<tr><th scope="row">' + escape(tr(label)) + '</th>' +
+    packs.map(card => '<td>' + escape(value(card)) + '</td>').join('') + '</tr>').join('');
+  window.noextOpenModal(escape(tr('Comparar packs')), '<table class="activity-comparison pack-comparison" data-no-translate><thead><tr><td></td>' +
+   headers + '</tr></thead><tbody>' + body + '</tbody></table>');
+ }
+
+ for (const card of cards) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'activity-compare-toggle';
+  button.setAttribute('data-no-translate', '');
+  buttons.set(card, button);
+  card.querySelector('.experience-card__content').append(button);
+  button.addEventListener('click', () => {
+   if (selected.has(card)) selected.delete(card);
+   else selected.add(card);
+   update();
+   if (selected.size === 2) showComparison();
+  });
+ }
+ open.addEventListener('click', showComparison);
+ clear.addEventListener('click', () => {
+  const focusCard = [...selected].find(card => !card.hidden) || cards.find(card => !card.hidden);
+  selected.clear();
+  update();
+  buttons.get(focusCard)?.focus();
+ });
+ window.addEventListener('noext:languagechange', update);
+ update();
+}

@@ -46,9 +46,40 @@
   const featured = document.querySelector('#top-fichas');
   const familyNav = document.querySelector('.catalog-navigation');
   results.append(empty);
+  const share = document.createElement('div');
+  share.className = 'catalog-share';
+  share.setAttribute('data-no-translate', '');
+  share.innerHTML = '<button class="btn btn-outline" type="button"></button><label hidden><span></span><input type="url" readonly></label><p role="status"></p>';
+  results.prepend(share);
+  const shareButton = share.querySelector('button');
+  const shareFallback = share.querySelector('label');
+  const shareInput = share.querySelector('input');
+  const shareStatus = share.querySelector('[role="status"]');
+  let shareMessage = '';
   const hasFilters = () => Boolean(query || [...selected.values()].some(values => values.size));
   const matches=(card,key,values)=>!values.size||[...values].some(v=>norm(card.dataset[key]).split(',').some(item=>item.includes(v)||v.includes(item)));
   const translate=source=>window.noextTranslate?.(source)||source;
+  function updateShareLabels(){
+    shareButton.textContent = translate('Copiar enlace a estos resultados');
+    shareFallback.querySelector('span').textContent = translate('Enlace a los resultados');
+    shareStatus.textContent = shareMessage ? translate(shareMessage) : '';
+  }
+  shareButton.addEventListener('click', async () => {
+    const url = new URL(location.href);
+    url.hash = '';
+    try {
+      await navigator.clipboard.writeText(url.href);
+      shareFallback.hidden = true;
+      shareMessage = 'Enlace copiado';
+    } catch {
+      shareInput.value = url.href;
+      shareFallback.hidden = false;
+      shareMessage = 'Selecciona y copia el enlace.';
+      shareInput.focus();
+      shareInput.select();
+    }
+    updateShareLabels();
+  });
   function updateLabels(){tools.querySelector('.activity-filter-clear').textContent=translate('Limpiar filtros');tools.querySelector('.activity-filter-clear').hidden=!hasFilters();tools.querySelector('.activity-filter-count').textContent=visibleCount+' '+translate(visibleCount===1?'propuesta encontrada':'propuestas encontradas');empty.textContent=translate('No hay actividades que coincidan con esta combinación. Prueba a limpiar algún filtro.');}
   let visibleCount=cards.length;
   const selectedMatches=card=>[...selected].every(([k,v])=>matches(card,k,v))&&(!query||norm(card.dataset.search+' '+card.textContent).includes(query));
@@ -75,10 +106,14 @@
     empty.hidden = visibleCount !== 0;
     if (featured) featured.hidden = filtered;
     if (familyNav) familyNav.hidden = filtered;
+    shareFallback.hidden = true;
+    shareMessage = '';
+    updateShareLabels();
     updateLabels();
   }
   tools.querySelector('button').addEventListener('click',()=>{query='';search.querySelector('input').value='';selected.forEach(s=>s.clear());panel.querySelectorAll('.filter-chip').forEach(c=>{c.classList.remove('is-active');c.setAttribute('aria-pressed','false');});apply();});
   window.addEventListener('noext:languagechange',updateLabels);
+  window.addEventListener('noext:languagechange',updateShareLabels);
   document.querySelectorAll('.catalog-navigation a').forEach(link=>link.addEventListener('click',()=>{document.querySelector('.catalog-navigation details').open=false;}));
   function saveFilters(){
     const url=new URL(location.href);
