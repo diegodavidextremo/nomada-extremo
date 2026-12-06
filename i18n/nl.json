@@ -103,6 +103,10 @@
     }
   },
   "strings": {
+    "La ficha está en español y se puede imprimir en una página A4.": "Het werkblad is in het Spaans en past op één A4-pagina.",
+    "Descargar ficha de campo (PDF)": "Download het veldwerkblad (PDF)",
+    "Vista previa de la ficha de campo de Cabo Cope": "Voorbeeld van het veldwerkblad van Cabo Cope",
+    "Ver y descargar la ficha de campo": "Bekijk en download het veldwerkblad",
     "Disciplinas": "Disciplines",
     "Simular solicitud de kayak": "Simuleer een kajakaanvraag",
     "Simular solicitud de BTT": "Simuleer een mountainbikeaanvraag",

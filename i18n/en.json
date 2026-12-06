@@ -103,6 +103,10 @@
     }
   },
   "strings": {
+    "La ficha está en español y se puede imprimir en una página A4.": "The worksheet is in Spanish and prints on one A4 page.",
+    "Descargar ficha de campo (PDF)": "Download the field worksheet (PDF)",
+    "Vista previa de la ficha de campo de Cabo Cope": "Preview of the Cabo Cope field worksheet",
+    "Ver y descargar la ficha de campo": "View and download the field worksheet",
     "Disciplinas": "Activities",
     "Simular solicitud de kayak": "Try the kayaking request demo",
     "Simular solicitud de BTT": "Try the mountain biking request demo",

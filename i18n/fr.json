@@ -103,6 +103,10 @@
     }
   },
   "strings": {
+    "La ficha está en español y se puede imprimir en una página A4.": "La fiche est en espagnol et s’imprime sur une page A4.",
+    "Descargar ficha de campo (PDF)": "Télécharger la fiche de terrain (PDF)",
+    "Vista previa de la ficha de campo de Cabo Cope": "Aperçu de la fiche de terrain de Cabo Cope",
+    "Ver y descargar la ficha de campo": "Voir et télécharger la fiche de terrain",
     "Disciplinas": "Disciplines",
     "Simular solicitud de kayak": "Simuler une demande de kayak",
     "Simular solicitud de BTT": "Simuler une demande de VTT",

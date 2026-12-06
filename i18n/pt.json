@@ -27,6 +27,10 @@
     "safety": "Segurança"
   },
   "strings": {
+    "La ficha está en español y se puede imprimir en una página A4.": "A ficha está em espanhol e pode ser impressa numa página A4.",
+    "Descargar ficha de campo (PDF)": "Descarregar a ficha de campo (PDF)",
+    "Vista previa de la ficha de campo de Cabo Cope": "Pré-visualização da ficha de campo de Cabo Cope",
+    "Ver y descargar la ficha de campo": "Ver e descarregar a ficha de campo",
     "Disciplinas": "Disciplinas",
     "Simular solicitud de kayak": "Simular pedido de caiaque",
     "Simular solicitud de BTT": "Simular pedido de BTT",

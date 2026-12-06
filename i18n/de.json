@@ -103,6 +103,10 @@
     }
   },
   "strings": {
+    "La ficha está en español y se puede imprimir en una página A4.": "Das Arbeitsblatt ist auf Spanisch und lässt sich auf einer A4-Seite ausdrucken.",
+    "Descargar ficha de campo (PDF)": "Arbeitsblatt herunterladen (PDF)",
+    "Vista previa de la ficha de campo de Cabo Cope": "Vorschau des Arbeitsblatts zu Cabo Cope",
+    "Ver y descargar la ficha de campo": "Arbeitsblatt ansehen und herunterladen",
     "Disciplinas": "Disziplinen",
     "Simular solicitud de kayak": "Anfrage für eine Kajaktour simulieren",
     "Simular solicitud de BTT": "Anfrage für eine Mountainbike-Tour simulieren",

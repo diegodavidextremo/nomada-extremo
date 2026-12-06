@@ -27,6 +27,10 @@
     "safety": "Sicurezza"
   },
   "strings": {
+    "La ficha está en español y se puede imprimir en una página A4.": "La scheda è in spagnolo e si stampa su una pagina A4.",
+    "Descargar ficha de campo (PDF)": "Scarica la scheda di campo (PDF)",
+    "Vista previa de la ficha de campo de Cabo Cope": "Anteprima della scheda di campo di Cabo Cope",
+    "Ver y descargar la ficha de campo": "Visualizza e scarica la scheda di campo",
     "Disciplinas": "Discipline",
     "Simular solicitud de kayak": "Simula una richiesta di kayak",
     "Simular solicitud de BTT": "Simula una richiesta di mountain bike",

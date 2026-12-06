@@ -77,6 +77,12 @@
 .im-pilot dt { color:#173d49; font-weight:700; }
 .im-pilot dd { margin:0.25rem 0 0; }
 .im-pilot dd + dt { margin-top:0.85rem; }
+.im-chapter .im-pilot { align-items:center; }
+.im-pilot-actions { display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem 1rem; margin-top:1rem; }
+.im-pilot-actions .n3-button { max-width:100%; text-align:center; }
+.im-pilot-preview { margin:0; justify-self:center; width:min(100%, 14rem); }
+.im-pilot-preview img { display:block; width:100%; height:auto; border:1px solid #cdd6d8; border-radius:4px; box-shadow:0 6px 16px #173d491a; }
+.im-pilot-preview figcaption { margin-top:.5rem; font-size:.75rem; line-height:1.55; }
 .im-pullquote { font:clamp(1.8rem,4vw,3rem)/1.2 var(--display); color:var(--color-sea); border-left:3px solid var(--color-sand); padding-left:1.5rem; margin-block:2rem; }
 .im-matrix-controls { display:grid; grid-template-columns:2fr 1fr auto; gap:1rem; align-items:end; margin:1.5rem 0; }
 .im-matrix-controls label { font-size:.8rem; font-weight:500; }
