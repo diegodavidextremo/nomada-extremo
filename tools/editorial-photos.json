@@ -1,0 +1,62 @@
+{
+  "iruela": {
+    "file": "iruela.jpg",
+    "width": 880,
+    "height": 660,
+    "caption": "Castillo de La Iruela y su entorno",
+    "source": "https://commons.wikimedia.org/wiki/File:Parque_Natural_Sierra_de_Cazorla_Castillo_de_La_Iruela.jpg",
+    "author": "Ángel Caminero",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "almadenes": {
+    "file": "almadenes.jpg",
+    "width": 880,
+    "height": 660,
+    "caption": "Cañón de Almadenes",
+    "source": "https://commons.wikimedia.org/wiki/File:Ca%C3%B1%C3%B3nDeAlmadenes.JPG",
+    "author": "Pssia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "siurana": {
+    "file": "siurana.jpg",
+    "width": 960,
+    "height": 720,
+    "caption": "Sector El Pati, Siurana",
+    "source": "https://commons.wikimedia.org/wiki/File:Siurana_secteur_El_Pati.jpg",
+    "author": "Thomas Charbonneau",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "valporquero": {
+    "file": "valporquero.jpg",
+    "width": 960,
+    "height": 640,
+    "caption": "Interior de la Cueva de Valporquero",
+    "source": "https://commons.wikimedia.org/wiki/File:Valporquero_cueva_01_JMM.JPG",
+    "author": "Josemanuel",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  "chorro": {
+    "file": "chorro.jpg",
+    "width": 780,
+    "height": 585,
+    "caption": "Desfiladero de los Gaitanes, entorno de El Chorro",
+    "source": "https://commons.wikimedia.org/w/index.php?oldid=958341233",
+    "author": "MsLids",
+    "license": "CC BY-SA 3.0 ES",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es/"
+  },
+  "ascension": {
+    "file": "ascension.jpg",
+    "width": 780,
+    "height": 520,
+    "caption": "Bloqueador de puño Petzl ASCENSION",
+    "source": "https://commons.wikimedia.org/wiki/File:Petzl_Ascension_handled_ascender.jpg",
+    "author": "mjtmail (tiggy)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  }
+}

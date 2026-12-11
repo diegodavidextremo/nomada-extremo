@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Barranquismo",
+    "key": "barranquismo",
+    "image": "barranquismo-acuatico",
+    "description": "Qué cambia entre un barranco seco y uno acuático, y tres destinos para comparar.",
+    "gearIntro": "En un barranco seco importan la movilidad, el roce y el descenso en terreno irregular. En uno acuático se suman el frío, el caudal y la posibilidad de tener que nadar. El barranco, el tiempo y el equipo que guía determinan qué material hace falta.",
+    "gear": [
+      ["Casco de montaña", "Protege frente a golpes contra la roca y caída de objetos. Debe ajustarse bien y mantenerse estable. BOREO es un modelo de referencia de Petzl.", "https://www.petzl.com/ES/es/Sport/product-set/Descenso-de-barrancos"],
+      ["Arnés de barrancos", "Su punto de anclaje y la protección del asiento responden al desgaste habitual en toboganes y roca. Para grupos, Petzl muestra el CANYON CLUB.", "https://www.petzl.com/ES/es/Sport/product-set/Descenso-de-barrancos"],
+      ["Descensor de barrancos", "Permite gestionar el descenso por cuerda. PIRANA CLUB es un ejemplo específico de barrancos. La compatibilidad con la cuerda y el uso se comprueban en su ficha.", "https://www.petzl.com/ES/es/Sport/product-set/Descenso-de-barrancos"],
+      ["Cabos y conectores", "Sirven para las conexiones previstas en el sistema del barranco. Un cabo de barrancos y un set de vía ferrata tienen funciones y requisitos distintos.", "https://www.petzl.com/ES/es/Sport/product-set/Descenso-de-barrancos"],
+      ["Cuerda semiestática y bolsa de cuerda", "Son material colectivo. La ficha de la cuerda indica la disciplina, el diámetro, la compatibilidad y las limitaciones. La bolsa ayuda a organizarla y evacuar agua."],
+      ["Neopreno y calzado", "El neopreno ayuda a conservar el calor en agua. El calzado específico protege los pies y mejora el agarre. El espesor y la ropa adicional dependen de la temperatura y la exposición."],
+      ["Mochila y bidón estanco", "La mochila debe evacuar agua con facilidad. El bidón ayuda a proteger el material sensible, como una muda seca o el botiquín colectivo."],
+      ["Material colectivo y de emergencia", "El equipo responsable valora protección térmica extra, comunicación, botiquín y material de ayuda o rescate según el recorrido."]
+    ],
+    "questions": ["¿Es seco, acuático o depende de las lluvias recientes?", "¿Qué entrega el centro y qué tengo que llevar?", "¿Hay alternativas a saltos o pasos en agua? ¿Qué condiciones obligan a cancelar?"],
+    "placesIntro": "Tres descensos con personalidades distintas. En un barranco, la dificultad del día depende de la cuenca, el caudal, el frío y el grupo. La selección combina dos recorridos acuáticos y uno seco.",
+    "places": [
+      ["Formiga", "Sierra de Guara, Huesca", "Acuático", "Cauce encajado, con pozas, rápeles y tramos de nado.", "Consultar las condiciones del parque, el caudal y la exposición al frío.", "https://www.rednaturaldearagon.com/que-normativa-debo-seguir-para-el-descenso-de-barrancos-en-guara/", "https://barranquismosierraguara.com/actividad/barranquismo-nivel-intermedio-para-todos-los-publicos/"],
+      ["Río Verde", "Otívar, Granada", "Acuático", "Descenso de pozas y cascadas en las Sierras de Tejeda, Almijara y Alhama.", "Consultar el tramo concreto, la regulación y las condiciones de acceso.", "https://red.montanaregulada.org/area/barranco-rio-verde", "https://www.guiarepsol.com/es/viajar/vamos-de-excursion/barranquismo-en-rio-verde-otivar-granada/"],
+      ["Barranco Seco", "Castril, Granada", "Habitualmente seco · V3 A1 III según la ficha provincial", "Descenso lineal y técnico en la Sierra de Castril, con equipamiento parcial.", "Comprobar autorización, estado de las instalaciones y caudal tras lluvias o deshielo.", "https://exploregranada.es/actividades/barranco-seco/"]
+    ]
+  },
+  {
+    "name": "Escalada",
+    "key": "escalada",
+    "image": "escalada-deportiva",
+    "description": "Equipo de escalada deportiva y tres escuelas de roca para perfiles distintos.",
+    "gearIntro": "Esta guía se centra en escalada deportiva con cuerda. El búlder tiene una protección distinta y las vías de varios largos requieren organización y formación específicas. Para una primera sesión, un rocódromo o una jornada guiada permite aprender qué material aporta el centro.",
+    "gear": [
+      ["Arnés de escalada", "Reparte la carga y ofrece los puntos de conexión que define su fabricante. Prima un ajuste cómodo y estable sobre la cantidad de portamateriales."],
+      ["Casco", "En roca ayuda ante golpes y caída de piedras o material. Comprueba el ajuste, la estabilidad y el estado de la carcasa."],
+      ["Pies de gato", "Acercan el pie al apoyo y mejoran la precisión. Para empezar conviene un calzado que puedas llevar durante la sesión sin dolor."],
+      ["Cuerda dinámica", "Está diseñada para absorber energía en una caída. Su longitud debe corresponder al itinerario y su diámetro al asegurador aprobado para esa cuerda."],
+      ["Asegurador y mosquetón de seguridad", "Petzl GRIGRI es un ejemplo de bloqueo asistido. La asistencia del aparato complementa el control de la mano de frenado y requiere práctica supervisada.", "https://www.petzl.com/es/es/operadores/productos/aseguradores-con-bloqueo-asistido/grigri/GRIGRI_OPE_a2mw0000002a0uIAAQ.html"],
+      ["Cintas exprés", "Conectan la cuerda con los seguros equipados. La cantidad depende de la vía y forma parte de la preparación de quien lidera."],
+      ["Magnesera y cepillo", "El magnesio absorbe humedad de las manos. El cepillo sirve para limpiar pequeños restos cuando el sector lo permite."],
+      ["Material de aproximación", "Calzado para llegar al pie de vía, agua, abrigo y protección solar. Lo que importa durante la espera puede ser distinto de lo que usas en la pared."]
+    ],
+    "questions": ["¿Escalada en rocódromo o roca? ¿En polea o de primero?", "¿Quién aporta la cuerda, las cintas y el asegurador?", "¿Qué longitud de vía tiene el sector y qué limitaciones de acceso rigen allí?"],
+    "placesIntro": "Tres escuelas de referencia con estilos diferentes. Consulta la reseña del sector y elige una vía por estilo, grado, longitud y acceso, además de por el nombre de la zona.",
+    "places": [
+      ["Siurana", "Cornudella de Montsant, Tarragona", "Escalada deportiva en caliza", "Muros, placas y repertorio de vías exigentes en sectores distintos.", "Comprobar grado, cantidad de seguros, longitud de cuerda y restricciones del sector.", "https://www.turismepriorat.org/ca/escalada-siurana", "https://www.turismepriorat.org/es/comarca/municipios/siurana", "siurana"],
+      ["Rodellar", "Sierra de Guara, Huesca", "Deportiva en caliza, con desplomes", "Bóvedas y chorreras con una oferta especialmente amplia de grados altos.", "Comprobar si el sector encaja con tu nivel y consultar límites vigentes del parque.", "https://guara.org/entorno/escalada-y-vias-ferratas/via-rodellar/"],
+      ["El Chorro", "Desfiladero de los Gaitanes, Málaga", "Escuela de roca con itinerarios deportivos y de pared", "Paredes de dimensiones muy diferentes. Una vía de varios largos tiene exigencias distintas de una deportiva de un largo.", "Elegir sector con reseña específica y comprobar accesos, posibles cierres y tiempos de vuelta.", "https://static.malaga.es/malaga/subidas/archivos/9/5/arc_396359.pdf#page=147", "https://commons.wikimedia.org/wiki/Category:Climbing_in_El_Chorro", "chorro"]
+    ]
+  },
+  {
+    "name": "Espeleología",
+    "key": "espeleologia",
+    "image": "espeleoaventura",
+    "description": "Luz, ropa y equipo subterráneo, con tres cuevas para elegir según el formato de visita.",
+    "gearIntro": "Una cueva turística equipada, una visita de aventura y una exploración vertical son experiencias distintas. La oscuridad, el frío y la humedad condicionan el equipo incluso cuando no hay que usar cuerda.",
+    "gear": [
+      ["Casco con frontal", "El casco protege de golpes en galerías bajas. La luz principal debe permanecer bien sujeta. Para ver modelos, consulta la gama de frontales para deporte de Petzl.", "https://www.petzl.com/ES/es/Sport/Frontales"],
+      ["Luz de respaldo", "Una segunda luz independiente y energía de reserva permiten seguir viendo si el frontal principal se avería. Su autonomía se revisa antes de entrar."],
+      ["Mono, capas y calzado", "Las capas protegen del frío y el mono soporta barro y roces. En función de la visita pueden pedirse botas de goma o calzado cerrado con agarre."],
+      ["Guantes y protección de rodillas", "Protegen del contacto repetido con roca húmeda y barro. Se ajustan al tipo de terreno y a la movilidad que requiere el recorrido."],
+      ["Arnés y cabos de espeleología", "Son parte del equipo vertical para cavidades que lo requieren. La configuración se aprende con personal cualificado en un club o curso."],
+      ["Descensor de espeleología", "Petzl STOP es un ejemplo específico con frenado asistido. La ficha del fabricante recoge límites y compatibilidad, y el aparato requiere formación práctica.", "https://www.petzl.com/INT/es/Sport/Aseguradores--descensores"],
+      ["Bloqueadores y cuerda", "Los bloqueadores forman parte de un sistema de ascenso. El equipo responsable elige cuerda, conectores y aparatos compatibles con la cavidad.", "", "ascension"],
+      ["Saca y protección de la cavidad", "La saca resistente permite transportar equipo común. Conviene mantener el recorrido limpio y evitar tocar formaciones o molestar a la fauna."]
+    ],
+    "questions": ["¿Es una visita equipada, de aventura o un recorrido técnico?", "¿Qué frío, agua o tramos estrechos hay?", "¿Qué aporta el centro y con quién se revisa la previsión antes de salir?"],
+    "placesIntro": "Tres cuevas donde comparar formatos concretos de visita. La sala iluminada, la galería sin equipamiento turístico y el curso de agua piden preparaciones diferentes.",
+    "places": [
+      ["Cueva de Valporquero", "Vegacervera, León", "Visitas turísticas y Curso de Aguas", "Grandes salas, galerías y un recorrido acuático diferenciado ofrecido a través de empresas.", "Elegir el formato y consultar temporada, reserva y estado del Curso de Aguas.", "https://www.cuevadevalporquero.es/la_cueva/", "https://commons.wikimedia.org/wiki/Category:Cueva_de_Valporquero", "valporquero"],
+      ["Cueva del Puerto", "Calasparra, Murcia", "Visita equipada y espeleoturismo", "El centro ofrece una visita de pasarela y otra de aventura en galerías sin la infraestructura turística habitual.", "Confirmar recorrido, exigencia física, tamaño del grupo y material entregado.", "https://cuevadelpuerto.es/tarifas/"],
+      ["El Soplao", "Cantabria", "Visita turística y visita de aventura", "Red de galerías con historia minera y formaciones singulares. Tiene varias modalidades de visita.", "Ver qué modalidad incluye la reserva y revisar edad, ropa y calzado en la información oficial.", "https://www.elsoplao.es/es/informacion-visita/preguntas-frecuentes", "https://www.elsoplao.es/"]
+    ]
+  },
+  {
+    "name": "Vía ferrata",
+    "key": "via-ferrata",
+    "image": "via-ferrata",
+    "description": "Qué aporta cada pieza del equipo y cómo comparar tres vías K2 y K3.",
+    "gearIntro": "Una vía ferrata es un itinerario equipado. La dificultad se nota en la continuidad, la verticalidad, el agarre, los puentes y la exposición. El material personal forma un sistema y conviene aprender a usarlo en una primera salida supervisada.",
+    "gear": [
+      ["Set de vía ferrata con absorbedor", "Es el elemento específico de la actividad. Sus brazos y conectores se diseñan para el cable de la vía. La ficha indica el rango de masa admitido y cuándo debe retirarse. Petzl SCORPIO VERTIGO es un ejemplo.", "https://www.petzl.com/ES/es/Sport/Elementos-de-amarre/SCORPIO-VERTIGO"],
+      ["Arnés", "Conecta a la persona con el equipo. Debe quedar estable y permitir moverse. CORAX es el arnés que Petzl incluye en su kit de referencia.", "https://www.petzl.com/es/es/sport/actividades/v%C3%ADa-ferrata"],
+      ["Casco", "Protege ante golpes y objetos que caen desde arriba. BOREO figura en el kit de Petzl.", "https://www.petzl.com/es/es/sport/actividades/v%C3%ADa-ferrata"],
+      ["Guantes", "Mejoran la comodidad con cable y peldaños. Un ajuste preciso facilita manipular los conectores, sobre todo con humedad."],
+      ["Calzado de aproximación", "La suela y la estabilidad importan al caminar por roca, en peldaños y en el regreso. Conviene contar con el terreno de aproximación y vuelta."],
+      ["Mochila pequeña", "Agua, abrigo, protección solar y frontal. Una mochila bien ceñida facilita los movimientos y evita que moleste en pasos estrechos."],
+      ["Material de apoyo del guía", "Según el recorrido y el grupo, el equipo profesional puede incorporar cuerda y elementos de asistencia. Su disponibilidad y uso dependen de la planificación."]
+    ],
+    "questions": ["¿Cuál es el grado del tramo que haré y cómo es el regreso?", "¿Mi equipo entra en el rango indicado por el fabricante?", "¿Hay cierres, reserva de acceso o condiciones especiales para el día?"],
+    "placesIntro": "Tres ferratas con ambientes muy distintos. El grado sirve como referencia inicial. También conviene comparar la exposición, los puentes, el retorno y las condiciones de cada jornada.",
+    "places": [
+      ["La Mocha", "La Iruela, comarca de Cazorla, Jaén", "K2–K3 según Aventura Cazorla", "Puente tibetano y un tramo superior más exigente en el cono de La Mocha. Fue mi primera vía ferrata en 2.º GMN.", "Confirmar el tramo y el retorno con la ficha local.", "https://www.aventuracazorla.com/via-ferrata-la-mocha/", "", "iruela"],
+      ["Cala del Molí", "Sant Feliu de Guíxols, Girona", "Dos tramos K2 y K3", "Ferrata litoral junto al Mediterráneo, con travesías y puentes sobre el agua.", "Verificar si los tramos están abiertos, la regulación y las condiciones de viento y oleaje.", "https://viaferratacaladelmoli.com/ca/informacions/"],
+      ["El Chorro", "Álora, Málaga", "K3 según la ficha de Juventud de Málaga", "Itinerario aéreo con tramos verticales, puentes y tirolina en el entorno del desfiladero.", "Confirmar el material específico, el acceso y el regreso. La ferrata y la visita al Caminito del Rey tienen condiciones propias.", "https://juventud.malaga.eu/opencms/export/sites/juventud/.content/galerias/ocio/20260425_ALUA-GUIA-VF-EL-CHORRO_-ARDALES.pdf#page=2", "", "chorro"]
+    ]
+  }
+]
