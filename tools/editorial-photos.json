@@ -530,16 +530,6 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
-  "gud-ortofoto": {
-    "file": "gud-ortofoto.webp",
-    "width": 900,
-    "height": 600,
-    "caption": "Vista aérea del entorno de GUD Climbing, en Thader",
-    "source": "https://pnoa.ign.es/web/portal/pnoa-imagen/ortofotos-pnoa-maxima-actualidad",
-    "author": "PNOA · IGN/CNIG",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-  },
   "terreros": {
     "file": "terreros.webp",
     "width": 800,
@@ -549,5 +539,16 @@
     "author": "ice tea",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "kongOka": {
+    "file": "kong-oka.jpg",
+    "width": 330,
+    "height": 330,
+    "caption": "Descensor de barrancos Kong OKA",
+    "source": "https://commons.wikimedia.org/wiki/File:Kong-spa-discesore-oka_03.jpg",
+    "author": "Silvia.politi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "edit": false
   }
 }

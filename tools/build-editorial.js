@@ -25,13 +25,14 @@ function photo(key) {
 }
 
 function gearCard(key, [item, description], index) {
-  const file = `assets/images/editorial/catalogo/${key}-${index + 1}.webp`;
-  const source = key === 'escalada' && index === 4 ? photos.grigri : null;
+  const realDescender = key === 'barranquismo' && index === 2;
+  const source = realDescender ? photos.kongOka : key === 'escalada' && index === 4 ? photos.grigri : null;
+  const file = realDescender ? `assets/images/editorial/${source.file}` : `assets/images/editorial/catalogo/${key}-${index + 1}.webp`;
   const alt = source ? source.caption : `Ilustración de ${item.toLowerCase()}`;
-  const credit = source ? `<figcaption><a href="${esc(source.source)}">${esc(source.author)}</a> · <a href="${esc(source.licenseUrl)}">${esc(source.license)}</a> · fondo editado</figcaption>` : '';
+  const credit = source ? `<figcaption><a href="${esc(source.source)}">${esc(source.author)}</a> · <a href="${esc(source.licenseUrl)}">${esc(source.license)}</a>${source.edit === false ? '' : ' · fondo editado'}</figcaption>` : '';
   return `<article class="editorial-card editorial-gear-card">
     <figure class="editorial-gear-media">
-      <img src="${file}" width="400" height="400" alt="${esc(alt)}" loading="lazy" decoding="async">${credit}
+      <img src="${file}" width="${realDescender ? source.width : 400}" height="${realDescender ? source.height : 400}" alt="${esc(alt)}" loading="lazy" decoding="async">${credit}
     </figure>
     <div class="editorial-card-body"><h3>${esc(item)}</h3><p>${esc(description)}</p></div>
   </article>`;
