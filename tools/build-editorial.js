@@ -10,6 +10,7 @@ const stylesheet = '<link rel="stylesheet" href="assets/css/editorial.css?v=2026
 const article = (type, key) => `articulo-${type}-${key}.html`;
 const esc = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const localImage = (key) => `<img class="editorial-media" src="assets/images/activities-2026/${key}-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">`;
+const thumbnail = (key) => `<img class="editorial-media" src="assets/images/editorial/${key}-384.webp" width="384" height="216" alt="" loading="lazy" decoding="async">`;
 
 function photo(key) {
   const image = photos[key];
@@ -75,7 +76,7 @@ const guideIndex = `<section class="bg-crema editorial-section" id="guias-de-ave
     <p class="editorial-filter-status" id="editorial-filter-status" role="status" hidden></p>
     <div class="editorial-grid" id="editorial-guide-list">
       ${guides.map(({key, name, description, image, gear, places}) => `<article class="editorial-card" data-discipline="${key}" data-search="${esc([name, description, ...gear.flatMap(([item, details]) => [item, details]), ...places.flatMap(([place, region]) => [place, region])].join(' '))}">
-      ${localImage(image)}
+      ${thumbnail(image)}
       <div class="editorial-card-body"><h3>${name}</h3><p>${description}</p><div class="editorial-links"><a href="${article('material', key)}" aria-label="Material de ${name.toLowerCase()}">Ver material</a><a href="${article('destinos', key)}" aria-label="Destinos de ${name.toLowerCase()} en España">Ver destinos</a></div></div>
       </article>`).join('\n      ')}
     </div>
