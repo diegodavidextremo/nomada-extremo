@@ -58,5 +58,25 @@
     "author": "mjtmail (tiggy)",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "escalada": {
+    "file": "escalada.jpg",
+    "width": 780,
+    "height": 585,
+    "caption": "Equipo de escalada deportiva con cuerda, casco, arnés, pies de gato, cintas, asegurador y magnesera",
+    "source": "https://commons.wikimedia.org/wiki/File:Sport_Climbing_Equipment.jpg",
+    "author": "Climber.Ben.Johnson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "cintas": {
+    "file": "cintas.jpg",
+    "width": 780,
+    "height": 1170,
+    "caption": "Cintas exprés de escalada",
+    "source": "https://commons.wikimedia.org/wiki/File:Climbing_quickdraws.jpg",
+    "author": "Alex Indigo",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
   }
 }

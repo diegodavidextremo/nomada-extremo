@@ -89,4 +89,7 @@
 .editorial-article .editorial-photo img { max-height: 24rem; }
 .editorial-card > .editorial-photo { border: 0; border-radius: 0; margin: 0; }
 .editorial-card > .editorial-photo figcaption { font-size: .75rem; background: #f0f4f2; }
-.editorial-card > .editorial-photo img[src$="ascension.jpg"] { object-fit: contain; background: #edf2ef; }
+.editorial-article .editorial-photo img:is([src$="ascension.jpg"], [src$="cintas.jpg"], [src$="editorial/escalada.jpg"]) {
+  object-fit: contain;
+  background: #edf2ef;
+}

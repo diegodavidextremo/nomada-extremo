@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const write = (file, content) => fs.writeFileSync(path.join(root, file), content, 'utf8');
 const origin = 'https://diegodavidextremo.github.io/nomada-extremo/';
-const stylesheet = '<link rel="stylesheet" href="assets/css/editorial.css?v=20261211">';
+const stylesheet = '<link rel="stylesheet" href="assets/css/editorial.css?v=20261211-2">';
 const article = (type, key) => `articulo-${type}-${key}.html`;
 const esc = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const localImage = (key) => `<img class="editorial-media" src="assets/images/activities-2026/${key}-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">`;
@@ -35,7 +35,8 @@ function updateRegion(html, name, content, before) {
 }
 
 function addStylesheet(html) {
-  return html.includes(stylesheet) ? html : html.replace('</head>', `${stylesheet}\n</head>`);
+  const existing = /<link rel="stylesheet" href="assets\/css\/editorial\.css\?v=[^"]+">/;
+  return existing.test(html) ? html.replace(existing, stylesheet) : html.replace('</head>', `${stylesheet}\n</head>`);
 }
 
 const founderPhotos = [
@@ -111,7 +112,7 @@ ${stylesheet}
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación"><ul><li><a href="index.html">Inicio</a></li><li><a href="blog.html#guias-de-aventura">Blog</a></li><li>${title}</li></ul></nav>
     <header class="editorial-head"><span class="label">${isGear ? 'Guía de equipo' : 'Selección de destinos'}</span><h1 class="titulo">${title}</h1><p>${esc(intro)}</p></header>
-${isGear ? `    <figure class="editorial-photo">${localImage(image)}<figcaption>Imagen ilustrativa de la disciplina.</figcaption></figure>\n` : ''}    ${body}
+${isGear ? `    ${photo(key) || `<figure class="editorial-photo">${localImage(image)}<figcaption>Imagen ilustrativa de la disciplina.</figcaption></figure>`}\n` : ''}    ${body}
     <nav class="editorial-links" aria-label="Más guías"><a href="${related}">${isGear ? `Ver destinos de ${name.toLowerCase()} en España` : `Ver material de ${name.toLowerCase()}`}</a><a href="blog.html#guias-de-aventura">Volver a todas las guías</a></nav>
   </div>
 </main>
