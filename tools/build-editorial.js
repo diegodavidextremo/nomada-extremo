@@ -123,7 +123,7 @@ const baseHead = read('articulo-kayak-aguilas.html').split('</head>')[0]
 const footer = read('articulo-kayak-aguilas.html').slice(read('articulo-kayak-aguilas.html').indexOf('<div id="footer-placeholder">'));
 
 for (const guide of guides) {
-  const {name, key, gearIntro, gear, questions, placesIntro, places} = guide;
+  const {name, key, image, gearIntro, gear, questions, placesIntro, places} = guide;
   for (const type of ['material', 'destinos']) {
     const isGear = type === 'material';
     const title = isGear ? `Material de ${name.toLowerCase()}` : `${name} en España`;
@@ -135,6 +135,8 @@ for (const guide of guides) {
       : destinationGroups(places);
     write(article(type, key), `${baseHead}<meta name="description" content="${esc(intro)}">
 <title>${title} | Nómada Extremo</title>
+<meta property="og:image" content="${origin}assets/images/optimized/${image}-960.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${origin}${article(type, key)}">
 ${stylesheet}
 </head>
