@@ -6,22 +6,50 @@ const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const write = (file, content) => fs.writeFileSync(path.join(root, file), content, 'utf8');
 const origin = 'https://diegodavidextremo.github.io/nomada-extremo/';
-const stylesheet = '<link rel="stylesheet" href="assets/css/editorial.css?v=20261211-3">';
+const stylesheet = '<link rel="stylesheet" href="assets/css/editorial.css?v=20261211-5">';
 const article = (type, key) => `articulo-${type}-${key}.html`;
 const esc = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const thumbnail = (key) => `<img class="editorial-media" src="assets/images/editorial/${key}-384.webp" width="384" height="216" alt="" loading="lazy" decoding="async">`;
 
-function photo(key, equipment = false) {
+function photo(key) {
   const image = photos[key];
   if (!key) return '';
   if (!image) throw new Error(`Missing editorial photo metadata for ${key}`);
   const file = `assets/images/editorial/${image.file}`;
-  return `<figure class="editorial-photo${equipment ? ' editorial-photo--equipment' : ''}">
+  return `<figure class="editorial-photo">
     <a class="editorial-photo-open" href="${file}" aria-label="Ampliar foto de ${esc(image.caption)}">
       <img src="${file}" width="${image.width}" height="${image.height}" alt="${esc(image.alt || image.caption)}" loading="lazy" decoding="async">
     </a>
     <figcaption><span>${esc(image.caption)}</span><small><a href="${esc(image.source)}">${esc(image.author)}</a> · <a href="${esc(image.licenseUrl)}">${esc(image.license)}</a>${image.edit === false ? '' : ' · reducida para web'}</small></figcaption>
   </figure>`;
+}
+
+function gearCard(key, [item, description], index) {
+  const file = `assets/images/editorial/catalogo/${key}-${index + 1}.webp`;
+  const source = key === 'escalada' && index === 4 ? photos.grigri : null;
+  const alt = source ? source.caption : `Ilustración de ${item.toLowerCase()}`;
+  const credit = source ? `<figcaption><a href="${esc(source.source)}">${esc(source.author)}</a> · <a href="${esc(source.licenseUrl)}">${esc(source.license)}</a> · fondo editado</figcaption>` : '';
+  return `<article class="editorial-card editorial-gear-card">
+    <figure class="editorial-gear-media">
+      <img src="${file}" width="400" height="400" alt="${esc(alt)}" loading="lazy" decoding="async">${credit}
+    </figure>
+    <div class="editorial-card-body"><h3>${esc(item)}</h3><p>${esc(description)}</p></div>
+  </article>`;
+}
+
+function destinationCard([place, region, type, features, check, source, , photoKey]) {
+  return `<article class="editorial-card">${photo(photoKey)}<div class="editorial-card-body">
+    <h3>${esc(place)}</h3><p class="editorial-place-region">${esc(region)}</p>
+    <dl class="editorial-specs"><div><dt>Modalidad o grado</dt><dd>${esc(type)}</dd></div><div><dt>Qué encontrarás</dt><dd>${esc(features)}</dd></div><div><dt>Antes de ir</dt><dd>${esc(check)}</dd></div></dl>
+    <div class="editorial-links"><a href="${esc(source)}" aria-label="Consultar información de ${esc(place)}">Consultar fuente</a></div>
+  </div></article>`;
+}
+
+function destinationGroups(places) {
+  const groups = Map.groupBy(places, (place) => place[8]);
+  return `<nav class="editorial-links editorial-levels" aria-label="Niveles y modalidades">${[...groups.keys()].map((level, index) => `<a href="#nivel-${index + 1}">${esc(level)}</a>`).join('')}</nav>
+  ${[...groups].map(([level, entries], index) => `<section class="editorial-level" id="nivel-${index + 1}"><h2>${esc(level)}</h2><div class="editorial-grid editorial-destinations">${entries.map(destinationCard).join('\n')}</div></section>`).join('\n')}
+  <div class="editorial-article-copy"><p>Comprueba las condiciones actuales, los accesos y la información del gestor local antes de organizar la visita.</p></div>`;
 }
 
 function updateRegion(html, name, content, before) {
@@ -95,16 +123,16 @@ const baseHead = read('articulo-kayak-aguilas.html').split('</head>')[0]
 const footer = read('articulo-kayak-aguilas.html').slice(read('articulo-kayak-aguilas.html').indexOf('<div id="footer-placeholder">'));
 
 for (const guide of guides) {
-  const {name, key, gearPhoto, gearIntro, gear, questions, placesIntro, places} = guide;
+  const {name, key, gearIntro, gear, questions, placesIntro, places} = guide;
   for (const type of ['material', 'destinos']) {
     const isGear = type === 'material';
     const title = isGear ? `Material de ${name.toLowerCase()}` : `${name} en España`;
     const intro = isGear ? gearIntro : placesIntro;
     const related = article(isGear ? 'destinos' : 'material', key);
     const body = isGear
-      ? `<h2>Qué aporta cada pieza</h2><div class="editorial-grid">${gear.map(([item, description, reference, photoKey]) => `<article class="editorial-card">${photo(photoKey, true)}<div class="editorial-card-body"><h3>${esc(item)}</h3><p>${esc(description)}</p>${reference ? `<p><a href="${esc(reference)}" aria-label="Consultar ficha técnica de ${esc(item)}">Ficha técnica</a></p>` : ''}</div></article>`).join('\n')}</div>
+      ? `<h2>Qué aporta cada pieza</h2><p class="editorial-visual-note">Las ilustraciones de estudio muestran el tipo de equipo. Las fotografías de producto llevan su crédito.</p><div class="editorial-grid editorial-gear-grid">${gear.map((item, index) => gearCard(key, item, index)).join('\n')}</div>
       <div class="editorial-article-copy"><h2>Qué preguntar antes de la salida</h2><ul>${questions.map((question) => `<li>${esc(question)}</li>`).join('')}</ul><p>Consulta las fichas del fabricante y aprende con un profesional antes de utilizar material técnico.</p></div>`
-      : `<h2>Ficha de cada lugar</h2><div class="editorial-grid">${places.map(([place, region, type, features, check, source, gallery, photoKey]) => `<article class="editorial-card">${photo(photoKey)}<div class="editorial-card-body"><h3>${esc(place)}</h3><dl class="editorial-specs"><div><dt>Ubicación</dt><dd>${esc(region)}</dd></div><div><dt>Modalidad o grado</dt><dd>${esc(type)}</dd></div><div><dt>Qué encontrarás</dt><dd>${esc(features)}</dd></div><div><dt>Antes de ir</dt><dd>${esc(check)}</dd></div></dl><div class="editorial-links"><a href="${esc(source)}" aria-label="Consultar fuente de ${esc(place)}">Consultar fuente</a>${gallery ? `<a href="${esc(gallery)}" aria-label="Ver fotos del entorno de ${esc(place)}">Ver fotos del entorno</a>` : ''}</div></div></article>`).join('\n')}</div><div class="editorial-article-copy"><p>Comprueba las condiciones actuales, los accesos y la información del gestor local antes de organizar la visita.</p></div>`;
+      : destinationGroups(places);
     write(article(type, key), `${baseHead}<meta name="description" content="${esc(intro)}">
 <title>${title} | Nómada Extremo</title>
 <link rel="canonical" href="${origin}${article(type, key)}">
@@ -116,7 +144,7 @@ ${stylesheet}
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación"><ul><li><a href="index.html">Inicio</a></li><li><a href="blog.html#guias-de-aventura">Blog</a></li><li>${title}</li></ul></nav>
     <header class="editorial-head"><span class="label">${isGear ? 'Guía de equipo' : 'Selección de destinos'}</span><h1 class="titulo">${title}</h1><p>${esc(intro)}</p></header>
-${isGear && gearPhoto ? `    ${photo(gearPhoto, true)}\n` : ''}    ${body}
+    ${body}
     <nav class="editorial-links" aria-label="Más guías"><a href="${related}">${isGear ? `Ver destinos de ${name.toLowerCase()} en España` : `Ver material de ${name.toLowerCase()}`}</a><a href="blog.html#guias-de-aventura">Volver a todas las guías</a></nav>
   </div>
 </main>

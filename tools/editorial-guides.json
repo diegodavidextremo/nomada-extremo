@@ -3,100 +3,556 @@
     "name": "Barranquismo",
     "key": "barranquismo",
     "image": "barranquismo-acuatico",
-    "gearPhoto": "barranquismoreal",
-    "description": "Qué cambia entre un barranco seco y uno acuático, y tres destinos para comparar.",
+    "description": "Material de barranquismo y descensos agrupados por exigencia y presencia de agua.",
     "gearIntro": "En un barranco seco importan la movilidad, el roce y el descenso en terreno irregular. En uno acuático se suman el frío, el caudal y la posibilidad de tener que nadar. El barranco, el tiempo y el equipo que guía determinan qué material hace falta.",
     "gear": [
-      ["Casco de montaña", "Protege frente a golpes contra la roca y caída de objetos. Debe ajustarse bien y mantenerse estable. BOREO es un modelo de referencia de Petzl.", "https://www.petzl.com/ES/es/Sport/product-set/Descenso-de-barrancos"],
-      ["Arnés de barrancos", "Su punto de anclaje y la protección del asiento responden al desgaste habitual en toboganes y roca. Para grupos, Petzl muestra el CANYON CLUB.", "https://www.petzl.com/ES/es/Sport/product-set/Descenso-de-barrancos"],
-      ["Descensor de barrancos", "Permite gestionar el descenso por cuerda. PIRANA CLUB es un ejemplo específico de barrancos. La compatibilidad con la cuerda y el uso se comprueban en su ficha.", "https://www.petzl.com/ES/es/Sport/product-set/Descenso-de-barrancos"],
-      ["Cabos y conectores", "Sirven para las conexiones previstas en el sistema del barranco. Un cabo de barrancos y un set de vía ferrata tienen funciones y requisitos distintos.", "https://www.petzl.com/ES/es/Sport/product-set/Descenso-de-barrancos"],
-      ["Cuerda semiestática y bolsa de cuerda", "Son material colectivo. La ficha de la cuerda indica la disciplina, el diámetro, la compatibilidad y las limitaciones. La bolsa ayuda a organizarla y evacuar agua."],
-      ["Neopreno y calzado", "El neopreno ayuda a conservar el calor en agua. Los escarpines aportan protección térmica y el calzado exterior específico aporta agarre. El espesor depende de la temperatura y la exposición.", "", "escarpines"],
-      ["Mochila y bidón estanco", "La mochila debe evacuar agua con facilidad. El bidón ayuda a proteger el material sensible, como una muda seca o el botiquín colectivo."],
-      ["Material colectivo y de emergencia", "El equipo responsable valora protección térmica extra, comunicación, botiquín y material de ayuda o rescate según el recorrido."]
+      [
+        "Casco de montaña",
+        "Protege frente a golpes contra la roca y caída de objetos. Debe ajustarse bien y mantenerse estable. BOREO es un modelo de referencia de Petzl."
+      ],
+      [
+        "Arnés de barrancos",
+        "Su punto de anclaje y la protección del asiento responden al desgaste habitual en toboganes y roca. Para grupos, Petzl muestra el CANYON CLUB."
+      ],
+      [
+        "Descensor de barrancos",
+        "El descensor regula la fricción durante el rápel. El Petzl PIRANA CLUB es un ejemplo de descensor específico de barrancos."
+      ],
+      [
+        "Cabos y conectores",
+        "Sirven para las conexiones previstas en el sistema del barranco. Un cabo de barrancos y un set de vía ferrata tienen funciones y requisitos distintos."
+      ],
+      [
+        "Cuerda semiestática y bolsa de cuerda",
+        "Son material colectivo. La ficha de la cuerda indica la disciplina, el diámetro, la compatibilidad y las limitaciones. La bolsa ayuda a organizarla y evacuar agua."
+      ],
+      [
+        "Neopreno y calzado",
+        "El neopreno ayuda a conservar el calor en agua. Los escarpines aportan protección térmica y el calzado exterior específico aporta agarre. El espesor depende de la temperatura y la exposición."
+      ],
+      [
+        "Mochila y bidón estanco",
+        "La mochila debe evacuar agua con facilidad. El bidón ayuda a proteger el material sensible, como una muda seca o el botiquín colectivo."
+      ],
+      [
+        "Material colectivo y de emergencia",
+        "El equipo responsable valora protección térmica extra, comunicación, botiquín y material de ayuda o rescate según el recorrido."
+      ],
+      [
+        "Descensor en ocho clásico",
+        "Se reconoce por sus dos orificios y su cuerpo de una sola pieza. Es un descensor distinto del PIRANA y su elección depende del recorrido y de la formación de quien guía."
+      ]
     ],
-    "questions": ["¿Es seco, acuático o depende de las lluvias recientes?", "¿Qué entrega el centro y qué tengo que llevar?", "¿Hay alternativas a saltos o pasos en agua? ¿Qué condiciones obligan a cancelar?"],
-    "placesIntro": "Tres descensos con personalidades distintas. En un barranco, la dificultad del día depende de la cuenca, el caudal, el frío y el grupo. La selección combina dos recorridos acuáticos y uno seco.",
+    "questions": [
+      "¿Es seco, acuático o depende de las lluvias recientes?",
+      "¿Qué entrega el centro y qué tengo que llevar?",
+      "¿Hay alternativas a saltos o pasos en agua? ¿Qué condiciones obligan a cancelar?"
+    ],
+    "placesIntro": "Dos elecciones por nivel y una sección de descensos habitualmente secos. Los niveles son una orientación editorial. El caudal, el frío y el compromiso pueden cambiar mucho la dificultad real.",
     "places": [
-      ["Formiga", "Sierra de Guara, Huesca", "Acuático", "Cauce encajado, con pozas, rápeles y tramos de nado.", "Consultar las condiciones del parque, el caudal y la exposición al frío.", "https://www.rednaturaldearagon.com/que-normativa-debo-seguir-para-el-descenso-de-barrancos-en-guara/", "", "formiga"],
-      ["Río Verde", "Otívar, Granada", "Acuático", "Descenso de pozas y cascadas en las Sierras de Tejeda, Almijara y Alhama.", "Consultar el tramo concreto, la regulación y las condiciones de acceso.", "https://red.montanaregulada.org/area/barranco-rio-verde", "", "rio-verde"],
-      ["Barranco Seco", "Castril, Granada", "Habitualmente seco · V3 A1 III según la ficha provincial", "Descenso lineal y técnico en la Sierra de Castril, con equipamiento parcial.", "Comprobar autorización, estado de las instalaciones y caudal tras lluvias o deshielo.", "https://exploregranada.es/actividades/barranco-seco/", "", "castril-seco"]
+      [
+        "Formiga",
+        "Sierra de Guara, Huesca",
+        "Acuático",
+        "Cauce encajado, con pozas, rápeles y tramos de nado.",
+        "Consultar las condiciones del parque, el caudal y la exposición al frío.",
+        "https://www.rednaturaldearagon.com/que-normativa-debo-seguir-para-el-descenso-de-barrancos-en-guara/",
+        "",
+        "formiga",
+        "Iniciación acuática"
+      ],
+      [
+        "Peonera Inferior",
+        "Bierge, Huesca",
+        "Acuático",
+        "Tramo del Alcanadre con pasillos estrechos y secciones de nado.",
+        "Confirmar caudal, regulación y requisitos del grupo.",
+        "https://www.rednaturaldearagon.com/que-normativa-debo-seguir-para-el-descenso-de-barrancos-en-guara/",
+        "",
+        "bierge",
+        "Iniciación acuática"
+      ],
+      [
+        "Río Verde",
+        "Otívar, Granada",
+        "Acuático",
+        "Descenso de pozas y cascadas en las Sierras de Tejeda, Almijara y Alhama.",
+        "Consultar el tramo concreto, la regulación y las condiciones de acceso.",
+        "https://red.montanaregulada.org/area/barranco-rio-verde",
+        "",
+        "rio-verde",
+        "Nivel intermedio"
+      ],
+      [
+        "Oscuros de Balcés",
+        "Sierra de Guara, Huesca",
+        "Acuático",
+        "Garganta encajada con rápeles y tramos de agua.",
+        "Consultar caudal y normativa del parque.",
+        "https://www.rednaturaldearagon.com/que-normativa-debo-seguir-para-el-descenso-de-barrancos-en-guara/",
+        "",
+        "balces",
+        "Nivel intermedio"
+      ],
+      [
+        "Mascún Superior",
+        "Rodellar, Huesca",
+        "Acuático en condiciones habituales de descenso",
+        "Encadenamiento de rápeles en un cañón de mayor compromiso.",
+        "Confirmar disponibilidad de agua, caudal y exigencia de la jornada.",
+        "https://barranquismohuesca.es/barrancos-huesca-3/",
+        "",
+        "mascun",
+        "Nivel avanzado"
+      ],
+      [
+        "Gorgas Negras",
+        "Sierra de Guara, Huesca",
+        "Acuático de jornada larga",
+        "Travesía de considerable duración por el Alcanadre con pasos de nado.",
+        "Consultar caudal, tiempos del grupo y límites del parque.",
+        "https://barranquismohuesca.es/barrancos-huesca-3/",
+        "",
+        "guara",
+        "Nivel avanzado"
+      ],
+      [
+        "Barranco Seco",
+        "Castril, Granada",
+        "Habitualmente seco · V3 A1 III según la ficha provincial",
+        "Descenso lineal y técnico en la Sierra de Castril, con equipamiento parcial.",
+        "Comprobar autorización, estado de las instalaciones y caudal tras lluvias o deshielo.",
+        "https://exploregranada.es/actividades/barranco-seco/",
+        "",
+        "castril-seco",
+        "Barrancos habitualmente secos"
+      ],
+      [
+        "Cerrada de Túnez",
+        "Sierra de Castril, Granada",
+        "Habitualmente seco",
+        "Garganta caliza estrecha con varios rápeles.",
+        "La lluvia y el deshielo pueden cambiar las condiciones. Consulta autorización y estado del equipamiento.",
+        "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/barranquismo-en-el-parque-natural-sierra-de-castril",
+        "",
+        "tunez",
+        "Barrancos habitualmente secos"
+      ]
     ]
   },
   {
     "name": "Escalada",
     "key": "escalada",
     "image": "escalada-deportiva",
-    "gearPhoto": "escalada",
-    "description": "Equipo de escalada deportiva y tres escuelas de roca para perfiles distintos.",
+    "description": "Equipo de escalada deportiva y escuelas clasificadas por perfil de escalador.",
     "gearIntro": "Esta guía se centra en escalada deportiva con cuerda. El búlder tiene una protección distinta y las vías de varios largos requieren organización y formación específicas. Para una primera sesión, un rocódromo o una jornada guiada permite aprender qué material aporta el centro.",
     "gear": [
-      ["Arnés de escalada", "Reparte la carga y ofrece los puntos de conexión que define su fabricante. El Petzl CORAX es un arnés regulable para rocódromo y roca.", "https://www.petzl.com/ES/es/Sport/Arneses/CORAX", "corax"],
-      ["Casco", "En roca ayuda ante golpes y caída de piedras o material. El Petzl SIROCCO es un casco ligero de escalada. Comprueba su ajuste y el estado de la carcasa.", "https://www.petzl.com/ES/es/Sport/Cascos/SIROCCO", "petzlhelmet"],
-      ["Pies de gato", "Acercan el pie al apoyo y mejoran la precisión. La foto muestra el modelo Tarantula de La Sportiva. Para empezar conviene un ajuste que puedas llevar durante la sesión sin dolor.", "", "tarantula"],
-      ["Cuerda dinámica", "Está diseñada para absorber energía en una caída. Su longitud debe corresponder al itinerario y su diámetro al asegurador aprobado para esa cuerda."],
-      ["Asegurador con bloqueo asistido", "El Petzl GRIGRI aporta bloqueo asistido mediante leva. La mano de frenado sigue siendo necesaria y el uso se aprende con supervisión.", "https://www.petzl.com/es/es/operadores/productos/aseguradores-con-bloqueo-asistido/grigri/GRIGRI_OPE_a2mw0000002a0uIAAQ.html", "grigri"],
-      ["Mosquetones", "Las formas y cierres cumplen funciones diferentes. En las conexiones del asegurador se usa un mosquetón compatible con el dispositivo y con el cierre requerido por el fabricante.", "", "petzlmosquetones"],
-      ["Cintas exprés", "Conectan la cuerda con los seguros equipados. La foto muestra las Petzl SPIRIT EXPRESS y ANGE FINESSE, ambas de 17 cm.", "https://www.petzl.com/es/es/operadores/productos/cintas-expres/spirit-express/SPIRIT-EXPRESS_OPE_a2m68000000PBFWAA4.html", "petzlcintas"],
-      ["Magnesera y cepillo", "El magnesio absorbe humedad de las manos. El cepillo sirve para limpiar pequeños restos cuando el sector lo permite.", "", "petzlmagnesera"],
-      ["Material de aproximación", "Calzado para llegar al pie de vía, agua, abrigo y protección solar. Lo que importa durante la espera puede ser distinto de lo que usas en la pared."]
+      [
+        "Arnés de escalada",
+        "Reparte la carga y ofrece los puntos de conexión que define su fabricante. El Petzl CORAX es un arnés regulable para rocódromo y roca."
+      ],
+      [
+        "Casco",
+        "En roca ayuda ante golpes y caída de piedras o material. El Petzl SIROCCO es un casco ligero de escalada. Comprueba su ajuste y el estado de la carcasa."
+      ],
+      [
+        "Pies de gato",
+        "Mejoran la precisión al pisar. Tarantula, de La Sportiva, es un ejemplo. Para empezar conviene un ajuste que puedas llevar toda la sesión."
+      ],
+      [
+        "Cuerda dinámica",
+        "Está diseñada para absorber energía en una caída. Su longitud debe corresponder al itinerario y su diámetro al asegurador aprobado para esa cuerda."
+      ],
+      [
+        "Petzl GRIGRI",
+        "Asegurador de escalada con frenado asistido por leva. Se aprecia la carcasa, la palanca y el orificio del mosquetón. Su uso requiere formación y mantener el control del cabo de frenado."
+      ],
+      [
+        "Mosquetones",
+        "Las formas y cierres cumplen funciones diferentes. En las conexiones del asegurador se usa un mosquetón compatible con el dispositivo y con el cierre requerido por el fabricante."
+      ],
+      [
+        "Cintas exprés",
+        "Conectan la cuerda con los seguros equipados. Petzl SPIRIT EXPRESS y ANGE FINESSE son dos ejemplos."
+      ],
+      [
+        "Magnesera y cepillo",
+        "El magnesio absorbe humedad de las manos. El cepillo sirve para limpiar pequeños restos cuando el sector lo permite."
+      ],
+      [
+        "Material de aproximación",
+        "Calzado para llegar al pie de vía, agua, abrigo y protección solar. Lo que importa durante la espera puede ser distinto de lo que usas en la pared."
+      ]
     ],
-    "questions": ["¿Escalada en rocódromo o roca? ¿En polea o de primero?", "¿Quién aporta la cuerda, las cintas y el asegurador?", "¿Qué longitud de vía tiene el sector y qué limitaciones de acceso rigen allí?"],
-    "placesIntro": "Tres escuelas de referencia con estilos diferentes. Consulta la reseña del sector y elige una vía por estilo, grado, longitud y acceso, además de por el nombre de la zona.",
+    "questions": [
+      "¿Escalada en rocódromo o roca? ¿En polea o de primero?",
+      "¿Quién aporta la cuerda, las cintas y el asegurador?",
+      "¿Qué longitud de vía tiene el sector y qué limitaciones de acceso rigen allí?"
+    ],
+    "placesIntro": "El grado de escalada pertenece a cada vía. Esta selección indica qué perfil buscar en cada escuela y cuándo conviene ir acompañado.",
     "places": [
-      ["Siurana", "Cornudella de Montsant, Tarragona", "Escalada deportiva en caliza", "Muros, placas y repertorio de vías exigentes en sectores distintos.", "Comprobar grado, cantidad de seguros, longitud de cuerda y restricciones del sector.", "https://www.turismepriorat.org/ca/escalada-siurana", "https://www.turismepriorat.org/es/comarca/municipios/siurana", "siurana"],
-      ["Rodellar", "Sierra de Guara, Huesca", "Deportiva en caliza, con desplomes", "Bóvedas y chorreras con una oferta especialmente amplia de grados altos.", "Comprobar si el sector encaja con tu nivel y consultar límites vigentes del parque.", "https://guara.org/entorno/escalada-y-vias-ferratas/via-rodellar/", "", "rodellar"],
-      ["El Chorro", "Desfiladero de los Gaitanes, Málaga", "Escuela de roca con itinerarios deportivos y de pared", "Paredes de dimensiones muy diferentes. Una vía de varios largos tiene exigencias distintas de una deportiva de un largo.", "Elegir sector con reseña específica y comprobar accesos, posibles cierres y tiempos de vuelta.", "https://static.malaga.es/malaga/subidas/archivos/9/5/arc_396359.pdf#page=147", "https://commons.wikimedia.org/wiki/Category:Climbing_in_El_Chorro", "chorro"]
+      [
+        "La Escaleruela",
+        "Cazorla, Jaén",
+        "Escalada deportiva",
+        "Sector de caliza con opciones de grados asequibles.",
+        "Confirmar con una escuela local la línea apropiada.",
+        "https://turismocazorla.info/cazorla-vertical",
+        "",
+        "cazorla",
+        "Primeros largos acompañados"
+      ],
+      [
+        "El Chorro · jornada guiada",
+        "Desfiladero de los Gaitanes, Málaga",
+        "Vías de un largo en sectores seleccionados",
+        "La zona reúne escuelas y paredes de estilos muy distintos.",
+        "Pedir una selección de vías de iniciación y confirmar su acceso.",
+        "https://static.malaga.es/malaga/subidas/archivos/9/5/arc_396359.pdf#page=147",
+        "",
+        "chorro",
+        "Primeros largos acompañados"
+      ],
+      [
+        "Siurana",
+        "Cornudella de Montsant, Tarragona",
+        "Escalada deportiva en caliza",
+        "Muros, placas y repertorio de vías exigentes en sectores distintos.",
+        "Comprobar grado, cantidad de seguros, longitud de cuerda y restricciones del sector.",
+        "https://www.turismepriorat.org/ca/escalada-siurana",
+        "https://www.turismepriorat.org/es/comarca/municipios/siurana",
+        "siurana",
+        "Para consolidar técnica"
+      ],
+      [
+        "Margalef",
+        "Priorat, Tarragona",
+        "Escalada deportiva en conglomerado",
+        "Amplia variedad de sectores y dificultades.",
+        "Elegir vías por su grado y comprobar la regulación local.",
+        "https://www.margalef.altanet.org/escalada",
+        "",
+        "margalef",
+        "Para consolidar técnica"
+      ],
+      [
+        "Rodellar",
+        "Sierra de Guara, Huesca",
+        "Deportiva en caliza, con desplomes",
+        "Bóvedas y chorreras con una oferta especialmente amplia de grados altos.",
+        "Comprobar si el sector encaja con tu nivel y consultar límites vigentes del parque.",
+        "https://guara.org/entorno/escalada-y-vias-ferratas/via-rodellar/",
+        "",
+        "rodellar",
+        "Para escaladores avanzados"
+      ],
+      [
+        "El Chorro · vías de pared",
+        "Desfiladero de los Gaitanes, Málaga",
+        "Deportiva de varios largos",
+        "Una jornada de pared añade gestión de reuniones, horarios y retirada.",
+        "Elegir una vía concreta mediante reseña y guía local.",
+        "https://static.malaga.es/malaga/subidas/archivos/9/5/arc_396359.pdf#page=147",
+        "",
+        "chorro",
+        "Para escaladores avanzados"
+      ]
     ]
   },
   {
     "name": "Espeleología",
     "key": "espeleologia",
     "image": "espeleoaventura",
-    "gearPhoto": "casco",
-    "description": "Luz, ropa y equipo subterráneo, con tres cuevas para elegir según el formato de visita.",
+    "description": "Equipo subterráneo y cuevas organizadas por formato de visita.",
     "gearIntro": "Una cueva turística equipada, una visita de aventura y una exploración vertical son experiencias distintas. La oscuridad, el frío y la humedad condicionan el equipo incluso cuando no hay que usar cuerda.",
     "gear": [
-      ["Casco con frontal", "El casco protege de golpes en galerías bajas. La luz principal debe permanecer bien sujeta. Para ver modelos, consulta la gama de frontales para deporte de Petzl.", "https://www.petzl.com/ES/es/Sport/Frontales"],
-      ["Luz de respaldo", "Una segunda luz independiente y energía de reserva permiten seguir viendo si el frontal principal falla. La foto muestra una generación anterior del Petzl TIKKA como ejemplo de frontal compacto.", "", "tikka"],
-      ["Mono, capas y calzado", "Las capas protegen del frío y el mono soporta barro y roces. En función de la visita pueden pedirse botas de goma o calzado cerrado con agarre."],
-      ["Guantes y protección de rodillas", "Protegen del contacto repetido con roca húmeda y barro. Se ajustan al tipo de terreno y a la movilidad que requiere el recorrido."],
-      ["Arnés y cabos de espeleología", "Son parte del equipo vertical para cavidades que lo requieren. La configuración se aprende con personal cualificado en un club o curso."],
-      ["Descensor de espeleología", "El Petzl STOP es un descensor con frenado asistido. La foto muestra una versión anterior. Consulta la ficha correspondiente a la referencia de tu equipo.", "https://www.petzl.com/ES/es/Sport/Aseguradores--descensores/STOP", "stop"],
-      ["Bloqueador de puño", "El Petzl ASCENSION es un bloqueador con empuñadura para el ascenso por cuerda. El equipo responsable comprueba la compatibilidad con el resto del sistema.", "https://www.petzl.com/ES/es/Sport/Bloqueadores/ASCENSION", "ascension"],
-      ["Bloqueador ventral", "El Petzl CROLL forma parte del equipo de ascenso por cuerda en espeleología. La foto muestra una generación anterior.", "", "croll"],
-      ["Saca y protección de la cavidad", "La saca resistente permite transportar equipo común. Conviene mantener el recorrido limpio y evitar tocar formaciones o molestar a la fauna."]
+      [
+        "Casco con frontal",
+        "Protege frente a golpes en pasos bajos y permite mantener el frontal principal bien sujeto."
+      ],
+      [
+        "Luz de respaldo",
+        "Una segunda luz independiente y energía de reserva permiten seguir viendo si el frontal principal falla. Petzl TIKKA es un ejemplo de frontal compacto."
+      ],
+      [
+        "Mono, capas y calzado",
+        "Las capas protegen del frío y el mono soporta barro y roces. En función de la visita pueden pedirse botas de goma o calzado cerrado con agarre."
+      ],
+      [
+        "Guantes y protección de rodillas",
+        "Protegen del contacto repetido con roca húmeda y barro. Se ajustan al tipo de terreno y a la movilidad que requiere el recorrido."
+      ],
+      [
+        "Arnés y cabos de espeleología",
+        "Son parte del equipo vertical para cavidades que lo requieren. La configuración se aprende con personal cualificado en un club o curso."
+      ],
+      [
+        "Descensor de espeleología",
+        "El Petzl STOP es un descensor con frenado asistido destinado a espeleología. Consulta la documentación de la referencia exacta del equipo."
+      ],
+      [
+        "Bloqueador de puño",
+        "El Petzl ASCENSION es un bloqueador con empuñadura para el ascenso por cuerda. El equipo responsable comprueba la compatibilidad con el resto del sistema."
+      ],
+      [
+        "Bloqueador ventral",
+        "El Petzl CROLL forma parte del equipo de ascenso por cuerda en espeleología."
+      ],
+      [
+        "Saca y protección de la cavidad",
+        "La saca resistente permite transportar equipo común. Conviene mantener el recorrido limpio y evitar tocar formaciones o molestar a la fauna."
+      ]
     ],
-    "questions": ["¿Es una visita equipada, de aventura o un recorrido técnico?", "¿Qué frío, agua o tramos estrechos hay?", "¿Qué aporta el centro y con quién se revisa la previsión antes de salir?"],
-    "placesIntro": "Tres cuevas donde comparar formatos concretos de visita. La sala iluminada, la galería sin equipamiento turístico y el curso de agua piden preparaciones diferentes.",
+    "questions": [
+      "¿Es una visita equipada, de aventura o un recorrido técnico?",
+      "¿Qué frío, agua o tramos estrechos hay?",
+      "¿Qué aporta el centro y con quién se revisa la previsión antes de salir?"
+    ],
+    "placesIntro": "Dos opciones por formato: visitas equipadas, recorridos de aventura y cavidades técnicas. Las modalidades de una misma cueva pueden exigir preparaciones distintas.",
     "places": [
-      ["Cueva de Valporquero", "Vegacervera, León", "Visitas turísticas y Curso de Aguas", "Grandes salas, galerías y un recorrido acuático diferenciado ofrecido a través de empresas.", "Elegir el formato y consultar temporada, reserva y estado del Curso de Aguas.", "https://www.cuevadevalporquero.es/la_cueva/", "https://commons.wikimedia.org/wiki/Category:Cueva_de_Valporquero", "valporquero"],
-      ["Cueva del Puerto", "Calasparra, Murcia", "Visita equipada y espeleoturismo", "El centro ofrece una visita de pasarela y otra de aventura en galerías sin la infraestructura turística habitual.", "Confirmar recorrido, exigencia física, tamaño del grupo y material entregado.", "https://cuevadelpuerto.es/tarifas/", "", "puerto"],
-      ["El Soplao", "Cantabria", "Visita turística y visita de aventura", "Red de galerías con historia minera y formaciones singulares. Tiene varias modalidades de visita.", "Ver qué modalidad incluye la reserva y revisar edad, ropa y calzado en la información oficial.", "https://www.elsoplao.es/es/informacion-visita/preguntas-frecuentes", "", "soplao"]
+      [
+        "Cueva de Nerja",
+        "Málaga",
+        "Visita turística",
+        "Galerías visitables en un recorrido acondicionado.",
+        "Consultar horarios y accesibilidad.",
+        "https://cuevadenerja.es/",
+        "",
+        "nerja",
+        "Visita equipada"
+      ],
+      [
+        "El Soplao · visita turística",
+        "Cantabria",
+        "Visita turística",
+        "Recorrido acondicionado para conocer la cueva y su pasado minero.",
+        "Confirmar horarios y condiciones de la modalidad elegida.",
+        "https://www.elsoplao.es/es/informacion-visita/preguntas-frecuentes",
+        "",
+        "soplao",
+        "Visita equipada"
+      ],
+      [
+        "Cueva del Puerto · espeleoturismo",
+        "Calasparra, Murcia",
+        "Aventura guiada",
+        "Galerías fuera del recorrido de pasarela turística.",
+        "Consultar exigencia, vestimenta y material entregado.",
+        "https://cuevadelpuerto.es/tarifas/",
+        "",
+        "puerto",
+        "Espeleoturismo de aventura"
+      ],
+      [
+        "El Soplao · aventura",
+        "Cantabria",
+        "Visita de aventura",
+        "Salida de aventura diferenciada de la visita turística.",
+        "Confirmar edad mínima, calzado y condiciones de reserva.",
+        "https://www.elsoplao.es/es/informacion-visita/preguntas-frecuentes",
+        "",
+        "soplao",
+        "Espeleoturismo de aventura"
+      ],
+      [
+        "Valporquero · Curso de Aguas",
+        "Vegacervera, León",
+        "Travesía acuática especializada",
+        "Galerías y cascadas en un recorrido diferenciado de la visita turística.",
+        "Informarse con una empresa autorizada y revisar la situación del curso de agua.",
+        "https://www.cuevadevalporquero.es/la_cueva/",
+        "",
+        "valporquero",
+        "Recorridos técnicos"
+      ],
+      [
+        "La Leze",
+        "Ilarduia, Álava",
+        "Espeleobarranquismo",
+        "Travesía subterránea de un curso de agua.",
+        "Consultar regulación, caudal y requisitos de especialización.",
+        "https://red.montanaregulada.org/area/barranco-de-la-leze",
+        "",
+        "leze",
+        "Recorridos técnicos"
+      ]
     ]
   },
   {
     "name": "Vía ferrata",
     "key": "via-ferrata",
     "image": "via-ferrata",
-    "description": "Qué aporta cada pieza del equipo y cómo comparar tres vías K2 y K3.",
-    "gearIntro": "Una vía ferrata es un itinerario equipado. La dificultad se nota en la continuidad, la verticalidad, el agarre, los puentes y la exposición. El material personal forma un sistema y conviene aprender a usarlo en una primera salida supervisada.",
+    "description": "Doce vías ferratas en España, dos opciones por grado de K1 a K6.",
+    "gearIntro": "Una vía ferrata es un itinerario equipado. La dificultad se nota en la continuidad, la verticalidad, el agarre, los puentes y la exposición. El material personal forma un sistema y conviene aprender a usarlo en una primera salida supervisada. La selección toma como referencia el conjunto EASHOOK de Petzl. Sus tres componentes principales se muestran por separado.",
     "gear": [
-      ["Set de vía ferrata con absorbedor", "Es el elemento específico de la actividad. Sus brazos y conectores se diseñan para el cable de la vía. La ficha indica el rango de masa admitido y cuándo debe retirarse. Petzl SCORPIO VERTIGO es un ejemplo.", "https://www.petzl.com/ES/es/Sport/Elementos-de-amarre/SCORPIO-VERTIGO"],
-      ["Arnés", "Conecta a la persona con el equipo. Debe quedar estable y permitir moverse. CORAX es el arnés que Petzl incluye en su kit de referencia.", "https://www.petzl.com/ES/es/Sport/Arneses/CORAX", "corax"],
-      ["Casco", "Protege ante golpes y objetos que caen desde arriba. BOREO figura en el kit de Petzl.", "https://www.petzl.com/es/es/sport/actividades/v%C3%ADa-ferrata"],
-      ["Guantes", "Mejoran la comodidad con cable y peldaños. Un ajuste preciso facilita manipular los conectores. La foto muestra un par de Petzl CORDEX.", "https://www.petzl.com/ES/es/Sport/Sacos-y-accesorios/CORDEX", "petzlguantes"],
-      ["Calzado de aproximación", "La suela y la estabilidad importan al caminar por roca, en peldaños y en el regreso. Conviene contar con el terreno de aproximación y vuelta."],
-      ["Mochila pequeña", "Agua, abrigo, protección solar y frontal. Una mochila bien ceñida facilita los movimientos y evita que moleste en pasos estrechos."],
-      ["Material de apoyo del guía", "Según el recorrido y el grupo, el equipo profesional puede incorporar cuerda y elementos de asistencia. Su disponibilidad y uso dependen de la planificación."]
+      [
+        "Disipador SCORPIO EASHOOK",
+        "Elemento de amarre con absorbedor de energía, dos brazos elásticos y conectores EASHOOK para el cable. Es uno de los tres componentes del kit de referencia."
+      ],
+      [
+        "Arnés",
+        "El CORAX del kit une a la persona con el equipo y se ajusta en cintura y perneras."
+      ],
+      [
+        "Casco",
+        "Protege ante golpes y objetos que caen desde arriba. BOREO figura en el kit de Petzl."
+      ],
+      [
+        "Guantes sin dedos",
+        "Protegen la palma frente al roce y dejan las yemas libres para manipular los conectores. Los guantes completos aportan más cobertura en frío o con roca abrasiva."
+      ],
+      [
+        "Calzado de aproximación",
+        "La suela y la estabilidad importan al caminar por roca, en peldaños y en el regreso. Conviene contar con el terreno de aproximación y vuelta."
+      ],
+      [
+        "Mochila pequeña",
+        "Agua, abrigo, protección solar y frontal. Una mochila bien ceñida facilita los movimientos y evita que moleste en pasos estrechos."
+      ],
+      [
+        "Material de apoyo del guía",
+        "Según el recorrido y el grupo, el equipo profesional puede incorporar cuerda y elementos de asistencia. Su disponibilidad y uso dependen de la planificación."
+      ]
     ],
-    "questions": ["¿Cuál es el grado del tramo que haré y cómo es el regreso?", "¿Mi equipo entra en el rango indicado por el fabricante?", "¿Hay cierres, reserva de acceso o condiciones especiales para el día?"],
-    "placesIntro": "Tres ferratas con ambientes muy distintos. El grado sirve como referencia inicial. También conviene comparar la exposición, los puentes, el retorno y las condiciones de cada jornada.",
+    "questions": [
+      "¿Cuál es el grado del tramo que haré y cómo es el regreso?",
+      "¿Mi equipo entra en el rango indicado por el fabricante?",
+      "¿Hay cierres, reserva de acceso o condiciones especiales para el día?"
+    ],
+    "placesIntro": "Dos propuestas por grado Hüsler, desde K1 hasta K6. En vías con variantes se indica el tramo o el grado máximo que se está comparando. La selección es editorial y la graduación procede de la fuente de cada recorrido.",
     "places": [
-      ["La Mocha", "La Iruela, comarca de Cazorla, Jaén", "K2–K3 según Aventura Cazorla", "Puente tibetano y un tramo superior más exigente en el cono de La Mocha. Fue mi primera vía ferrata en 2.º GMN.", "Confirmar el tramo y el retorno con la ficha local.", "https://www.aventuracazorla.com/via-ferrata-la-mocha/", "", "iruela"],
-      ["Cala del Molí", "Sant Feliu de Guíxols, Girona", "Dos tramos K2 y K3", "Ferrata litoral junto al Mediterráneo, con travesías y puentes sobre el agua.", "Verificar si los tramos están abiertos, la regulación y las condiciones de viento y oleaje.", "https://viaferratacaladelmoli.com/ca/informacions/", "https://visitguixols.com/es/playas/cala-del-moli", "moli"],
-      ["El Chorro", "Álora, Málaga", "K3 según la ficha de Juventud de Málaga", "Itinerario aéreo con tramos verticales, puentes y tirolina en el entorno del desfiladero.", "Confirmar el material específico, el acceso y el regreso. La ferrata y la visita al Caminito del Rey tienen condiciones propias.", "https://juventud.malaga.eu/opencms/export/sites/juventud/.content/galerias/ocio/20260425_ALUA-GUIA-VF-EL-CHORRO_-ARDALES.pdf#page=2", "", "chorro"]
+      [
+        "Mirador de Elda",
+        "Monte Bolón, Alicante",
+        "K1",
+        "Itinerario de iniciación con pasos equipados de baja dificultad relativa.",
+        "Consultar normas municipales y disponibilidad.",
+        "https://turismo.elda.es/naturaleza/via-ferrata-elda/",
+        "",
+        "elda",
+        "K1 · Iniciación"
+      ],
+      [
+        "La Graja · tramo de iniciación",
+        "Duruelo de la Sierra, Soria",
+        "K1 · tramo corto",
+        "La variante de iniciación recorre los pasos más sencillos de La Graja.",
+        "Diferenciar el circuito corto del trazado completo, que aumenta la dificultad.",
+        "https://durueloactivo.es/via-ferrata/",
+        "",
+        "graja",
+        "K1 · Iniciación"
+      ],
+      [
+        "Cala del Molí · primer tramo",
+        "Sant Feliu de Guíxols, Girona",
+        "K2 en el primer tramo",
+        "Travesía litoral con puentes sobre el Mediterráneo. El segundo tramo sube a K3.",
+        "Consultar apertura de cada tramo y condiciones de viento y mar.",
+        "https://viaferratacaladelmoli.com/ca/informacions/",
+        "",
+        "moli",
+        "K2 · Poco difícil"
+      ],
+      [
+        "Cuentamontes",
+        "Monte Bolón, Elda, Alicante",
+        "K2",
+        "Itinerario independiente en el conjunto de ferratas de Bolón.",
+        "Consultar la regulación municipal y qué tramo incluye el acceso.",
+        "https://deportes.elda.es/ordenanza-municipal-via-ferrata",
+        "",
+        "elda",
+        "K2 · Poco difícil"
+      ],
+      [
+        "La Mocha",
+        "La Iruela, comarca de Cazorla, Jaén",
+        "K2–K3 según Aventura Cazorla",
+        "Puente tibetano y un tramo superior más exigente en el cono de La Mocha. Fue mi primera vía ferrata en 2.º GMN.",
+        "Confirmar el tramo y el retorno con la ficha local.",
+        "https://www.aventuracazorla.com/via-ferrata-la-mocha/",
+        "",
+        "iruela",
+        "K3 · Algo difícil"
+      ],
+      [
+        "El Chorro",
+        "Álora, Málaga",
+        "K3 según la ficha de Juventud de Málaga",
+        "Itinerario aéreo con tramos verticales, puentes y tirolina en el entorno del desfiladero.",
+        "Confirmar el material específico, el acceso y el regreso. La ferrata y la visita al Caminito del Rey tienen condiciones propias.",
+        "https://juventud.malaga.eu/opencms/export/sites/juventud/.content/galerias/ocio/20260425_ALUA-GUIA-VF-EL-CHORRO_-ARDALES.pdf#page=2",
+        "",
+        "chorro",
+        "K3 · Algo difícil"
+      ],
+      [
+        "Vía ferrata de Valdeón",
+        "Cordiñanes de Valdeón, León",
+        "K4",
+        "Recorrido de pared con exposición en el entorno de los Picos de Europa.",
+        "Consultar reserva y condiciones en el Ayuntamiento.",
+        "https://valdeon.org/turismo-en-valdeon/reserva-via-ferrata-de-valdeon/",
+        "",
+        "valdeon",
+        "K4 · Difícil"
+      ],
+      [
+        "Valdetorno · variante alta",
+        "Saelices de Sabero, León",
+        "K4 · variante exigente",
+        "Conjunto de itinerarios con alternativas K3 y K4.",
+        "Confirmar qué variante se hará y sus condiciones de acceso.",
+        "https://turisleon.com/lugares/via-ferrata-valdetorno/",
+        "",
+        "sabero",
+        "K4 · Difícil"
+      ],
+      [
+        "Peñarruscos",
+        "La Hermida, Cantabria",
+        "K5 según RocJumper",
+        "Línea corta en comparación con otras ferratas, con pasos de fuerza y exposición.",
+        "Confirmar el itinerario exacto entre las ferratas de la zona.",
+        "https://www.rocjumper.com/via-ferrata/penarruscos-hermida/",
+        "",
+        "hermida",
+        "K5 · Muy difícil"
+      ],
+      [
+        "Callejomadero",
+        "Ramales de la Victoria, Cantabria",
+        "K5",
+        "Ferrata exigente del conjunto de Ramales.",
+        "Comprobar el estado del itinerario y distinguirlo de los trazados K3 y K4 de la zona.",
+        "https://altomiera.es/wp-content/uploads/2024/02/Mapa-interactivo-de-vias-ferrata-en-Cantabria.pdf#page=1",
+        "",
+        "ramales",
+        "K5 · Muy difícil"
+      ],
+      [
+        "Cágate Lorito",
+        "Sant Llorenç de Montgai, Lleida",
+        "K6 según Guies Ama Dablam",
+        "Itinerario con pasos atléticos y muy aéreos. Otras reseñas lo gradúan K5+.",
+        "Comprobar las condiciones y contar con experiencia acreditada en desplomes.",
+        "https://guiesamadablam.com/es/activitat/via-ferrata-cagate-lorito/",
+        "",
+        "montgai",
+        "K6 · Extremadamente difícil"
+      ],
+      [
+        "Camorro 4 · Techo",
+        "Antequera, Málaga",
+        "K6 según RocJumper",
+        "Variante con techo en el conjunto del Camorro.",
+        "Verificar el estado y la regulación antes de plantear la salida.",
+        "https://www.rocjumper.com/via-ferrata/camorro-3-crestera-4-techo-antequera/",
+        "",
+        "torcal",
+        "K6 · Extremadamente difícil"
+      ]
     ]
   }
 ]

@@ -78,6 +78,10 @@
 .founder-archive { margin-top: 1.25rem; }
 .founder-archive .founder-photo-grid { padding-block: 1rem; }
 .founder-route-grid .editorial-card-body { grid-template-rows: auto auto 1fr auto; }
+.founder-journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.founder-journal-grid .editorial-photo img { aspect-ratio: 3 / 2; }
+.founder-journal-grid h4 { line-height: 1.2; }
+.founder-journal-grid time { color: #355665; font-weight: 700; }
 .editorial-filter { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin: 0 0 1.25rem; }
 .editorial-filter label { display: grid; gap: .25rem; font-weight: 700; color: #234658; }
 .editorial-filter input, .editorial-filter select {
@@ -109,7 +113,24 @@
 .editorial-photo-open { display: block; }
 .editorial-photo-open:focus-visible { outline: 3px solid #246786; outline-offset: -4px; }
 .editorial-photo figcaption small { display: block; margin-top: .2rem; font-size: .75rem; }
-.editorial-photo--equipment .editorial-photo-open img {
-  object-fit: contain;
-  background: #edf2ef;
+.editorial-gear-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.editorial-gear-grid > .editorial-card { flex: 0 1 calc((100% - 2.5rem) / 3); }
+.editorial-gear-card .editorial-card-body h3 { font-size: clamp(1.2rem, 1.8vw, 1.55rem); line-height: 1.2; }
+.editorial-gear-media { margin: 0; background: #f3f2ef; }
+.editorial-gear-media img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.editorial-gear-media figcaption { padding: .3rem .85rem .55rem; font-size: .75rem; }
+.editorial-visual-note { color: #435c65; font-size: .9rem; }
+.editorial-levels { margin-block: 1rem 2rem; }
+.editorial-levels a { border: 1px solid #c9d5d2; border-radius: .5rem; padding: .5rem .85rem; }
+.editorial-level { scroll-margin-block-start: 10rem; margin-block: 2rem 3rem; }
+.editorial-destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.editorial-destinations .editorial-photo img { max-height: none; aspect-ratio: 3 / 2; object-position: center; }
+.editorial-place-region { color: #455e68; font-weight: 650; }
+@media (max-width: 700px) {
+  .editorial-destinations { grid-template-columns: 1fr; }
+  .founder-journal-grid { grid-template-columns: 1fr; }
+  .editorial-gear-grid > .editorial-card { flex-basis: calc((100% - 1.25rem) / 2); }
+}
+@media (max-width: 440px) {
+  .editorial-gear-grid > .editorial-card { flex-basis: 100%; }
 }

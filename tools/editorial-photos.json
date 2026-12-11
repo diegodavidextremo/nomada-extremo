@@ -339,5 +339,215 @@
     "author": "Brett Jordan",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "graja": {
+    "file": "graja.webp",
+    "width": 720,
+    "height": 404,
+    "caption": "Castroviejo, paraje próximo a La Graja",
+    "source": "https://commons.wikimedia.org/wiki/File:Lobo_p%C3%A9treo_aullando_en_el_roquedo_de_Castroviejo%2C_en_Duruelo_de_la_Sierra%2C_Soria.jpg",
+    "author": "Agustín Sandoval",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "elda": {
+    "file": "elda.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Elda y Petrer desde el monte Bolón",
+    "source": "https://commons.wikimedia.org/wiki/File:Elda-Petrel.jpg",
+    "author": "FoxR",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "valdeon": {
+    "file": "valdeon.webp",
+    "width": 720,
+    "height": 290,
+    "caption": "Cordiñanes de Valdeón visto desde el oeste",
+    "source": "https://commons.wikimedia.org/wiki/File:Cordi%C3%B1anesDeValde%C3%B3nDesdeElOeste.jpg",
+    "author": "Rowanwindwhistler",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sabero": {
+    "file": "sabero.webp",
+    "width": 720,
+    "height": 404,
+    "caption": "Fuentes de Peñacorada, comarca de Valdetorno",
+    "source": "https://commons.wikimedia.org/wiki/File:Fuentes_de_Pe%C3%B1acorada.jpg",
+    "author": "Rodelar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "hermida": {
+    "file": "hermida.webp",
+    "width": 720,
+    "height": 541,
+    "caption": "Desfiladero de La Hermida, entorno de Peñarruscos",
+    "source": "https://commons.wikimedia.org/wiki/File:El_desfiladero_de_la_Hermida_I.jpg",
+    "author": "geoVehrka",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "ramales": {
+    "file": "ramales.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Ramales de la Victoria, entorno de Callejomadero",
+    "source": "https://commons.wikimedia.org/wiki/File:Ramales_de_la_Victoria.jpg",
+    "author": "Vanbasten 23",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "montgai": {
+    "file": "montgai.webp",
+    "width": 720,
+    "height": 405,
+    "caption": "Pantano y paredes de Sant Llorenç de Montgai",
+    "source": "https://commons.wikimedia.org/wiki/File:Pant%C3%A0_de_Sant_Lloren%C3%A7_de_Montgai_-_panoramio.jpg",
+    "author": "Jorge Franganillo",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "torcal": {
+    "file": "torcal.webp",
+    "width": 720,
+    "height": 405,
+    "caption": "Paisaje del Torcal de Antequera, entorno del Camorro",
+    "source": "https://commons.wikimedia.org/wiki/File:El_torcal_de_antequera.jpg",
+    "author": "Mmcyjcp",
+    "license": "CC BY-SA 3.0 ES",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es/"
+  },
+  "bierge": {
+    "file": "bierge.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Salto de Bierge en el río Alcanadre",
+    "source": "https://commons.wikimedia.org/wiki/File:Alcanadre.JPG",
+    "author": "Qllach",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "mascun": {
+    "file": "mascun.webp",
+    "width": 720,
+    "height": 1060,
+    "caption": "Entorno de Mascún y el despoblado de Otín, Rodellar",
+    "source": "https://commons.wikimedia.org/wiki/File:PPA2737_Rodellar%2C_dolmen_de_la_Losa_Mora%2C_despoblado_de_Ot%C3%ADn_y_Masc%C3%BAn_inferior.jpg",
+    "author": "Pedro José Ponce Asensio",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "guara": {
+    "file": "guara.webp",
+    "width": 720,
+    "height": 960,
+    "caption": "Paisaje del parque natural de la Sierra y Cañones de Guara",
+    "source": "https://commons.wikimedia.org/wiki/File:Ca%C3%B1%C3%B3n_de_la_Sierra_de_Guara.jpg",
+    "author": "Iván Carmona Berriguete",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "nerja": {
+    "file": "nerja.webp",
+    "width": 720,
+    "height": 482,
+    "caption": "Detalle del interior de la Cueva de Nerja",
+    "source": "https://commons.wikimedia.org/wiki/File:Detalle_de_la_Cueva_de_Nerja.jpg",
+    "author": "Ignasilm",
+    "license": "CC BY-SA 3.0 ES",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es/"
+  },
+  "leze": {
+    "file": "leze.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Espeleología en la cueva de La Leze",
+    "source": "https://commons.wikimedia.org/wiki/File:Egino-Lezea-2.jpg",
+    "author": "AdesSpeleo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "margalef": {
+    "file": "margalef.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Margalef de Montsant y su entorno",
+    "source": "https://commons.wikimedia.org/wiki/File:Municipio_de_Margalef_de_Montsant%2C_comarca_del_Priorato_(Tarragona).jpg",
+    "author": "Juan Emilio Prades Bel",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "balces": {
+    "file": "balces.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Río Isuala visto desde la sierra de Balcés",
+    "source": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Isuala%2C_depuis_la_Sierra_de_Balced%2C_2009_(DSCF0028).JPG",
+    "author": "En rouge",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "cazorla": {
+    "file": "cazorla.webp",
+    "width": 720,
+    "height": 1079,
+    "caption": "Cazorla y castillo de la Yedra, entorno de La Escaleruela",
+    "source": "https://commons.wikimedia.org/wiki/File:Cazorla_-_Castillo_de_la_Yedra_-_02.jpg",
+    "author": "Benjamin Smith",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "tunez": {
+    "file": "tunez.webp",
+    "width": 720,
+    "height": 690,
+    "caption": "Cerrada de Túnez, Sierra de Castril",
+    "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-actividad-espec-esp-nat/-/asset_publisher/3ocCazn1AeTs/content/barranquismo-en-el-parque-natural-sierra-de-castril/255035",
+    "author": "Junta de Andalucía · archivo actualizado el 08/03/2023",
+    "license": "Condiciones de reutilización",
+    "licenseUrl": "https://www.juntadeandalucia.es/medioambiente/portal/landing-page-%C3%ADndice/-/asset_publisher/zX2ouZa4r1Rf/content/generales-1/20151"
+  },
+  "arroyofrio": {
+    "file": "arroyofrio.webp",
+    "width": 800,
+    "height": 530,
+    "caption": "Arroyo Frío y sus peñas, entorno de Los Enebros",
+    "source": "https://commons.wikimedia.org/wiki/File:Arroyo-frio-jaen-pueblo-y-monte-septiembre-2019.jpg",
+    "author": "MottaW",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "iruelavalle": {
+    "file": "iruelavalle.webp",
+    "width": 800,
+    "height": 534,
+    "caption": "Castillo y valle de La Iruela, entorno de La Mocha",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Iruela_-_Castillo_-_01.jpg",
+    "author": "Benjamin Smith",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "gud-ortofoto": {
+    "file": "gud-ortofoto.webp",
+    "width": 900,
+    "height": 600,
+    "caption": "Vista aérea del entorno de GUD Climbing, en Thader",
+    "source": "https://pnoa.ign.es/web/portal/pnoa-imagen/ortofotos-pnoa-maxima-actualidad",
+    "author": "PNOA · IGN/CNIG",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "terreros": {
+    "file": "terreros.webp",
+    "width": 800,
+    "height": 533,
+    "caption": "Castillo e isla de San Juan de los Terreros",
+    "source": "https://commons.wikimedia.org/wiki/File:Isla_de_Terreros_y_castillo_de_Terreros.jpg",
+    "author": "ice tea",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
   }
 }
