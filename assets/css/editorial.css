@@ -57,10 +57,27 @@
 }
 .editorial-quote p { max-width: 75ch; margin: 0 0 .85rem; }
 .editorial-quote p:last-child { margin-bottom: 0; }
-.editorial-course { border-block-start: 1px solid #c9d5d2; padding-block: 1.15rem; }
-.editorial-course summary { cursor: pointer; color: #193e50; font-weight: 800; padding-block: .4rem; }
-.editorial-modules { columns: 2 17rem; margin: .75rem 0 1rem; padding-inline-start: 1.25rem; }
-.editorial-modules li { margin-bottom: .4rem; break-inside: avoid; }
+.editorial-course { border: 1px solid #c9d5d2; border-radius: .9rem; margin-bottom: .85rem; background: #fff; padding: 0 clamp(1rem, 3vw, 1.5rem); }
+.editorial-course summary { cursor: pointer; color: #193e50; font-size: 1.05rem; font-weight: 750; padding: 1rem 0; }
+.editorial-course[open] summary { border-bottom: 1px solid #d5dfdc; }
+.editorial-course > p { padding-bottom: 1rem; }
+.editorial-course a, .founder-route-grid .editorial-card-body a { color: #174e67; font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
+.editorial-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: .75rem;
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+.editorial-modules li { padding: .8rem 1rem; border-inline-start: 3px solid #8da7a9; border-radius: .4rem; background: #f0f4f2; }
+.editorial-modules li > strong { display: block; color: #173744; font-weight: 750; margin-bottom: .22rem; }
+#primeros-saltos .texto strong, .founder-route-stat { font-weight: 750; color: #173744; }
+.founder-subheading { margin: 2rem 0 1rem; color: #173744; }
+.founder-documentary { margin-top: 1.25rem; }
+.founder-archive { margin-top: 1.25rem; }
+.founder-archive .founder-photo-grid { padding-block: 1rem; }
+.founder-route-grid .editorial-card-body { grid-template-rows: auto auto 1fr auto; }
 .editorial-filter { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin: 0 0 1.25rem; }
 .editorial-filter label { display: grid; gap: .25rem; font-weight: 700; color: #234658; }
 .editorial-filter input, .editorial-filter select {
@@ -89,7 +106,10 @@
 .editorial-article .editorial-photo img { max-height: 24rem; }
 .editorial-card > .editorial-photo { border: 0; border-radius: 0; margin: 0; }
 .editorial-card > .editorial-photo figcaption { font-size: .75rem; background: #f0f4f2; }
-.editorial-article .editorial-photo img:is([src$="ascension.jpg"], [src$="cintas.jpg"], [src$="editorial/escalada.jpg"]) {
+.editorial-photo-open { display: block; }
+.editorial-photo-open:focus-visible { outline: 3px solid #246786; outline-offset: -4px; }
+.editorial-photo figcaption small { display: block; margin-top: .2rem; font-size: .75rem; }
+.editorial-photo--equipment .editorial-photo-open img {
   object-fit: contain;
   background: #edf2ef;
 }

@@ -6,18 +6,21 @@ const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const write = (file, content) => fs.writeFileSync(path.join(root, file), content, 'utf8');
 const origin = 'https://diegodavidextremo.github.io/nomada-extremo/';
-const stylesheet = '<link rel="stylesheet" href="assets/css/editorial.css?v=20261211-2">';
+const stylesheet = '<link rel="stylesheet" href="assets/css/editorial.css?v=20261211-3">';
 const article = (type, key) => `articulo-${type}-${key}.html`;
 const esc = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const localImage = (key) => `<img class="editorial-media" src="assets/images/activities-2026/${key}-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">`;
 const thumbnail = (key) => `<img class="editorial-media" src="assets/images/editorial/${key}-384.webp" width="384" height="216" alt="" loading="lazy" decoding="async">`;
 
-function photo(key) {
+function photo(key, equipment = false) {
   const image = photos[key];
-  if (!image) return '';
-  return `<figure class="editorial-photo">
-    <img src="assets/images/editorial/${image.file}" width="${image.width}" height="${image.height}" alt="${esc(image.caption)}" loading="lazy" decoding="async">
-    <figcaption>${esc(image.caption)} · <a href="${esc(image.source)}">${esc(image.author)}</a> · <a href="${esc(image.licenseUrl)}">${esc(image.license)}</a> · reducida para web</figcaption>
+  if (!key) return '';
+  if (!image) throw new Error(`Missing editorial photo metadata for ${key}`);
+  const file = `assets/images/editorial/${image.file}`;
+  return `<figure class="editorial-photo${equipment ? ' editorial-photo--equipment' : ''}">
+    <a class="editorial-photo-open" href="${file}" aria-label="Ampliar foto de ${esc(image.caption)}">
+      <img src="${file}" width="${image.width}" height="${image.height}" alt="${esc(image.alt || image.caption)}" loading="lazy" decoding="async">
+    </a>
+    <figcaption><span>${esc(image.caption)}</span><small><a href="${esc(image.source)}">${esc(image.author)}</a> · <a href="${esc(image.licenseUrl)}">${esc(image.license)}</a>${image.edit === false ? '' : ' · reducida para web'}</small></figcaption>
   </figure>`;
 }
 
@@ -92,14 +95,14 @@ const baseHead = read('articulo-kayak-aguilas.html').split('</head>')[0]
 const footer = read('articulo-kayak-aguilas.html').slice(read('articulo-kayak-aguilas.html').indexOf('<div id="footer-placeholder">'));
 
 for (const guide of guides) {
-  const {name, key, image, gearIntro, gear, questions, placesIntro, places} = guide;
+  const {name, key, gearPhoto, gearIntro, gear, questions, placesIntro, places} = guide;
   for (const type of ['material', 'destinos']) {
     const isGear = type === 'material';
     const title = isGear ? `Material de ${name.toLowerCase()}` : `${name} en España`;
     const intro = isGear ? gearIntro : placesIntro;
     const related = article(isGear ? 'destinos' : 'material', key);
     const body = isGear
-      ? `<h2>Qué aporta cada pieza</h2><div class="editorial-grid">${gear.map(([item, description, reference, photoKey]) => `<article class="editorial-card">${photo(photoKey)}<div class="editorial-card-body"><h3>${esc(item)}</h3><p>${esc(description)}</p>${reference ? `<p><a href="${esc(reference)}">Ver fotos y ficha de Petzl</a></p>` : ''}</div></article>`).join('\n')}</div>
+      ? `<h2>Qué aporta cada pieza</h2><div class="editorial-grid">${gear.map(([item, description, reference, photoKey]) => `<article class="editorial-card">${photo(photoKey, true)}<div class="editorial-card-body"><h3>${esc(item)}</h3><p>${esc(description)}</p>${reference ? `<p><a href="${esc(reference)}" aria-label="Consultar ficha técnica de ${esc(item)}">Ficha técnica</a></p>` : ''}</div></article>`).join('\n')}</div>
       <div class="editorial-article-copy"><h2>Qué preguntar antes de la salida</h2><ul>${questions.map((question) => `<li>${esc(question)}</li>`).join('')}</ul><p>Consulta las fichas del fabricante y aprende con un profesional antes de utilizar material técnico.</p></div>`
       : `<h2>Ficha de cada lugar</h2><div class="editorial-grid">${places.map(([place, region, type, features, check, source, gallery, photoKey]) => `<article class="editorial-card">${photo(photoKey)}<div class="editorial-card-body"><h3>${esc(place)}</h3><dl class="editorial-specs"><div><dt>Ubicación</dt><dd>${esc(region)}</dd></div><div><dt>Modalidad o grado</dt><dd>${esc(type)}</dd></div><div><dt>Qué encontrarás</dt><dd>${esc(features)}</dd></div><div><dt>Antes de ir</dt><dd>${esc(check)}</dd></div></dl><div class="editorial-links"><a href="${esc(source)}" aria-label="Consultar fuente de ${esc(place)}">Consultar fuente</a>${gallery ? `<a href="${esc(gallery)}" aria-label="Ver fotos del entorno de ${esc(place)}">Ver fotos del entorno</a>` : ''}</div></div></article>`).join('\n')}</div><div class="editorial-article-copy"><p>Comprueba las condiciones actuales, los accesos y la información del gestor local antes de organizar la visita.</p></div>`;
     write(article(type, key), `${baseHead}<meta name="description" content="${esc(intro)}">
@@ -113,7 +116,7 @@ ${stylesheet}
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación"><ul><li><a href="index.html">Inicio</a></li><li><a href="blog.html#guias-de-aventura">Blog</a></li><li>${title}</li></ul></nav>
     <header class="editorial-head"><span class="label">${isGear ? 'Guía de equipo' : 'Selección de destinos'}</span><h1 class="titulo">${title}</h1><p>${esc(intro)}</p></header>
-${isGear ? `    ${photo(key) || `<figure class="editorial-photo">${localImage(image)}<figcaption>Imagen ilustrativa de la disciplina.</figcaption></figure>`}\n` : ''}    ${body}
+${isGear && gearPhoto ? `    ${photo(gearPhoto, true)}\n` : ''}    ${body}
     <nav class="editorial-links" aria-label="Más guías"><a href="${related}">${isGear ? `Ver destinos de ${name.toLowerCase()} en España` : `Ver material de ${name.toLowerCase()}`}</a><a href="blog.html#guias-de-aventura">Volver a todas las guías</a></nav>
   </div>
 </main>

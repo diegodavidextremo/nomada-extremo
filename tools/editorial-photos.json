@@ -78,5 +78,266 @@
     "author": "Alex Indigo",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "soplao": {
+    "file": "soplao.webp",
+    "width": 720,
+    "height": 487,
+    "caption": "Sala principal de la cueva de El Soplao",
+    "source": "https://commons.wikimedia.org/wiki/File:Sala_principal_de_El_Soplao.jpg",
+    "author": "Oficina de Prensa del Gobierno de Cantabria",
+    "license": "CC BY 3.0 ES",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/es/"
+  },
+  "puerto": {
+    "file": "puerto.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Interior de la Cueva del Puerto, Calasparra",
+    "source": "https://commons.wikimedia.org/wiki/File:Cueva_del_Puerto_en_Calasparra_02.jpg",
+    "author": "Anidae",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "rodellar": {
+    "file": "rodellar.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Escalada en El Delfín, sector Mascún, Rodellar",
+    "source": "https://commons.wikimedia.org/wiki/File:El_Delfin_7c%2B_5.13a_Mascun_Rodellar_Spain.jpg",
+    "author": "Miquel Simon",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "moli": {
+    "file": "moli.webp",
+    "width": 720,
+    "height": 494,
+    "caption": "Vista histórica de Cala del Molí, anterior a la ferrata",
+    "source": "https://commons.wikimedia.org/wiki/File:Cala_rocosa_de_la_costa_Brava_a_Sant_Feliu_de_Gu%C3%ADxols_(cropped).jpeg",
+    "author": "Autor desconocido · Arxiu Municipal de Sant Feliu de Guíxols",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "stop": {
+    "file": "stop.webp",
+    "width": 720,
+    "height": 430,
+    "caption": "Petzl STOP de una generación anterior",
+    "source": "https://commons.wikimedia.org/wiki/File:Rolka-stop.jpg",
+    "author": "stAn",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "croll": {
+    "file": "croll.webp",
+    "width": 720,
+    "height": 320,
+    "caption": "Bloqueador ventral Petzl CROLL de una generación anterior",
+    "source": "https://commons.wikimedia.org/wiki/File:Petzl_croll.JPG",
+    "author": "Cj8457",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "corax": {
+    "file": "corax.webp",
+    "width": 720,
+    "height": 838,
+    "caption": "Arnés Petzl CORAX de una generación anterior",
+    "source": "https://commons.wikimedia.org/wiki/File:Baudrier.jpg",
+    "author": "Savant-fou",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "grigri": {
+    "file": "grigri.webp",
+    "width": 720,
+    "height": 458,
+    "caption": "Asegurador Petzl GRIGRI, versión de 2022–2023",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_GriGri_front_side.jpg",
+    "author": "Moops",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "casco": {
+    "file": "casco.webp",
+    "width": 720,
+    "height": 695,
+    "caption": "Casco de espeleología Petzl con frontal integrado",
+    "source": "https://commons.wikimedia.org/wiki/File:Petzl_speleology_helmet.jpeg",
+    "author": "jd",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "petzlhelmet": {
+    "file": "petzlhelmet.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Casco Petzl SIROCCO",
+    "source": "https://commons.wikimedia.org/wiki/File:Petzl_Helmet.jpg",
+    "author": "Climber.Ben.Johnson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "petzlcintas": {
+    "file": "petzlcintas.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Cintas exprés Petzl SPIRIT EXPRESS y ANGE FINESSE de 17 cm",
+    "source": "https://commons.wikimedia.org/wiki/File:Petzl_Quickdraws.jpg",
+    "author": "Climber.Ben.Johnson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "petzlguantes": {
+    "file": "petzlguantes.webp",
+    "width": 720,
+    "height": 686,
+    "caption": "Guantes Petzl CORDEX",
+    "source": "https://commons.wikimedia.org/wiki/File:Petzl_Cordex_Gloves.jpg",
+    "author": "Climber.Ben.Johnson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "petzlmagnesera": {
+    "file": "petzlmagnesera.webp",
+    "width": 720,
+    "height": 868,
+    "caption": "Magnesera Petzl",
+    "source": "https://commons.wikimedia.org/wiki/File:Petzl_Chalkbag.jpg",
+    "author": "Climber.Ben.Johnson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "petzlmosquetones": {
+    "file": "petzlmosquetones.webp",
+    "width": 720,
+    "height": 299,
+    "caption": "Mosquetones Petzl ANGE S, SPIRIT, ATTACHE y OK TRIACT-LOCK",
+    "source": "https://commons.wikimedia.org/wiki/File:Petzl_Carabiners.jpg",
+    "author": "Climber.Ben.Johnson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "tikka": {
+    "file": "tikka.webp",
+    "width": 720,
+    "height": 479,
+    "caption": "Frontal Petzl TIKKA de primera generación",
+    "source": "https://commons.wikimedia.org/wiki/File:Petzl_Tikka.jpeg",
+    "author": "jd",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "alcala": {
+    "file": "alcala.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Panorámica de Alcalá del Júcar",
+    "source": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_del_municipio_de_Alcal%C3%A1_del_J%C3%BAcar_(Espa%C3%B1a)._2026.jpg",
+    "author": "Juan Emilio Prades Bel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "obispos": {
+    "file": "obispos.webp",
+    "width": 720,
+    "height": 405,
+    "caption": "Pico del Obispo, macizo de Revolcadores",
+    "source": "https://commons.wikimedia.org/wiki/File:Pico_del_Obispo._Murcia.jpg",
+    "author": "Paconi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "talayon": {
+    "file": "talayon.webp",
+    "width": 720,
+    "height": 480,
+    "caption": "Cara suroeste del Talayón, Sierra de la Almenara",
+    "source": "https://commons.wikimedia.org/wiki/File:El_Talay%C3%B3n.jpg",
+    "author": "Jose Ignacio Martinez Navarro",
+    "license": "CC BY-SA 3.0 ES",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es/"
+  },
+  "castilloaguilas": {
+    "file": "castilloaguilas.webp",
+    "width": 720,
+    "height": 480,
+    "caption": "Castillo de San Juan de las Águilas",
+    "source": "https://commons.wikimedia.org/wiki/File:Castilloaguilasmurcia.jpg",
+    "author": "Gregorico",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "litoralaguilas": {
+    "file": "litoralaguilas.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Litoral oriental de Águilas · Isla del Fraile",
+    "source": "https://commons.wikimedia.org/wiki/File:Isla_del_Fraile_(%C3%81guilas)_04.jpg",
+    "author": "Mromsan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "barranquismoreal": {
+    "file": "barranquismoreal.webp",
+    "width": 720,
+    "height": 804,
+    "caption": "Barranquismo acuático · casco, arnés y calzado en uso",
+    "source": "https://commons.wikimedia.org/wiki/File:Canyoning.jpg",
+    "author": "Chung dalat",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "formiga": {
+    "file": "formiga.webp",
+    "width": 1200,
+    "height": 799,
+    "caption": "Cascada y badina del río Formiga, Sierra de Guara",
+    "source": "https://www.casasruralesierraguara.com/post/yo-el-formiga",
+    "author": "excursionesporhuesca",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "edit": false
+  },
+  "rio-verde": {
+    "file": "rio-verde.webp",
+    "width": 780,
+    "height": 679,
+    "caption": "Cascada de los Árboles Petrificados, cabecera de Río Verde (Ótivar)",
+    "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/cascada-de-los-%C3%A1rboles-petrificados/255035",
+    "author": "Junta de Andalucía · archivo actualizado el 18/04/2024",
+    "license": "Condiciones de reutilización",
+    "licenseUrl": "https://www.juntadeandalucia.es/medioambiente/portal/landing-page-%C3%ADndice/-/asset_publisher/zX2ouZa4r1Rf/content/generales-1/20151"
+  },
+  "castril-seco": {
+    "file": "castril-seco.webp",
+    "width": 780,
+    "height": 561,
+    "caption": "Barranco Seco, Sierra de Castril",
+    "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-actividad-espec-esp-nat/-/asset_publisher/3ocCazn1AeTs/content/barranquismo-en-el-parque-natural-sierra-de-castril/255035",
+    "author": "Junta de Andalucía · archivo actualizado el 08/03/2023",
+    "license": "Condiciones de reutilización",
+    "licenseUrl": "https://www.juntadeandalucia.es/medioambiente/portal/landing-page-%C3%ADndice/-/asset_publisher/zX2ouZa4r1Rf/content/generales-1/20151"
+  },
+  "escarpines": {
+    "file": "escarpines.webp",
+    "width": 720,
+    "height": 600,
+    "caption": "Escarpines de neopreno con suela reforzada",
+    "source": "https://commons.wikimedia.org/wiki/File:WetsuitBootPair.jpg",
+    "author": "Douglas Whitaker",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  "tarantula": {
+    "file": "tarantula.webp",
+    "width": 720,
+    "height": 540,
+    "caption": "Pies de gato La Sportiva Tarantula",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Sportiva_Tarantula_-_02.jpg",
+    "author": "Brett Jordan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
   }
 }
