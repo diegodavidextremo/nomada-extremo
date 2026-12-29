@@ -1,6 +1,173 @@
-/* Interactive enhancements: recommender (actividades), real Leaflet geographic map (zonas), and printable checklist (activity sheets). */
+/* Interactive enhancements (7 languages): checklist, 3-step recommender, real Leaflet OSM map, favorites ("Mi lista"), and pilot viability calculator. */
 (() => {
   'use strict';
+
+  const supported = ['es', 'en', 'fr', 'de', 'it', 'pt', 'nl'];
+  const getLang = () => {
+    const raw = (document.documentElement.lang || 'es').slice(0, 2).toLowerCase();
+    return supported.includes(raw) ? raw : 'es';
+  };
+
+  const I18N = {
+    es: {
+      ready: 'listo', reset: 'Reiniciar',
+      recKicker: 'Orientación rápida · 3 clics', recTitleA: '¿Qué actividad', recTitleB: 'te encaja?',
+      recLead: 'Elige entorno, experiencia y tiempo disponible para ver propuestas orientativas del catálogo.',
+      recEnv: '1. Entorno', recLevel: '2. Nivel', recTime: '3. Tiempo',
+      envMar: 'Mar y costa', envMontana: 'Montaña y BTT', envVertical: 'Vertical y roca', envAire: 'Aire', envMixto: 'Combinar',
+      lvlInicio: 'Primera vez', lvlIntermedio: 'Intermedio', lvlAvanzado: 'Avanzado',
+      tCorta: '1–3 h', tMedia: 'Media jornada', tLarga: 'Día completo',
+      seeCard: 'Ver ficha →', recNote: 'Sugerencia orientativa del proyecto académico. No sustituye valoración técnica ni reserva real.',
+      mapKicker: 'Cartografía real · Región de Murcia', mapTitleA: 'MAPA DE', mapTitleB: 'ZONAS',
+      fAll: 'Todas · 12', fBase: 'Base Águilas · 3', fNear: 'Cercanía · 1', fMurcia: 'Región de Murcia · 8',
+      lblEnv: 'Entorno', lblSeason: 'Mejor época', lblCoords: 'Coordenadas', openLoc: 'Abrir ubicación ↗',
+      mapLoading: 'Cargando mapa de la Región de Murcia…',
+      mapFallbackT: 'No se pudo cargar el mapa externo', mapFallbackP: 'Puedes explorar las 12 zonas usando los botones de abajo y el enlace «Abrir ubicación ↗».',
+      mapDisclaimer: 'Cartografía base © OpenStreetMap / © OpenTopoMap. Ubicaciones aproximadas de referencia académica.',
+      favSave: 'Guardar', favSaved: 'Guardada', favTitle: 'Mi lista de aventuras', favOpen: 'Ver lista', favClear: 'Vaciar lista', favPrint: 'Imprimir lista', favRemove: 'Quitar', favEmpty: 'Todavía no has guardado ninguna actividad.',
+      calcKicker: 'Simulación académica interactiva', calcTitle: 'Calculadora orientativa de viabilidad del piloto',
+      calcLead: 'Ajusta los parámetros para estimar ingresos, costes y punto de equilibrio (valores ficticios de demostración).',
+      cOutings: 'Salidas del piloto', cPeople: 'Personas / salida', cPrice: 'Precio orientativo / p.', cVar: 'Coste variable / p.', cFix: 'Coste fijo / salida',
+      rRev: 'Ingresos estimados', rCost: 'Costes totales', rNet: 'Resultado neto', rBreak: 'Punto de equilibrio', rPerOuting: 'pers./salida',
+      calcNote: 'Cálculo orientativo en cliente para la defensa de 2.º GMN. No constituye contabilidad ni presupuesto comercial real.'
+    },
+    en: {
+      ready: 'ready', reset: 'Reset',
+      recKicker: 'Quick guide · 3 clicks', recTitleA: 'Which activity', recTitleB: 'suits you?',
+      recLead: 'Pick environment, experience and time available to see indicative picks from the catalogue.',
+      recEnv: '1. Environment', recLevel: '2. Level', recTime: '3. Time',
+      envMar: 'Sea & coast', envMontana: 'Mountain & MTB', envVertical: 'Vertical & rock', envAire: 'Air', envMixto: 'Combine',
+      lvlInicio: 'First time', lvlIntermedio: 'Intermediate', lvlAvanzado: 'Advanced',
+      tCorta: '1–3 h', tMedia: 'Half day', tLarga: 'Full day',
+      seeCard: 'View card →', recNote: 'Indicative suggestion for the academic project. Does not replace technical assessment or real booking.',
+      mapKicker: 'Real cartography · Region of Murcia', mapTitleA: 'ZONE', mapTitleB: 'MAP',
+      fAll: 'All · 12', fBase: 'Águilas base · 3', fNear: 'Nearby · 1', fMurcia: 'Murcia region · 8',
+      lblEnv: 'Environment', lblSeason: 'Best season', lblCoords: 'Coordinates', openLoc: 'Open location ↗',
+      mapLoading: 'Loading Region of Murcia map…',
+      mapFallbackT: 'External map could not be loaded', mapFallbackP: 'You can still explore all 12 zones with the buttons below and «Open location ↗».',
+      mapDisclaimer: 'Base map © OpenStreetMap / © OpenTopoMap. Approximate academic reference locations.',
+      favSave: 'Save', favSaved: 'Saved', favTitle: 'My adventure list', favOpen: 'View list', favClear: 'Clear list', favPrint: 'Print list', favRemove: 'Remove', favEmpty: 'You have not saved any activities yet.',
+      calcKicker: 'Interactive academic simulation', calcTitle: 'Indicative pilot viability calculator',
+      calcLead: 'Adjust the sliders to estimate revenue, costs and break-even (demo figures).',
+      cOutings: 'Pilot outings', cPeople: 'People / outing', cPrice: 'Indicative price / p.', cVar: 'Variable cost / p.', cFix: 'Fixed cost / outing',
+      rRev: 'Estimated revenue', rCost: 'Total costs', rNet: 'Net result', rBreak: 'Break-even', rPerOuting: 'people/outing',
+      calcNote: 'Indicative client-side calculation for 2nd GMN presentation. Not real accounting or commercial quote.'
+    },
+    fr: {
+      ready: 'prêt', reset: 'Réinitialiser',
+      recKicker: 'Guide rapide · 3 clics', recTitleA: 'Quelle activité', recTitleB: 'vous convient ?',
+      recLead: 'Choisissez milieu, niveau et durée pour voir des suggestions indicatives du catalogue.',
+      recEnv: '1. Milieu', recLevel: '2. Niveau', recTime: '3. Durée',
+      envMar: 'Mer et côte', envMontana: 'Montagne et VTT', envVertical: 'Vertical et roche', envAire: 'Air', envMixto: 'Combiner',
+      lvlInicio: 'Débutant', lvlIntermedio: 'Intermédiaire', lvlAvanzado: 'Avancé',
+      tCorta: '1–3 h', tMedia: 'Demi-journée', tLarga: 'Journée complète',
+      seeCard: 'Voir la fiche →', recNote: 'Suggestion indicative du projet académique. Ne remplace pas un avis technique ni une réservation.',
+      mapKicker: 'Cartographie réelle · Murcie', mapTitleA: 'CARTE DES', mapTitleB: 'ZONES',
+      fAll: 'Toutes · 12', fBase: 'Base Águilas · 3', fNear: 'Proche · 1', fMurcia: 'Région de Murcie · 8',
+      lblEnv: 'Milieu', lblSeason: 'Meilleure saison', lblCoords: 'Coordonnées', openLoc: 'Ouvrir le lieu ↗',
+      mapLoading: 'Chargement de la carte…',
+      mapFallbackT: 'Carte externe indisponible', mapFallbackP: 'Explorez les 12 zones avec les boutons ci-dessous.',
+      mapDisclaimer: 'Fond © OpenStreetMap / © OpenTopoMap. Localisations approximatives à titre académique.',
+      favSave: 'Enregistrer', favSaved: 'Enregistrée', favTitle: 'Ma liste d’aventures', favOpen: 'Voir la liste', favClear: 'Vider', favPrint: 'Imprimer', favRemove: 'Retirer', favEmpty: 'Aucune activité enregistrée.',
+      calcKicker: 'Simulation académique', calcTitle: 'Calculateur indicatif de viabilité du pilote',
+      calcLead: 'Ajustez les paramètres pour estimer revenus, coûts et seuil de rentabilité.',
+      cOutings: 'Sorties du pilote', cPeople: 'Personnes / sortie', cPrice: 'Prix indicatif / p.', cVar: 'Coût variable / p.', cFix: 'Coût fixe / sortie',
+      rRev: 'Revenus estimés', rCost: 'Coûts totaux', rNet: 'Résultat net', rBreak: 'Seuil d’équilibre', rPerOuting: 'pers./sortie',
+      calcNote: 'Estimation indicative locale pour la soutenance 2.º GMN.'
+    },
+    de: {
+      ready: 'bereit', reset: 'Zurücksetzen',
+      recKicker: 'Schnellwahl · 3 Klicks', recTitleA: 'Welche Aktivität', recTitleB: 'passt zu dir?',
+      recLead: 'Wähle Umgebung, Niveau und Zeit für passende Vorschläge aus dem Katalog.',
+      recEnv: '1. Umgebung', recLevel: '2. Niveau', recTime: '3. Zeit',
+      envMar: 'Meer & Küste', envMontana: 'Berge & MTB', envVertical: 'Vertikal & Fels', envAire: 'Luft', envMixto: 'Kombinieren',
+      lvlInicio: 'Erstes Mal', lvlIntermedio: 'Mittel', lvlAvanzado: 'Fortgeschritten',
+      tCorta: '1–3 h', tMedia: 'Halbtag', tLarga: 'Ganztag',
+      seeCard: 'Aktivität ansehen →', recNote: 'Unverbindlicher Vorschlag des Studienprojekts.',
+      mapKicker: 'Echte Karte · Region Murcia', mapTitleA: 'GEBIETS', mapTitleB: 'KARTE',
+      fAll: 'Alle · 12', fBase: 'Basis Águilas · 3', fNear: 'Nähe · 1', fMurcia: 'Region Murcia · 8',
+      lblEnv: 'Umgebung', lblSeason: 'Beste Zeit', lblCoords: 'Koordinaten', openLoc: 'Ort öffnen ↗',
+      mapLoading: 'Karte wird geladen…',
+      mapFallbackT: 'Externe Karte nicht verfügbar', mapFallbackP: 'Nutze die Schaltflächen unten für alle 12 Gebiete.',
+      mapDisclaimer: 'Kartendaten © OpenStreetMap / © OpenTopoMap. Ungefähre Referenzpunkte.',
+      favSave: 'Merken', favSaved: 'Gemerkt', favTitle: 'Meine Abenteuerliste', favOpen: 'Liste öffnen', favClear: 'Leeren', favPrint: 'Drucken', favRemove: 'Entfernen', favEmpty: 'Noch keine Aktivitäten gespeichert.',
+      calcKicker: 'Akademische Simulation', calcTitle: 'Orientierungsrechner für das Pilotprojekt',
+      calcLead: 'Passe die Werte an, um Erlöse, Kosten und Break-even zu schätzen.',
+      cOutings: 'Pilot-Ausflüge', cPeople: 'Personen / Ausflug', cPrice: 'Richtpreis / P.', cVar: 'Variable Kosten / P.', cFix: 'Fixkosten / Ausflug',
+      rRev: 'Geschätzter Umsatz', rCost: 'Gesamtkosten', rNet: 'Nettoergebnis', rBreak: 'Break-even', rPerOuting: 'Pers./Ausflug',
+      calcNote: 'Unverbindliche Berechnung für die Präsentation 2.º GMN.'
+    },
+    it: {
+      ready: 'pronto', reset: 'Azzera',
+      recKicker: 'Guida rapida · 3 clic', recTitleA: 'Quale attività', recTitleB: 'fa per te?',
+      recLead: 'Scegli ambiente, livello e tempo per scoprire proposte indicative del catalogo.',
+      recEnv: '1. Ambiente', recLevel: '2. Livello', recTime: '3. Tempo',
+      envMar: 'Mare e costa', envMontana: 'Montagna e MTB', envVertical: 'Verticale e roccia', envAire: 'Aria', envMixto: 'Combina',
+      lvlInicio: 'Prima volta', lvlIntermedio: 'Intermedio', lvlAvanzado: 'Avanzato',
+      tCorta: '1–3 h', tMedia: 'Mezza giornata', tLarga: 'Intera giornata',
+      seeCard: 'Vedi scheda →', recNote: 'Suggerimento indicativo del progetto accademico.',
+      mapKicker: 'Cartografia reale · Murcia', mapTitleA: 'MAPPA DELLE', mapTitleB: 'ZONE',
+      fAll: 'Tutte · 12', fBase: 'Base Águilas · 3', fNear: 'Vicine · 1', fMurcia: 'Regione di Murcia · 8',
+      lblEnv: 'Ambiente', lblSeason: 'Periodo ideale', lblCoords: 'Coordinate', openLoc: 'Apri luogo ↗',
+      mapLoading: 'Caricamento mappa…',
+      mapFallbackT: 'Mappa esterna non disponibile', mapFallbackP: 'Usa i pulsanti qui sotto per esplorare le 12 zone.',
+      mapDisclaimer: 'Mappa base © OpenStreetMap / © OpenTopoMap. Posizioni indicative.',
+      favSave: 'Salva', favSaved: 'Salvata', favTitle: 'La mia lista avventure', favOpen: 'Apri lista', favClear: 'Svuota', favPrint: 'Stampa', favRemove: 'Rimuovi', favEmpty: 'Nessuna attività salvata.',
+      calcKicker: 'Simulazione accademica', calcTitle: 'Calcolatore indicativo del pilota',
+      calcLead: 'Regola i parametri per stimare ricavi, costi e pareggio.',
+      cOutings: 'Uscite pilota', cPeople: 'Persone / uscita', cPrice: 'Prezzo indic. / p.', cVar: 'Costo var. / p.', cFix: 'Costo fisso / uscita',
+      rRev: 'Ricavi stimati', rCost: 'Costi totali', rNet: 'Risultato netto', rBreak: 'Pareggio', rPerOuting: 'pers./uscita',
+      calcNote: 'Stima indicativa locale per la presentazione 2.º GMN.'
+    },
+    pt: {
+      ready: 'pronto', reset: 'Reiniciar',
+      recKicker: 'Guia rápido · 3 cliques', recTitleA: 'Que atividade', recTitleB: 'te encaixa?',
+      recLead: 'Escolhe meio, experiência e tempo disponível para ver sugestões do catálogo.',
+      recEnv: '1. Meio', recLevel: '2. Nível', recTime: '3. Tempo',
+      envMar: 'Mar e costa', envMontana: 'Montanha e BTT', envVertical: 'Vertical e rocha', envAire: 'Ar', envMixto: 'Combinar',
+      lvlInicio: 'Primeira vez', lvlIntermedio: 'Intermédio', lvlAvanzado: 'Avançado',
+      tCorta: '1–3 h', tMedia: 'Meio dia', tLarga: 'Dia completo',
+      seeCard: 'Ver ficha →', recNote: 'Sugestão orientativa do projeto académico.',
+      mapKicker: 'Cartografia real · Múrcia', mapTitleA: 'MAPA DE', mapTitleB: 'ZONAS',
+      fAll: 'Todas · 12', fBase: 'Base Águilas · 3', fNear: 'Perto · 1', fMurcia: 'Região de Múrcia · 8',
+      lblEnv: 'Meio', lblSeason: 'Melhor época', lblCoords: 'Coordenadas', openLoc: 'Abrir local ↗',
+      mapLoading: 'A carregar mapa…',
+      mapFallbackT: 'Mapa externo indisponível', mapFallbackP: 'Explora as 12 zonas com os botões abaixo.',
+      mapDisclaimer: 'Mapa base © OpenStreetMap / © OpenTopoMap. Localizações aproximadas.',
+      favSave: 'Guardar', favSaved: 'Guardada', favTitle: 'A minha lista de aventuras', favOpen: 'Ver lista', favClear: 'Limpar', favPrint: 'Imprimir', favRemove: 'Remover', favEmpty: 'Ainda não guardaste atividades.',
+      calcKicker: 'Simulação académica', calcTitle: 'Calculadora orientativa de viabilidade',
+      calcLead: 'Ajusta os valores para estimar receitas, custos e ponto de equilíbrio.',
+      cOutings: 'Saídas do piloto', cPeople: 'Pessoas / saída', cPrice: 'Preço indic. / p.', cVar: 'Custo var. / p.', cFix: 'Custo fixo / saída',
+      rRev: 'Receitas estimadas', rCost: 'Custos totais', rNet: 'Resultado líquido', rBreak: 'Ponto de equilíbrio', rPerOuting: 'pess./saída',
+      calcNote: 'Estimativa orientativa para apresentação 2.º GMN.'
+    },
+    nl: {
+      ready: 'klaar', reset: 'Opnieuw',
+      recKicker: 'Snelle keuze · 3 klikken', recTitleA: 'Welke activiteit', recTitleB: 'past bij jou?',
+      recLead: 'Kies omgeving, niveau en beschikbare tijd voor suggesties uit de catalogus.',
+      recEnv: '1. Omgeving', recLevel: '2. Niveau', recTime: '3. Tijd',
+      envMar: 'Zee & kust', envMontana: 'Bergen & MTB', envVertical: 'Verticaal & rots', envAire: 'Lucht', envMixto: 'Combineren',
+      lvlInicio: 'Eerste keer', lvlIntermedio: 'Gemiddeld', lvlAvanzado: 'Gevorderd',
+      tCorta: '1–3 u', tMedia: 'Halve dag', tLarga: 'Hele dag',
+      seeCard: 'Bekijk fiche →', recNote: 'Indicatieve suggestie voor het studieproject.',
+      mapKicker: 'Echte kaart · Regio Murcia', mapTitleA: 'GEBIEDEN', mapTitleB: 'KAART',
+      fAll: 'Alle · 12', fBase: 'Basis Águilas · 3', fNear: 'Dichtbij · 1', fMurcia: 'Regio Murcia · 8',
+      lblEnv: 'Omgeving', lblSeason: 'Beste tijd', lblCoords: 'Coördinaten', openLoc: 'Locatie openen ↗',
+      mapLoading: 'Kaart laden…',
+      mapFallbackT: 'Externe kaart niet beschikbaar', mapFallbackP: 'Gebruik de knoppen hieronder voor alle 12 gebieden.',
+      mapDisclaimer: 'Kaart © OpenStreetMap / © OpenTopoMap. Indicatieve locaties.',
+      favSave: 'Bewaren', favSaved: 'Bewaard', favTitle: 'Mijn avonturenlijst', favOpen: 'Bekijk lijst', favClear: 'Legen', favPrint: 'Afdrukken', favRemove: 'Verwijderen', favEmpty: 'Je hebt nog geen activiteiten bewaard.',
+      calcKicker: 'Academische simulatie', calcTitle: 'Indicatieve haalbaarheidscalculator',
+      calcLead: 'Pas de waarden aan voor een schatting van omzet, kosten en break-even.',
+      cOutings: 'Pilot-tochten', cPeople: 'Personen / tocht', cPrice: 'Richtprijs / p.', cVar: 'Var. kosten / p.', cFix: 'Vaste kosten / tocht',
+      rRev: 'Geschatte omzet', rCost: 'Totale kosten', rNet: 'Nettoresultaat', rBreak: 'Break-even', rPerOuting: 'pers./tocht',
+      calcNote: 'Indicatieve berekening voor de 2.º GMN-presentatie.'
+    }
+  };
+  const tr = key => (I18N[getLang()] || I18N.es)[key] || I18N.es[key] || key;
+
+  const updaters = [];
+  window.addEventListener('noext:languagechange', () => updaters.forEach(fn => fn()));
 
   // 1. Interactive & printable preparation checklist on .site-activity pages
   function initChecklist() {
@@ -27,7 +194,6 @@
     const reset = document.createElement('button');
     reset.type = 'button';
     reset.className = 'prep-checklist__reset';
-    reset.textContent = 'Reiniciar';
     header.append(count, reset);
 
     const list = document.createElement('ul');
@@ -36,7 +202,8 @@
 
     const update = () => {
       const done = checkboxes.filter(cb => cb.checked).length;
-      count.textContent = `${done} / ${checkboxes.length} listo`;
+      count.textContent = `${done} / ${checkboxes.length} ${tr('ready')}`;
+      reset.textContent = tr('reset');
     };
 
     parts.forEach((labelText, idx) => {
@@ -72,11 +239,141 @@
     });
 
     update();
+    updaters.push(update);
     wrap.append(header, list);
     firstP.after(wrap);
   }
 
-  // 2. Interactive 3-step activity recommender on actividades.html
+  // 2. Favorites ("Mi lista de aventuras") in localStorage
+  function initFavorites() {
+    const FAV_KEY = 'noext-favorites';
+    const readFavs = () => { try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]') || []; } catch (_) { return []; } };
+    const saveFavs = list => { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (_) {} };
+    const isFav = href => readFavs().some(item => item.href === href);
+    const toggleFav = item => {
+      const list = readFavs();
+      const idx = list.findIndex(x => x.href === item.href);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(item);
+      saveFavs(list);
+      refreshUI();
+    };
+
+    const buttons = [];
+    let bar = null;
+    let modal = null;
+
+    const makeBtn = (item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fav-btn';
+      btn.dataset.favHref = item.href;
+      btn.addEventListener('click', () => toggleFav(item));
+      buttons.push({ btn, item });
+      return btn;
+    };
+
+    // Attach buttons on catalog cards
+    if (document.body.classList.contains('actividades-page')) {
+      document.querySelectorAll('.ficha[id]').forEach(card => {
+        const title = card.querySelector('.ficha-titulo')?.textContent.trim();
+        const detail = card.querySelector('a.catalog-detail-link');
+        const href = detail ? detail.getAttribute('href') : ('actividades.html#' + card.id);
+        if (!title) return;
+        const body = card.querySelector('.ficha-cuerpo');
+        if (body && !card.querySelector('.fav-btn')) {
+          body.append(makeBtn({ title, href }));
+        }
+      });
+
+      const host = document.getElementById('filtros-actividades')?.querySelector('.container');
+      if (host) {
+        bar = document.createElement('div');
+        bar.className = 'fav-bar';
+        bar.hidden = true;
+        bar.innerHTML = `<strong data-fav-summary></strong><div class="fav-bar-actions"><button type="button" class="btn btn-mar" data-fav-open style="font-size:.7rem;min-height:38px;"></button></div>`;
+        host.append(bar);
+      }
+    }
+
+    // Attach button on individual activity sheet
+    if (document.body.classList.contains('site-activity')) {
+      const actions = document.querySelector('.nomada-hero-actions');
+      const title = document.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim();
+      const href = location.pathname.split('/').pop() || 'index.html';
+      if (actions && title && !actions.querySelector('.fav-btn')) {
+        actions.append(makeBtn({ title, href }));
+      }
+    }
+
+    const ensureModal = () => {
+      if (modal) return modal;
+      modal = document.createElement('div');
+      modal.className = 'fav-modal-backdrop';
+      modal.hidden = true;
+      modal.innerHTML = `<section class="fav-modal" role="dialog" aria-modal="true" aria-labelledby="fav-modal-title"><div class="fav-modal__head"><h3 id="fav-modal-title"></h3><button type="button" class="fav-modal__close" aria-label="Cerrar">×</button></div><ul class="fav-modal__list"></ul><div class="fav-modal__foot"><button type="button" class="btn btn-mar" data-fav-print></button><button type="button" class="btn btn-outline" data-fav-clear></button></div></section>`;
+      document.body.append(modal);
+      modal.querySelector('.fav-modal__close').addEventListener('click', () => { modal.hidden = true; });
+      modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
+      modal.querySelector('[data-fav-print]').addEventListener('click', () => window.print());
+      modal.querySelector('[data-fav-clear]').addEventListener('click', () => { saveFavs([]); refreshUI(); });
+      return modal;
+    };
+
+    if (bar) {
+      bar.querySelector('[data-fav-open]').addEventListener('click', () => {
+        ensureModal().hidden = false;
+        refreshUI();
+      });
+    }
+
+    function refreshUI() {
+      const list = readFavs();
+      buttons.forEach(({ btn, item }) => {
+        const active = list.some(x => x.href === item.href);
+        btn.setAttribute('aria-pressed', String(active));
+        btn.textContent = (active ? '★ ' : '☆ ') + tr(active ? 'favSaved' : 'favSave');
+      });
+      if (bar) {
+        bar.hidden = list.length === 0;
+        bar.querySelector('[data-fav-summary]').textContent = `${tr('favTitle')}: ${list.length}`;
+        bar.querySelector('[data-fav-open]').textContent = tr('favOpen');
+      }
+      if (modal) {
+        modal.querySelector('#fav-modal-title').textContent = tr('favTitle');
+        modal.querySelector('[data-fav-print]').textContent = tr('favPrint');
+        modal.querySelector('[data-fav-clear]').textContent = tr('favClear');
+        const ul = modal.querySelector('.fav-modal__list');
+        ul.replaceChildren();
+        if (!list.length) {
+          const li = document.createElement('li');
+          li.textContent = tr('favEmpty');
+          ul.append(li);
+        } else {
+          list.forEach(item => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = item.href;
+            a.textContent = item.title;
+            const rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'fav-modal__remove';
+            rm.textContent = tr('favRemove');
+            rm.addEventListener('click', () => toggleFav(item));
+            li.append(a, rm);
+            ul.append(li);
+          });
+        }
+      }
+    }
+
+    if (buttons.length) {
+      refreshUI();
+      updaters.push(refreshUI);
+    }
+  }
+
+  // 3. Interactive 3-step activity recommender on actividades.html (7 languages)
   function initRecommender() {
     if (!document.body.classList.contains('actividades-page')) return;
     const target = document.getElementById('top-fichas');
@@ -107,44 +404,46 @@
       <div class="container">
         <div class="rec-card">
           <div class="rec-head">
-            <span class="label">Orientación rápida · 3 clics</span>
-            <h2 class="titulo">¿Qué actividad <span class="mar">te encaja?</span></h2>
-            <p class="texto">Elige entorno, experiencia y tiempo disponible para ver propuestas orientativas del catálogo.</p>
+            <span class="label" data-rec-i18n="recKicker"></span>
+            <h2 class="titulo"><span data-rec-i18n="recTitleA"></span> <span class="mar" data-rec-i18n="recTitleB"></span></h2>
+            <p class="texto" data-rec-i18n="recLead"></p>
           </div>
           <div class="rec-controls">
-            <fieldset><legend>1. Entorno</legend>
+            <fieldset><legend data-rec-i18n="recEnv"></legend>
               <div class="rec-options" data-rec-group="env">
-                <button type="button" data-val="mar" aria-pressed="true">Mar y costa</button>
-                <button type="button" data-val="montana" aria-pressed="false">Montaña y BTT</button>
-                <button type="button" data-val="vertical" aria-pressed="false">Vertical y roca</button>
-                <button type="button" data-val="aire" aria-pressed="false">Aire</button>
-                <button type="button" data-val="mixto" aria-pressed="false">Combinar</button>
+                <button type="button" data-val="mar" data-rec-i18n="envMar" aria-pressed="true"></button>
+                <button type="button" data-val="montana" data-rec-i18n="envMontana" aria-pressed="false"></button>
+                <button type="button" data-val="vertical" data-rec-i18n="envVertical" aria-pressed="false"></button>
+                <button type="button" data-val="aire" data-rec-i18n="envAire" aria-pressed="false"></button>
+                <button type="button" data-val="mixto" data-rec-i18n="envMixto" aria-pressed="false"></button>
               </div>
             </fieldset>
-            <fieldset><legend>2. Nivel</legend>
+            <fieldset><legend data-rec-i18n="recLevel"></legend>
               <div class="rec-options" data-rec-group="level">
-                <button type="button" data-val="inicio" aria-pressed="true">Primera vez</button>
-                <button type="button" data-val="intermedio" aria-pressed="false">Intermedio</button>
-                <button type="button" data-val="avanzado" aria-pressed="false">Avanzado</button>
+                <button type="button" data-val="inicio" data-rec-i18n="lvlInicio" aria-pressed="true"></button>
+                <button type="button" data-val="intermedio" data-rec-i18n="lvlIntermedio" aria-pressed="false"></button>
+                <button type="button" data-val="avanzado" data-rec-i18n="lvlAvanzado" aria-pressed="false"></button>
               </div>
             </fieldset>
-            <fieldset><legend>3. Tiempo</legend>
+            <fieldset><legend data-rec-i18n="recTime"></legend>
               <div class="rec-options" data-rec-group="time">
-                <button type="button" data-val="corta" aria-pressed="true">1–3 h</button>
-                <button type="button" data-val="media" aria-pressed="false">Media jornada</button>
-                <button type="button" data-val="larga" aria-pressed="false">Día completo</button>
+                <button type="button" data-val="corta" data-rec-i18n="tCorta" aria-pressed="true"></button>
+                <button type="button" data-val="media" data-rec-i18n="tMedia" aria-pressed="false"></button>
+                <button type="button" data-val="larga" data-rec-i18n="tLarga" aria-pressed="false"></button>
               </div>
             </fieldset>
           </div>
           <div class="rec-results" aria-live="polite"></div>
-          <p class="rec-note">Sugerencia orientativa del proyecto académico. No sustituye valoración técnica ni reserva real.</p>
+          <p class="rec-note" data-rec-i18n="recNote"></p>
         </div>
       </div>`;
 
     const state = { env: 'mar', level: 'inicio', time: 'corta' };
     const resultsEl = section.querySelector('.rec-results');
+    const localTx = text => (getLang() !== 'es' && typeof window.noextTranslate === 'function' ? window.noextTranslate(text) : text);
 
     const render = () => {
+      section.querySelectorAll('[data-rec-i18n]').forEach(el => { el.textContent = tr(el.dataset.recI18n); });
       const scored = catalog
         .map(item => ({
           item,
@@ -158,9 +457,9 @@
 
       resultsEl.innerHTML = scored.map(item => `
         <article class="rec-result">
-          <h3>${item.title}</h3>
-          <p>${item.why}</p>
-          <a class="btn btn-mar" href="${item.href}">Ver ficha →</a>
+          <h3>${localTx(item.title)}</h3>
+          <p>${localTx(item.why)}</p>
+          <a class="btn btn-mar" href="${item.href}">${tr('seeCard')}</a>
         </article>`).join('');
     };
 
@@ -175,10 +474,11 @@
     });
 
     render();
+    updaters.push(render);
     target.before(section);
   }
 
-  // 3. Real interactive geographic map on zonas.html (Leaflet + CartoDB Voyager / OpenStreetMap with real GPS coords)
+  // 4. Real interactive geographic map on zonas.html (Leaflet + OpenStreetMap + OpenTopoMap)
   function loadLeaflet() {
     if (window.L) return Promise.resolve(window.L);
     return new Promise((resolve, reject) => {
@@ -233,19 +533,19 @@
     wrapper.innerHTML = `
       <span id="nomada-svg-map" aria-hidden="true"></span>
       <div class="container">
-        <span class="label">Cartografía real · Región de Murcia</span>
-        <h2 class="titulo">MAPA DE <span class="mar">ZONAS</span></h2>
+        <span class="label" data-map-i18n="mapKicker"></span>
+        <h2 class="titulo"><span data-map-i18n="mapTitleA"></span> <span class="mar" data-map-i18n="mapTitleB"></span></h2>
         <div class="divisor"></div>
         <div class="zone-map-filters" role="group" aria-label="Filtrar zonas del mapa">
-          <button type="button" data-map-filter="all" aria-pressed="true">Todas · 12</button>
-          <button type="button" data-map-filter="base" aria-pressed="false">Base Águilas · 3</button>
-          <button type="button" data-map-filter="cercania" aria-pressed="false">Cercanía · 1</button>
-          <button type="button" data-map-filter="murcia" aria-pressed="false">Región de Murcia · 8</button>
+          <button type="button" data-map-filter="all" data-map-i18n="fAll" aria-pressed="true"></button>
+          <button type="button" data-map-filter="base" data-map-i18n="fBase" aria-pressed="false"></button>
+          <button type="button" data-map-filter="cercania" data-map-i18n="fNear" aria-pressed="false"></button>
+          <button type="button" data-map-filter="murcia" data-map-i18n="fMurcia" aria-pressed="false"></button>
         </div>
         <div class="zone-map-layout">
           <div class="zone-map-stage">
             <div id="nomada-leaflet-map" class="zone-leaflet-canvas" aria-label="Mapa interactivo real de las zonas de aventura en Águilas y la Región de Murcia">
-              <div class="zone-map-loading">Cargando mapa de la Región de Murcia…</div>
+              <div class="zone-map-loading" data-map-i18n="mapLoading"></div>
             </div>
             <div class="zone-map-chips" role="list" aria-label="Acceso rápido a zonas"></div>
           </div>
@@ -253,16 +553,16 @@
             <span class="zone-kicker"></span>
             <h3></h3>
             <dl class="zone-map-facts">
-              <div><dt>Entorno</dt><dd data-zone-env></dd></div>
-              <div><dt>Mejor época</dt><dd data-zone-season></dd></div>
-              <div><dt>Coordenadas</dt><dd data-zone-coords></dd></div>
+              <div><dt data-map-i18n="lblEnv"></dt><dd data-zone-env></dd></div>
+              <div><dt data-map-i18n="lblSeason"></dt><dd data-zone-season></dd></div>
+              <div><dt data-map-i18n="lblCoords"></dt><dd data-zone-coords></dd></div>
             </dl>
             <p></p>
             <div class="zone-map-actions">
               <a class="btn btn-mar" data-zone-cta href="#"></a>
-              <a class="btn btn-outline" data-zone-gmaps href="#" target="_blank" rel="noopener noreferrer">Abrir ubicación ↗</a>
+              <a class="btn btn-outline" data-zone-gmaps data-map-i18n="openLoc" href="#" target="_blank" rel="noopener noreferrer"></a>
             </div>
-            <small class="zone-map-disclaimer">Cartografía base © OpenStreetMap / © OpenTopoMap. Ubicaciones aproximadas de referencia académica.</small>
+            <small class="zone-map-disclaimer" data-map-i18n="mapDisclaimer"></small>
           </aside>
         </div>
       </div>`;
@@ -276,6 +576,10 @@
     let activeId = zones[0].id;
     let currentFilter = 'all';
     const markers = new Map();
+
+    const applyMapLabels = () => {
+      wrapper.querySelectorAll('[data-map-i18n]').forEach(el => { el.textContent = tr(el.dataset.mapI18n); });
+    };
 
     const pinStyle = (z, isActive) => ({
       radius: isActive ? 10 : (z.group === 'base' ? 8 : 6.5),
@@ -357,6 +661,8 @@
       btn.addEventListener('click', () => applyFilter(btn.dataset.mapFilter));
     });
 
+    applyMapLabels();
+    updaters.push(applyMapLabels);
     renderChips('all');
     renderDetail(zones[0]);
 
@@ -391,17 +697,81 @@
         if (currentFilter !== 'all') applyFilter(currentFilter);
       })
       .catch(() => {
-        mapEl.innerHTML = `<div class="zone-map-fallback"><strong>No se pudo cargar el mapa externo</strong><span>Puedes explorar igualmente las 12 zonas usando los botones de abajo y el enlace «Abrir ubicación ↗».</span></div>`;
+        mapEl.innerHTML = `<div class="zone-map-fallback"><strong>${tr('mapFallbackT')}</strong><span>${tr('mapFallbackP')}</span></div>`;
       });
+  }
+
+  // 5. Interactive pilot viability calculator on proyecto-intermodular.html
+  function initPilotCalculator() {
+    const section = document.getElementById('viabilidad');
+    if (!section || document.getElementById('pilot-viability-calc')) return;
+
+    const card = document.createElement('div');
+    card.id = 'pilot-viability-calc';
+    card.className = 'pilot-calc';
+    card.innerHTML = `
+      <div class="pilot-calc__head">
+        <span class="label" data-calc-i18n="calcKicker"></span>
+        <h3 data-calc-i18n="calcTitle"></h3>
+        <p data-calc-i18n="calcLead"></p>
+      </div>
+      <div class="pilot-calc__inputs">
+        <div class="pilot-calc__field"><label for="pc-outings"><span data-calc-i18n="cOutings"></span><output id="pc-outings-o">6</output></label><input id="pc-outings" type="range" min="1" max="24" value="6"></div>
+        <div class="pilot-calc__field"><label for="pc-people"><span data-calc-i18n="cPeople"></span><output id="pc-people-o">10</output></label><input id="pc-people" type="range" min="2" max="20" value="10"></div>
+        <div class="pilot-calc__field"><label for="pc-price"><span data-calc-i18n="cPrice"></span><output id="pc-price-o">25 €</output></label><input id="pc-price" type="range" min="10" max="80" step="5" value="25"></div>
+        <div class="pilot-calc__field"><label for="pc-var"><span data-calc-i18n="cVar"></span><output id="pc-var-o">6 €</output></label><input id="pc-var" type="range" min="0" max="30" step="1" value="6"></div>
+        <div class="pilot-calc__field"><label for="pc-fix"><span data-calc-i18n="cFix"></span><output id="pc-fix-o">90 €</output></label><input id="pc-fix" type="range" min="0" max="300" step="10" value="90"></div>
+      </div>
+      <div class="pilot-calc__results" aria-live="polite">
+        <div class="pilot-calc__kpi"><span data-calc-i18n="rRev"></span><strong id="pc-rev">0 €</strong></div>
+        <div class="pilot-calc__kpi"><span data-calc-i18n="rCost"></span><strong id="pc-cost">0 €</strong></div>
+        <div class="pilot-calc__kpi pilot-calc__kpi--accent"><span data-calc-i18n="rNet"></span><strong id="pc-net">0 €</strong></div>
+        <div class="pilot-calc__kpi"><span data-calc-i18n="rBreak"></span><strong id="pc-break">0</strong></div>
+      </div>
+      <p class="pilot-calc__note" data-calc-i18n="calcNote"></p>`;
+
+    const update = () => {
+      card.querySelectorAll('[data-calc-i18n]').forEach(el => { el.textContent = tr(el.dataset.calcI18n); });
+      const outings = +card.querySelector('#pc-outings').value;
+      const people = +card.querySelector('#pc-people').value;
+      const price = +card.querySelector('#pc-price').value;
+      const varCost = +card.querySelector('#pc-var').value;
+      const fixCost = +card.querySelector('#pc-fix').value;
+
+      card.querySelector('#pc-outings-o').textContent = outings;
+      card.querySelector('#pc-people-o').textContent = people;
+      card.querySelector('#pc-price-o').textContent = `${price} €`;
+      card.querySelector('#pc-var-o').textContent = `${varCost} €`;
+      card.querySelector('#pc-fix-o').textContent = `${fixCost} €`;
+
+      const rev = outings * people * price;
+      const cost = outings * (fixCost + people * varCost);
+      const net = rev - cost;
+      const margin = price - varCost;
+      const breakEven = margin > 0 ? Math.ceil(fixCost / margin) : '—';
+
+      const fmt = n => n.toLocaleString('es-ES') + ' €';
+      card.querySelector('#pc-rev').textContent = fmt(rev);
+      card.querySelector('#pc-cost').textContent = fmt(cost);
+      card.querySelector('#pc-net').textContent = (net > 0 ? '+' : '') + fmt(net);
+      card.querySelector('#pc-break').textContent = typeof breakEven === 'number' ? `${breakEven} ${tr('rPerOuting')}` : '—';
+    };
+
+    card.querySelectorAll('input[type="range"]').forEach(r => r.addEventListener('input', update));
+    section.append(card);
+    update();
+    updaters.push(update);
   }
 
   const run = () => {
     initChecklist();
+    initFavorites();
     initRecommender();
     initZoneMap();
+    initPilotCalculator();
     if (location.hash) {
       const id = decodeURIComponent(location.hash.slice(1));
-      if (['mapa-interactivo', 'nomada-svg-map', 'activity-recommender', 'material-y-condiciones'].includes(id)) {
+      if (['mapa-interactivo', 'nomada-svg-map', 'activity-recommender', 'material-y-condiciones', 'pilot-viability-calc'].includes(id)) {
         const el = document.getElementById(id);
         if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'auto', block: 'start' }));
       }

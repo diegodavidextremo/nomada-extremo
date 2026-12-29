@@ -390,7 +390,7 @@
 
 // Carga la capa modular de animaciones sin obligar a duplicar imports en cada HTML.
 (function loadNoextEnhancementLayer(){
-  var version = '20261229-4';
+  var version = '20261229-5';
 
   ['navbar','ui-extras','interactive-enhancements'].forEach(function(name){
     var src = 'assets/js/' + name + '.js?v=' + version;
@@ -400,4 +400,10 @@
     script.src = src;
     document.body.appendChild(script);
   });
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js?v=' + version).catch(function(){});
+    }, { once: true });
+  }
 })();
