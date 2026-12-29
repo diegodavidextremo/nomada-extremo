@@ -221,14 +221,15 @@ section { padding:6.5rem 0; }
 /* Menú móvil */
 .nav-mobile-menu {
   position:fixed; inset:0; z-index:999;
-  background: rgba(15,26,19,0.97);
+  background: #0d2029;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:0.4rem; opacity:0; visibility:hidden; transition:all 0.3s;
+  gap:0.4rem; opacity:0; visibility:hidden; transition:opacity 0.22s ease, visibility 0.22s ease;
 }
 .nav-mobile-menu.open { opacity:1; visibility:visible; }
 .nav-mobile-menu a { font-family:var(--display); font-size:2.5rem; letter-spacing:3px; color:var(--crema); transition:color var(--trans); }
 .nav-mobile-menu a:hover { color:var(--arena); }
-.nav-mobile-close { position:absolute; top:1.5rem; right:1.5rem; font-size:1.5rem; color:var(--gris-calido); cursor:pointer; background:none; border:none; }
+.nav-mobile-close { position:absolute; top:1.25rem; right:1.25rem; width:44px; height:44px; display:grid; place-items:center; border-radius:50%; font-size:1.65rem; line-height:1; color:#ffffff; cursor:pointer; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.28); }
+.nav-mobile-close:hover, .nav-mobile-close:focus-visible { background:rgba(255,255,255,0.26); }
 
 /* ─── BREADCRUMB ─── */
 .breadcrumb { padding:0.7rem 0; margin-bottom:1rem; }
@@ -297,8 +298,8 @@ section { padding:6.5rem 0; }
   display:flex; flex-direction:column; align-items:center; gap:0.4rem; z-index:3;
 
 }
-.hero-scroll span { font-size:0.58rem; letter-spacing:4px; text-transform:uppercase; color:rgba(200,189,181,0.7); }
-.scroll-line { width:1px; height:50px; background:linear-gradient(to bottom, var(--arena-claro), transparent); }
+.hero-scroll span { font-size:0.65rem; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:rgba(22,59,69,0.92); }
+.scroll-line { width:1.5px; height:44px; background:linear-gradient(to bottom, rgba(22,59,69,0.85), rgba(22,59,69,0.15)); }
 
 /* Hero mini (páginas interiores) */
 .page-hero {

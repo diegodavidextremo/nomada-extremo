@@ -198,7 +198,7 @@
   const searchItems = [
     ['2.º GMN','Aprender','Curso activo 2026-2027, matrícula y profesorado.','segundo-gmn.html','GM2','segundo 2026 2027 profesores matrícula'],
     ['Inicio','Marca','Portada y visión general del proyecto.','index.html','IN','portada home aventura'],
-    ['Actividades','Experiencias','Catálogo por medio, nivel, territorio y formato.','actividades.html','EX','deportes catálogo mar montaña aire vertical'],
+    ['Actividades','Experiencias','Catálogo por medio, nivel, territorio y formato.','actividades.html','EX','deportes catálogo mar montaña aire vertical kayak snorkel buceo escalada ferrata rapel parapente paramotor btt coasteering barranquismo rafting e-foil wingfoil kitesurf windsurf'],
     ['Guía de actividades','Experiencias','Comparativas y criterios para elegir cada experiencia.','guia-actividades.html','GU','comparar puenting snorkel trekking'],
     ['Packs y bonos','Experiencias','Combinaciones, formatos especiales y bonos regalo.','packs.html','PK','packs regalo premium'],
     ['Zonas de aventura','Territorio','Águilas, Murcia y salidas especiales de referencia.','zonas.html','ZO','lugares zonas águilas murcia'],
@@ -234,40 +234,52 @@
   ].map(([title,category,description,href,icon,aliases]) => ({title,category,description,href,icon,aliases}));
 
   const copy = {
-    es:{placeholder:'Buscar actividades, zonas, escuela, seguridad…',quick:'Accesos rápidos',emptyTitle:'No encontramos coincidencias',emptyText:'Prueba con otra actividad, zona o tema.',close:'Cerrar buscador',search:'Buscar en Nómada Extremo',open:'Abrir buscador',keys:'Flechas para navegar · Intro para abrir',escape:'Esc para cerrar',generic:'Abre la página para explorar esta sección.',universe:'Universo'},
-    en:{placeholder:'Search activities, areas, school, safety…',quick:'Quick access',emptyTitle:'No matches found',emptyText:'Try another activity, area or topic.',close:'Close search',search:'Search Nómada Extremo',open:'Open search',keys:'Arrows to navigate · Enter to open',escape:'Esc to close',generic:'Open the page to explore this section.',universe:'Universe'}, nl: {"placeholder":"Zoeken activiteiten, gebieden, school, veiligheid ...","quick":"Snelle toegang","emptyTitle":"Geen overeenkomsten gevonden","emptyText":"Probeer een andere activiteit, gebied of onderwerp.","close":"Zoeken sluiten","search":"Zoeken Nómada Extremo","open":"Zoeken openen","keys":"Te navigeren pijlen · Voer in om te openen","escape":"Esc om te sluiten","generic":"Open de pagina om deze sectie te verkennen.","universe":"Universum"},
-    fr:{placeholder:'Rechercher activités, zones, école, sécurité…',quick:'Accès rapides',emptyTitle:'Aucun résultat',emptyText:'Essayez une autre activité, zone ou sujet.',close:'Fermer la recherche',search:'Rechercher dans Nómada Extremo',open:'Ouvrir la recherche',keys:'Flèches pour naviguer · Entrée pour ouvrir',escape:'Échap pour fermer',generic:'Ouvrez la page pour explorer cette section.',universe:'Univers'},
-    de:{placeholder:'Aktivitäten, Gebiete, Schule, Sicherheit suchen…',quick:'Schnellzugriff',emptyTitle:'Keine Treffer gefunden',emptyText:'Versuche eine andere Aktivität oder Region.',close:'Suche schließen',search:'Nómada Extremo durchsuchen',open:'Suche öffnen',keys:'Pfeiltasten zum Navigieren · Enter zum Öffnen',escape:'Esc zum Schließen',generic:'Öffne die Seite, um diesen Bereich zu erkunden.',universe:'Universum'},
-    it:{placeholder:'Cerca attività, zone, scuola, sicurezza…',quick:'Accessi rapidi',emptyTitle:'Nessun risultato',emptyText:'Prova un’altra attività, zona o argomento.',close:'Chiudi ricerca',search:'Cerca in Nómada Extremo',open:'Apri ricerca',keys:'Frecce per navigare · Invio per aprire',escape:'Esc per chiudere',generic:'Apri la pagina per esplorare questa sezione.',universe:'Universo'},
-    pt:{placeholder:'Pesquisar atividades, zonas, escola, segurança…',quick:'Acessos rápidos',emptyTitle:'Nenhum resultado',emptyText:'Tente outra atividade, zona ou tema.',close:'Fechar pesquisa',search:'Pesquisar no Nómada Extremo',open:'Abrir pesquisa',keys:'Setas para navegar · Enter para abrir',escape:'Esc para fechar',generic:'Abra a página para explorar esta secção.',universe:'Universo'}
+    es:{placeholder:'Buscar actividades, zonas, escuela, seguridad…',quick:'Accesos rápidos',emptyTitle:'No encontramos coincidencias',emptyText:'Prueba con otra actividad, zona o tema.',close:'Cerrar buscador',clear:'Limpiar',search:'Buscar en Nómada Extremo',open:'Abrir buscador',keys:'Flechas para navegar · Intro para abrir',escape:'Esc para cerrar',generic:'Abre la página para explorar esta sección.',universe:'Universo'},
+    en:{placeholder:'Search activities, areas, school, safety…',quick:'Quick access',emptyTitle:'No matches found',emptyText:'Try another activity, area or topic.',close:'Close search',clear:'Clear',search:'Search Nómada Extremo',open:'Open search',keys:'Arrows to navigate · Enter to open',escape:'Esc to close',generic:'Open the page to explore this section.',universe:'Universe'},
+    nl:{placeholder:'Zoek activiteiten, gebieden, school, veiligheid…',quick:'Snelle toegang',emptyTitle:'Geen resultaten gevonden',emptyText:'Probeer een andere activiteit, regio of onderwerp.',close:'Zoeken sluiten',clear:'Wissen',search:'Zoeken in Nómada Extremo',open:'Zoeken openen',keys:'Pijltjestoetsen om te navigeren · Enter om te openen',escape:'Esc om te sluiten',generic:'Open de pagina om deze sectie te bekijken.',universe:'Universum'},
+    fr:{placeholder:'Rechercher activités, zones, école, sécurité…',quick:'Accès rapides',emptyTitle:'Aucun résultat',emptyText:'Essayez une autre activité, zone ou sujet.',close:'Fermer la recherche',clear:'Effacer',search:'Rechercher dans Nómada Extremo',open:'Ouvrir la recherche',keys:'Flèches pour naviguer · Entrée pour ouvrir',escape:'Échap pour fermer',generic:'Ouvrez la page pour explorer cette section.',universe:'Univers'},
+    de:{placeholder:'Aktivitäten, Gebiete, Schule, Sicherheit suchen…',quick:'Schnellzugriff',emptyTitle:'Keine Treffer gefunden',emptyText:'Versuche eine andere Aktivität oder Region.',close:'Suche schließen',clear:'Leeren',search:'Nómada Extremo durchsuchen',open:'Suche öffnen',keys:'Pfeiltasten zum Navigieren · Enter zum Öffnen',escape:'Esc zum Schließen',generic:'Öffne die Seite, um diesen Bereich zu erkunden.',universe:'Universum'},
+    it:{placeholder:'Cerca attività, zone, scuola, sicurezza…',quick:'Accessi rapidi',emptyTitle:'Nessun risultato',emptyText:'Prova un’altra attività, zona o argomento.',close:'Chiudi ricerca',clear:'Cancella',search:'Cerca in Nómada Extremo',open:'Apri ricerca',keys:'Frecce per navigare · Invio per aprire',escape:'Esc per chiudere',generic:'Apri la pagina per esplorare questa sezione.',universe:'Universo'},
+    pt:{placeholder:'Pesquisar atividades, zonas, escola, segurança…',quick:'Acessos rápidos',emptyTitle:'Nenhum resultado',emptyText:'Tente outra atividade, zona ou tema.',close:'Fechar pesquisa',clear:'Limpar',search:'Pesquisar no Nómada Extremo',open:'Abrir pesquisa',keys:'Setas para navegar · Enter para abrir',escape:'Esc para fechar',generic:'Abra a página para explorar esta secção.',universe:'Universo'}
   };
   const navigationCopy = {
-    'Descubrir':['Discover','Découvrir','Entdecken','Scoprire','Descobrir'],
-    'Combinar':['Combine','Combiner','Kombinieren','Combinare','Combinar'],
-    'Preparar':['Prepare','Préparer','Vorbereiten','Preparare','Preparar'],
-    'Aprender':['Learn','Apprendre','Lernen','Imparare','Aprender'],
-    'Criterio':['Criteria','Critère','Kriterien','Criterio','Critério'],
-    'Registrar':['Record','Enregistrer','Dokumentieren','Registrare','Registar'],
-    'Cuidar':['Care','Prendre soin','Schützen','Proteggere','Cuidar'],
-    'Marca':['Brand','Marque','Marke','Brand','Marca'],
-    'Crear':['Create','Créer','Gestalten','Creare','Criar'],
-    'Documentar':['Document','Documenter','Dokumentieren','Documentare','Documentar'],
-    'Validar':['Validate','Valider','Validieren','Validare','Validar'],
-    'Catálogo de actividades':['Activity catalogue','Catalogue des activités','Aktivitätenkatalog','Catalogo delle attività','Catálogo de atividades'],
-    'Guía y comparativas':['Guide and comparisons','Guide et comparatifs','Guide und Vergleiche','Guida e confronti','Guia e comparações'],
-    'Alquiler orientativo':['Rental guide','Guide de location','Mietübersicht','Guida al noleggio','Guia de aluguer'],
-    'Credenciales':['Credentials','Certifications','Nachweise','Credenziali','Credenciais'],
-    'Comunidad Nómada':['Nomad Community','Communauté Nomade','Nomaden-Community','Comunità Nomade','Comunidade Nómada']
+    'Experiencias':['Experiences','Expériences','Erlebnisse','Esperienze','Experiências','Ervaringen'],
+    'Aprender':['Learn','Apprendre','Lernen','Imparare','Aprender','Leren'],
+    'Preparar':['Prepare','Préparer','Vorbereiten','Preparare','Preparar','Voorbereiden'],
+    'Proyecto':['Project','Projet','Projekt','Progetto','Projeto','Project'],
+    'Descubrir':['Discover','Découvrir','Entdecken','Scoprire','Descobrir','Ontdekken'],
+    'Explorar':['Explore','Explorer','Entdecken','Esplorare','Explorar','Verkennen'],
+    'Curso activo':['Active year','Année active','Aktuelles Jahr','Anno attivo','Ano ativo','Actief jaar'],
+    'Progresar':['Progress','Progresser','Fortschritt','Progresso','Progredir','Vooruitgang'],
+    'Combinar':['Combine','Combiner','Kombinieren','Combinare','Combinar','Combineren'],
+    'Criterio':['Criteria','Critère','Kriterien','Criterio','Critério','Criteria'],
+    'Método':['Method','Méthode','Methode','Metodo','Método','Methode'],
+    'Memoria central':['Core report','Mémoire centrale','Hauptbericht','Memoria centrale','Memória central','Hoofdverslag'],
+    'Visión y estudio':['Vision & study','Vision et étude','Vision & Studie','Visione e studio','Visão e estudo','Visie en studie'],
+    'Identidad':['Identity','Identité','Identität','Identità','Identidade','Identiteit'],
+    'Compartir':['Share','Partager','Teilen','Condividere','Partilhar','Delen'],
+    'Registrar':['Record','Enregistrer','Dokumentieren','Registrare','Registar','Vastleggen'],
+    'Cuidar':['Care','Prendre soin','Schützen','Proteggere','Cuidar','Zorg'],
+    'Marca':['Brand','Marque','Marke','Brand','Marca','Merk'],
+    'Crear':['Create','Créer','Gestalten','Creare','Criar','Creëren'],
+    'Documentar':['Document','Documenter','Dokumentieren','Documentare','Documentar','Documenteren'],
+    'Validar':['Validate','Valider','Validieren','Validar','Validar','Valideren'],
+    'Catálogo de actividades':['Activity catalogue','Catalogue des activités','Aktivitätenkatalog','Catalogo delle attività','Catálogo de atividades','Activiteitencatalogus'],
+    'Guía y comparativas':['Guide and comparisons','Guide et comparatifs','Guide und Vergleiche','Guida e confronti','Guia e comparações','Gids en vergelijkingen'],
+    'Alquiler orientativo':['Rental guide','Guide de location','Mietübersicht','Guida al noleggio','Guia de aluguer','Huurindicatie'],
+    'Credenciales':['Credentials','Certifications','Nachweise','Credenziali','Credenciais','Certificaten'],
+    'Comunidad Nómada':['Nomad Community','Communauté Nomade','Nomaden-Community','Comunità Nomade','Comunidade Nomade','Nomad Community']
   };
 
   const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
+  const slugify = value => norm(value).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
   const lang = () => { const value=(document.documentElement.lang||'es').slice(0,2); return copy[value]?value:'es'; };
   const ui = key => copy[lang()][key] || copy.es[key];
   const tr = value => typeof window.noextTranslate === 'function' ? window.noextTranslate(value) : value;
   const navText = source => {
     if (lang()==='es') return source;
-    const index={en:0,fr:1,de:2,it:3,pt:4}[lang()];
+    const index={en:0,fr:1,de:2,it:3,pt:4,nl:5}[lang()];
     return navigationCopy[source]?.[index] || tr(source);
   };
 
@@ -353,7 +365,7 @@
   overlay.dataset.noTranslate='';
   overlay.innerHTML=`<section class="global-search__dialog" role="dialog" aria-modal="true" aria-labelledby="global-search-title">
     <h2 id="global-search-title" class="sr-only">Buscar en Nómada Extremo</h2>
-    <div class="global-search__head"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input class="global-search__input" type="search" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-controls="global-search-results"><button class="global-search__close" type="button">&times;</button></div>
+    <div class="global-search__head"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input class="global-search__input" type="text" role="searchbox" inputmode="search" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-controls="global-search-results"><button class="global-search__clear" type="button" hidden aria-label="Limpiar">Limpiar</button><button class="global-search__close" type="button">&times;</button></div>
     <div class="global-search__body"><div class="global-search__section global-search__start"><div class="global-search__label"><span data-search-label="quick"></span></div><div class="global-search__quick"></div></div><div class="global-search__results" id="global-search-results" role="listbox"></div></div>
     <footer class="global-search__foot"><span data-search-label="keys"></span><span><kbd>Esc</kbd> <span data-search-label="escape"></span></span></footer>
   </section>`;
@@ -361,6 +373,7 @@
 
   const dialog=overlay.querySelector('.global-search__dialog');
   const input=overlay.querySelector('.global-search__input');
+  const clearButton=overlay.querySelector('.global-search__clear');
   const results=overlay.querySelector('.global-search__results');
   const start=overlay.querySelector('.global-search__start');
   const quick=overlay.querySelector('.global-search__quick');
@@ -368,10 +381,69 @@
   let activeIndex=-1;
   let current=[];
   let previousFocus=null;
+  let externalLoaded=false;
+  let externalLoading=null;
+  const allSearchItems=[...searchItems];
+
+  const mergeExternalIndex=async()=>{
+    if(externalLoaded)return;
+    if(externalLoading)return externalLoading;
+    externalLoading=(async()=>{
+      try{
+        const [assistantRes,specsRes]=await Promise.all([
+          fetch('assets/data/assistant-index.json?v=20261229').catch(()=>null),
+          fetch('assets/data/activity-specs.json?v=20261229').catch(()=>null)
+        ]);
+        const existingHrefs=new Set(allSearchItems.map(i=>i.href));
+        if(specsRes&&specsRes.ok){
+          const specs=await specsRes.json();
+          Object.entries(specs).forEach(([name,spec])=>{
+            const displayName=name.charAt(0)+name.slice(1).toLowerCase().replace(/\bssi\b/i,'SSI').replace(/\bbtt\b/i,'BTT').replace(/\bsup\b/i,'SUP');
+            const href=spec.ficha||('actividades.html#'+slugify(name));
+            if(existingHrefs.has(href))return;
+            existingHrefs.add(href);
+            allSearchItems.push({
+              title:displayName,
+              category:spec.familia||'Actividad',
+              description:`${spec.duracion||''}${spec.tecnico?' · '+spec.tecnico:''}${spec.zona?' · '+spec.zona:''}`.replace(/^ · /,'')||'Ver ficha técnica y condiciones.',
+              href,
+              icon:'AC',
+              aliases:`${name} ${spec.familia||''} ${spec.zona||''} ${spec.tecnico||''} ${spec.versiones||''} ${spec.temporada||''}`,
+              kind:'activity'
+            });
+          });
+        }
+        if(assistantRes&&assistantRes.ok){
+          const data=await assistantRes.json();
+          (data.pages||[]).forEach(p=>{
+            if(!p.href||p.href==='404.html'||existingHrefs.has(p.href))return;
+            existingHrefs.add(p.href);
+            const isArticle=p.href.startsWith('articulo-');
+            const isMaterial=p.href.startsWith('articulo-material-');
+            const isDestinos=p.href.startsWith('articulo-destinos-');
+            allSearchItems.push({
+              title:p.title,
+              category:isMaterial?'Material':(isDestinos?'Destinos':(isArticle?'Artículo':'Sección')),
+              description:(p.keywords||'').slice(0,115)+(p.keywords&&p.keywords.length>115?'…':''),
+              href:p.href,
+              icon:isMaterial?'MT':(isDestinos?'DE':(isArticle?'AR':'PG')),
+              aliases:p.keywords||'',
+              kind:isArticle?'article':'page'
+            });
+          });
+        }
+        externalLoaded=true;
+        if(overlay.classList.contains('is-open')&&input.value.trim())render();
+      }catch(_){/* keep curated searchItems as fallback */}
+    })();
+    return externalLoading;
+  };
 
   const updateCopy=()=>{
     input.placeholder=ui('placeholder');
     input.setAttribute('aria-label',ui('search'));
+    clearButton.textContent=ui('clear');
+    clearButton.setAttribute('aria-label',ui('clear'));
     closeButton.setAttribute('aria-label',ui('close'));
     overlay.querySelector('#global-search-title').textContent=ui('search');
     overlay.querySelectorAll('[data-search-label]').forEach(node=>node.textContent=ui(node.dataset.searchLabel));
@@ -380,7 +452,7 @@
   };
   const renderQuick=()=>{
     quick.innerHTML='';
-    ['Proyecto intermodular','2.º GMN','Actividades','Seguridad','Logbook','Horizonte Nómada'].forEach(term=>{
+    ['Kayak','Buceo','Vía ferrata','Proyecto intermodular','Seguridad','Logbook','Horizonte Nómada'].forEach(term=>{
       const button=document.createElement('button');
       button.type='button';
       button.textContent=tr(term);
@@ -395,22 +467,51 @@
     links.forEach((link,position)=>{const active=position===activeIndex;link.classList.toggle('is-active',active);link.setAttribute('aria-selected',String(active));});
     links[activeIndex].scrollIntoView({block:'nearest'});
   };
+  const scoreItem=(item,term,tokens)=>{
+    const titleN=norm(item.title);
+    const titleTrN=norm(tr(item.title));
+    const catN=norm(item.category);
+    const descN=norm(item.description);
+    const aliasN=norm(item.aliases||'');
+    const haystack=`${titleN} ${titleTrN} ${catN} ${descN} ${aliasN}`;
+    if(!tokens.every(tok=>haystack.includes(tok)))return 0;
+    let score=0;
+    if(titleN===term||titleTrN===term)score+=200;
+    else if(titleN.startsWith(term)||titleTrN.startsWith(term))score+=120;
+    else if(titleN.includes(term)||titleTrN.includes(term))score+=80;
+    if(item.kind==='activity')score+=35;
+    if(item.href==='actividades.html'&&tokens.some(t=>haystack.includes(t)))score+=15;
+    if(item.href==='naturistas.html'&&!term.includes('natur'))score-=10;
+    if(catN.includes(term))score+=25;
+    if(descN.includes(term))score+=15;
+    tokens.forEach(tok=>{if(titleN.includes(tok)||titleTrN.includes(tok))score+=20;if(aliasN.includes(tok))score+=6;});
+    return score;
+  };
   const render=()=>{
-    const term=norm(input.value.trim());
+    const raw=input.value.trim();
+    clearButton.hidden=!raw;
+    const term=norm(raw);
     activeIndex=-1;
     if(!term){start.hidden=false;results.innerHTML='';renderQuick();return;}
     start.hidden=true;
-    current=searchItems.filter(item=>norm([item.title,item.category,item.description,item.aliases,tr(item.title),tr(item.description)].join(' ')).includes(term)).slice(0,18);
+    const tokens=term.split(/\s+/).filter(Boolean);
+    current=allSearchItems
+      .map(item=>({item,score:scoreItem(item,term,tokens)}))
+      .filter(entry=>entry.score>0)
+      .sort((a,b)=>b.score-a.score)
+      .slice(0,18)
+      .map(entry=>entry.item);
     if(!current.length){results.innerHTML=`<div class="global-search__empty"><strong>${esc(ui('emptyTitle'))}</strong><span>${esc(ui('emptyText'))}</span></div>`;return;}
     results.innerHTML=current.map((item,index)=>{
       const translatedDescription=tr(item.description);
-      const description=lang()!=='es'&&translatedDescription===item.description?ui('generic'):translatedDescription;
+      const description=lang()!=='es'&&item.kind!=='activity'&&item.kind!=='article'&&translatedDescription===item.description?ui('generic'):translatedDescription;
       return `<a class="global-search__result" href="${item.href}" role="option" aria-selected="false" data-search-index="${index}"><span class="global-search__icon" aria-hidden="true">${item.icon}</span><span class="global-search__copy"><strong>${esc(tr(item.title))}</strong><small>${esc(description)}</small></span><span class="global-search__category">${esc(tr(item.category))}</span></a>`;
     }).join('');
     setActive(0);
   };
   const open=()=>{
     if(overlay.classList.contains('is-open'))return;
+    mergeExternalIndex();
     previousFocus=document.activeElement;updateCopy();renderQuick();overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('global-search-open');requestAnimationFrame(()=>input.focus());
   };
   const close=()=>{
@@ -419,6 +520,7 @@
   };
 
   document.addEventListener('click',event=>{if(event.target.closest('[data-global-search-open]')){event.preventDefault();open();}});
+  clearButton.addEventListener('click',()=>{input.value='';render();input.focus();});
   closeButton.addEventListener('click',close);
   overlay.addEventListener('click',event=>{if(event.target===overlay)close();});
   input.addEventListener('input',render);

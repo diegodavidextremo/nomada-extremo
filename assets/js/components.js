@@ -1,14 +1,12 @@
 /* NÓMADA EXTREMO v2.6 — componentes compartidos accesibles */
 
 (function () {
-  const TELEGRAM_URL = 'https://t.me/DiegoDavidExtremo';
-  const WHATSAPP_URL = 'https://wa.me/34623179618';
-  const PROJECT_NOTICE = "Nómada Extremo es un proyecto académico no operativo creado por Diego David Gómez García / Diego David Extremo. Nació durante 1.º GMN, curso 2025-2026, y continúa en 2.º GMN, curso 2026-2027, en el IES Europa de Águilas (Murcia), con especial integración en el Proyecto Intermodular. No se realizan reservas, cobros, ventas ni actividades comerciales reales.";
+  const TOP_NOTICE = "Proyecto académico no operativo · 2.º GMN 2026-2027 · Sin reservas, cobros ni ventas";
 
   const NAV = `
 <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 <header class="site-header" id="site-header">
-  <div class="project-top-notice" role="note">Proyecto académico no operativo · 2.º GMN 2026-2027 · Sin reservas, cobros ni ventas</div>
+  <div class="project-top-notice" role="note">${TOP_NOTICE}</div>
   <nav id="nav" aria-label="Navegación principal">
     <a href="index.html" class="nav-logo-wrap" aria-label="Nómada Extremo — Inicio">
       <img src="assets/images/optimized/emblema-web-192.webp" alt="Logo Nómada Extremo" class="nav-logo-img" decoding="async">
@@ -17,47 +15,13 @@
         <span class="ln2">Aventura, técnica y naturaleza</span>
       </div>
     </a>
-    <ul class="nav-menu nav-menu--clean">
+    <ul class="nav-menu nav-menu--clean nav-menu--architecture">
       <li><a href="index.html">Inicio</a></li>
-      <li>
-        <a href="actividades.html" class="has-drop" aria-haspopup="true">Actividades</a>
-        <div class="nav-drop" aria-label="Submenú de actividades">
-          <a href="actividades.html#top-fichas">Fichas top</a>
-          <a href="actividades.html#montana">Montaña</a>
-          <a href="actividades.html#vertical">Vertical</a>
-          <a href="actividades.html#mar">Mar y Costa</a>
-          <a href="actividades.html#buceo">Buceo y Subacuático</a>
-          <a href="actividades.html#aire">Aire</a>
-          <a href="actividades.html#barrancos">Barrancos, Río y Agua Interior</a>
-          <a href="actividades.html#btt">BTT y Cicloturismo</a>
-          <a href="actividades.html#foil">Foil y Waterman</a>
-          <a href="packs.html">Packs y bonos</a>
-        </div>
-      </li>
-      <li><a href="escuela.html">Escuela</a></li>
-      <li><a href="naturistas.html">Naturismo</a></li>
-      <li><a href="audiovisual.html">Audiovisual</a></li>
-      <li><a href="viajes.html">Viajes</a></li>
-      <li>
-        <a href="proyecto-completo.html" class="has-drop" aria-haspopup="true">Proyecto</a>
-        <div class="nav-drop" aria-label="Submen&uacute; de proyecto">
-          <a href="proyecto-completo.html">Proyecto completo</a>
-          <a href="como-funciona.html">C&oacute;mo funciona</a>
-          <a href="seguridad.html">Seguridad y seguros</a>
-          <a href="material.html">Material y marcas</a>
-          <a href="escuela.html">Escuela y logbook</a>
-          <a href="grupos.html">Grupos y empresas</a>
-          <a href="naturaleza.html">Naturaleza N&oacute;mada</a>
-          <a href="transparencia-financiacion.html">Transparencia y financiaci&oacute;n</a>
-          <a href="base-campamento.html">Base y campamento</a>
-          <a href="horizonte-nomada.html" translate="no">Horizonte Nómada</a>
-          <a href="viajes.html">Viajes</a>
-          <a href="blog.html">Blog y lecturas</a>
-          <a href="guia-actividades.html">Gu&iacute;a de actividades</a>
-          <a href="formacion-gmn.html">Formación GMN</a>
-          <a href="faq.html">FAQ</a>
-        </div>
-      </li>
+      <li class="nav-mega-parent"><a href="actividades.html" class="has-drop" aria-haspopup="true" aria-expanded="false" data-nav-source="Experiencias">Experiencias</a></li>
+      <li class="nav-mega-parent"><a href="formacion-gmn.html" class="has-drop" aria-haspopup="true" aria-expanded="false" data-nav-source="Aprender">Aprender</a></li>
+      <li class="nav-mega-parent"><a href="seguridad.html" class="has-drop" aria-haspopup="true" aria-expanded="false" data-nav-source="Preparar">Preparar</a></li>
+      <li class="nav-mega-parent"><a href="proyecto-intermodular.html" class="has-drop" aria-haspopup="true" aria-expanded="false" data-nav-source="Proyecto">Proyecto</a></li>
+      <li class="nav-mega-parent"><a href="quienes-somos.html" class="has-drop" aria-haspopup="true" aria-expanded="false" data-nav-source="Marca">Marca</a></li>
       <li><a href="contacto.html">Contacto</a></li>
     </ul>
     <div class="language-switcher language-switcher--desktop" data-language-switcher aria-label="Selector de idioma">
@@ -428,7 +392,7 @@
 (function loadNoextEnhancementLayer(){
   var version = '20261109';
 
-  ['navbar','ui-extras'].forEach(function(name){
+  ['navbar','ui-extras','interactive-enhancements'].forEach(function(name){
     var src = 'assets/js/' + name + '.js?v=' + version;
     if (document.querySelector('script[src^="assets/js/' + name + '.js"]')) return;
     var script = document.createElement('script');

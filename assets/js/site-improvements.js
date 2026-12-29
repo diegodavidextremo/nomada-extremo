@@ -63,6 +63,30 @@
       document.querySelectorAll('.preparation-print').forEach(b => { b.textContent = tr('Imprimir preparación'); });
       document.querySelectorAll('.document-index').forEach(n => n.setAttribute('aria-label', tr('Índice de esta página')));
       tableRegions.filter(r=>!r.hasAttribute('aria-labelledby')).forEach(r=>r.setAttribute('aria-label',tr('Tabla desplazable')));
+      const activeLang = (document.documentElement.lang || 'es').slice(0, 2);
+      const langNotices = {
+        en: 'This editorial guide is currently available in Spanish.',
+        fr: 'Ce guide éditorial est actuellement disponible en espagnol.',
+        de: 'Dieser Ratgeber ist derzeit auf Spanisch verfügbar.',
+        it: 'Questa guida editoriale è attualmente disponibile in spagnolo.',
+        pt: 'Este guia editorial está atualmente disponível em espanhol.',
+        nl: 'Deze gids is momenteel beschikbaar in het Spaans.'
+      };
+      document.querySelectorAll('.editorial-article[lang="es"][translate="no"], #guias-de-aventura[lang="es"][translate="no"]').forEach(block => {
+        let note = block.querySelector(':scope > .editorial-lang-note, :scope > .container > .editorial-lang-note');
+        if (activeLang === 'es') { if (note) note.remove(); return; }
+        const text = langNotices[activeLang] || langNotices.en;
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'editorial-lang-note';
+          note.style.cssText = 'margin:0 0 1.25rem;padding:.75rem 1rem;border-left:3px solid #c59a6b;background:#f3f5ef;color:#35525c;font-size:.86rem;border-radius:0 8px 8px 0;';
+          const host = block.querySelector(':scope > .container') || block;
+          const head = host.querySelector('.editorial-head') || host.firstElementChild;
+          if (head) head.after(note); else host.prepend(note);
+        }
+        note.textContent = text;
+        note.lang = activeLang;
+      });
     };
     window.addEventListener('noext:languagechange',label);
     label();
