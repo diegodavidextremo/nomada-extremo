@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/css/faq-contact-premium.css?v=20260614-1">
 <link rel="stylesheet" href="assets/css/design-system.css?v=20261005-8">
 <link rel="stylesheet" href="assets/css/brand-interface.css?v=20261006-1">
-<link rel="stylesheet" href="assets/css/site-coherence.css?v=20261012-1"><link rel="stylesheet" href="assets/css/shared.css?v=20261229-8">
+<link rel="stylesheet" href="assets/css/site-coherence.css?v=20261012-1"><link rel="stylesheet" href="assets/css/shared.css?v=20261229-9">
 <meta property="og:image" content="https://diegodavidextremo.github.io/nomada-extremo/assets/images/social/seguridad.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://diegodavidextremo.github.io/nomada-extremo/seguridad.html">
 </head>
@@ -78,29 +78,85 @@
 </section>
 <section class="bg-crema" id="referencia-meteo">
   <div class="container">
-    <span class="label">Consulta previa</span>
+    <span class="label">Consulta previa · Tiempo real</span>
     <h2 class="titulo">METEOROLOGÍA <span class="mar">Y ESTADO DEL MAR</span></h2>
-    <p class="nomada-section-lead">Fuentes externas de referencia para revisar viento, oleaje, calor y alertas antes de planificar una salida. Esta web no valida condiciones en tiempo real ni sustituye el criterio del especialista responsable.</p>
-    <div class="weather-ref-grid">
-      <article class="weather-ref-card">
-        <h3>AEMET · Águilas</h3>
-        <p>Predicción oficial por municipio, avisos por calor, lluvia, tormentas y viento costero.</p>
-        <a class="btn btn-mar" href="https://www.aemet.es/es/eltiempo/prediccion/municipios/aguilas-id30003" target="_blank" rel="noopener noreferrer">Abrir AEMET ↗</a>
+    <p class="nomada-section-lead">Mini widgets en directo y accesos oficiales para revisar viento, rachas, oleaje y avisos en Águilas (Murcia) antes de planificar una salida. Esta web no valida condiciones ni sustituye el criterio del especialista responsable.</p>
+    <div class="weather-ref-grid weather-ref-grid--widgets">
+      <article class="weather-ref-card weather-ref-card--widget">
+        <div class="weather-widget-head">
+          <div>
+            <h3>AEMET · Águilas</h3>
+            <p>Predicción oficial municipal, avisos y viento costero.</p>
+          </div>
+          <a class="btn btn-mar" href="https://www.aemet.es/es/eltiempo/prediccion/municipios/aguilas-id30003" target="_blank" rel="noopener noreferrer">Abrir AEMET ↗</a>
+        </div>
+        <div class="weather-widget-frame weather-widget-frame--aemet">
+          <iframe title="Widget oficial AEMET Águilas" src="https://www.aemet.es/es/eltiempo/prediccion/municipios/mostrarwidget/aguilas-id30003?w=g4p011100001ohmffffffx4f86d9t95b6e9r1s8n2" loading="lazy" scrolling="no"></iframe>
+        </div>
       </article>
-      <article class="weather-ref-card">
-        <h3>Windy · Viento y rachas</h3>
-        <p>Previsión visual de viento, dirección, rachas y evolución horaria para mar, montaña y vuelo.</p>
-        <a class="btn btn-mar" href="https://www.windy.com/37.406/-1.582?37.406,-1.582,11" target="_blank" rel="noopener noreferrer">Abrir Windy ↗</a>
+      <article class="weather-ref-card weather-ref-card--widget">
+        <div class="weather-widget-head">
+          <div>
+            <h3>Windguru · Águilas (54401)</h3>
+            <p>Viento, rachas, dirección, temperatura y nubosidad por horas.</p>
+          </div>
+          <a class="btn btn-mar" href="https://www.windguru.cz/54401" target="_blank" rel="noopener noreferrer">Abrir Windguru ↗</a>
+        </div>
+        <div class="weather-widget-frame weather-widget-frame--windguru" id="windguru-widget-host">
+          <script id="wg_fwdg_54401_100_aguilas">
+          (function (window, document) {
+            var loader = function () {
+              var arg = [
+                "s=54401",
+                "m=100",
+                "uid=wg_fwdg_54401_100_aguilas",
+                "wj=kmh",
+                "tj=c",
+                "waj=m",
+                "odh=0",
+                "doh=24",
+                "fhours=72",
+                "hrsm=2",
+                "vt=forecasts",
+                "lng=es",
+                "idbs=1",
+                "p=WINDSPD,GUST,SMER,TMP,CDC,APCP1s"
+              ];
+              var script = document.createElement("script");
+              script.src = "https://www.windguru.cz/js/widget.php?" + arg.join("&");
+              script.async = true;
+              var host = document.getElementById("windguru-widget-host");
+              if (host) host.appendChild(script);
+            };
+            if (document.readyState === "complete") { loader(); }
+            else { window.addEventListener("load", loader, false); }
+          })(window, document);
+          </script>
+        </div>
       </article>
-      <article class="weather-ref-card">
-        <h3>Windguru · Águilas (Murcia)</h3>
-        <p>Previsión detallada por horas de viento, rachas, ola y periodo para la costa de Águilas (modelos GFS/WRF/ICON).</p>
-        <a class="btn btn-mar" href="https://www.windguru.cz/196585" target="_blank" rel="noopener noreferrer">Abrir Windguru ↗</a>
+      <article class="weather-ref-card weather-ref-card--widget">
+        <div class="weather-widget-head">
+          <div>
+            <h3>Windy · Viento y rachas</h3>
+            <p>Mapa interactivo en tiempo real centrado en Águilas.</p>
+          </div>
+          <a class="btn btn-mar" href="https://www.windy.com/37.406/-1.582?37.406,-1.582,11" target="_blank" rel="noopener noreferrer">Abrir Windy ↗</a>
+        </div>
+        <div class="weather-widget-frame weather-widget-frame--windy">
+          <iframe title="Mapa en directo Windy Águilas" src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km%2Fh&zoom=10&overlay=wind&product=ecmwf&level=surface&lat=37.406&lon=-1.582&detailLat=37.406&detailLon=-1.582&detail=true&marker=true" loading="lazy"></iframe>
+        </div>
       </article>
-      <article class="weather-ref-card">
-        <h3>Puertos del Estado · Oleaje</h3>
-        <p>Datos y previsión de oleaje, periodo y temperatura superficial del agua en el litoral mediterráneo.</p>
-        <a class="btn btn-mar" href="https://www.puertos.es/es-es/oceanografia/Paginas/portus.aspx" target="_blank" rel="noopener noreferrer">Abrir Puertos ↗</a>
+      <article class="weather-ref-card weather-ref-card--widget">
+        <div class="weather-widget-head">
+          <div>
+            <h3>Puertos del Estado · Oleaje</h3>
+            <p>Boya de referencia de Murcia (Cabo de Palos, cód. 2610) en Portus.</p>
+          </div>
+          <a class="btn btn-mar" href="https://portus.puertos.es/" target="_blank" rel="noopener noreferrer">Abrir Portus ↗</a>
+        </div>
+        <div class="weather-widget-frame weather-widget-frame--portus">
+          <iframe title="Widget Portus Puertos del Estado Boya Cabo de Palos" src="https://portus.puertos.es/#/locationsRTWidget?locationType=Boya&code=2610&theme=cma&locale=es" loading="lazy"></iframe>
+        </div>
       </article>
     </div>
   </div>
@@ -132,7 +188,7 @@
   </div>
 </section>
 <div id="footer-placeholder"></div>
-<script defer src="assets/js/components.js?v=20261229-8"></script><script defer src="assets/js/activity-specs.js?v=20261025"></script>
+<script defer src="assets/js/components.js?v=20261229-9"></script><script defer src="assets/js/activity-specs.js?v=20261025"></script>
 <script defer src="assets/js/main.js?v=20261109"></script><script defer src="assets/js/chatbot.js?v=20261109"></script>
 <script defer src="assets/js/stage3.js?v=20261013-1"></script>
 

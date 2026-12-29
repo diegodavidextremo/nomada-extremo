@@ -769,111 +769,7 @@
     if (!host || host.dataset.ready) return;
     host.dataset.ready = '1';
 
-    const svgWrap = (bg, inner) =>
-      `<svg viewBox="0 0 240 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="240" height="135" fill="${bg}"/>${inner}</svg>`;
-
-    const seaSvg = (level, sky = '#dcecf4', sea = '#1d5d7a', deep = '#113a4e', waveY = 82, amp = 0, foam = false, wind = 0) => {
-      const pts = [];
-      for (let x = 0; x <= 240; x += 12) {
-        const y = waveY + Math.sin((x / 240) * Math.PI * (2 + Math.min(level, 5))) * amp;
-        pts.push(`${x === 0 ? 'M' : 'L'}${x},${y.toFixed(1)}`);
-      }
-      const line = pts.join(' ');
-      const crest = foam
-        ? Array.from({ length: Math.min(level + 1, 6) }, (_, i) => {
-            const cx = 22 + i * 38;
-            const cy = waveY - amp * 0.72 + (i % 2 ? 4 : -2);
-            return `<path d="M${cx - 10},${cy} q6,-5 14,-2 q5,-3 8,2" fill="none" stroke="#fff" stroke-width="${level >= 5 ? 3 : 2}" stroke-linecap="round" opacity=".9"/>`;
-          }).join('')
-        : '';
-      const windLines = wind > 0
-        ? Array.from({ length: wind }, (_, i) => {
-            const wy = 24 + i * 13;
-            const wx = 18 + (i % 2) * 32;
-            const wl = 42 + level * 8;
-            return `<path d="M${wx},${wy} h${wl}" stroke="#3e6b7c" stroke-width="2" stroke-linecap="round" opacity=".45"/><path d="M${wx + wl},${wy} q6,0 5,-5" fill="none" stroke="#3e6b7c" stroke-width="1.8" stroke-linecap="round" opacity=".4"/>`;
-          }).join('')
-        : '';
-      const sun = level <= 2
-        ? `<circle cx="195" cy="30" r="14" fill="#f7d27a" opacity=".9"/>`
-        : level >= 5
-          ? `<path d="M25,28 q18,-18 42,-8 q20,-16 48,-2 q22,-10 42,6 q18,-6 32,8 q-8,12 -26,12 h-118 q-18,0 -20,-16Z" fill="#5e7684" opacity=".65"/>`
-          : '';
-      return svgWrap(
-        sky,
-        `${sun}${windLines}<path d="${line} L240,135 L0,135 Z" fill="${sea}"/><path d="M0,${waveY + 24} Q60,${waveY + 18 + amp * 0.3} 120,${waveY + 26} T240,${waveY + 22} L240,135 L0,135 Z" fill="${deep}" opacity=".45"/><path d="${line}" fill="none" stroke="#e9f6fb" stroke-width="${amp >= 10 ? 3 : 2}" opacity=".85"/>${crest}`
-      );
-    };
-
-    const rockSvg = (profilePath, color = '#6f7e82', holdColor = '#e3be8e', angleLabel = '', extra = '') =>
-      svgWrap(
-        '#e8eff2',
-        `<path d="M0,135 L0,20 ${profilePath} L240,135 Z" fill="${color}"/><path d="M0,20 ${profilePath}" fill="none" stroke="#46575c" stroke-width="2.5"/>${extra}<circle cx="88" cy="86" r="4" fill="${holdColor}"/><circle cx="118" cy="58" r="4" fill="${holdColor}"/><text x="16" y="24" font-family="sans-serif" font-size="11" font-weight="700" fill="#1e4a6b">${angleLabel}</text>`
-      );
-
-    const cloudSvg = (type) => {
-      const band = (y, h, label) =>
-        `<rect x="0" y="${y}" width="240" height="${h}" fill="#fff" opacity=".2"/><line x1="0" y1="${y}" x2="240" y2="${y}" stroke="#1e4a6b" stroke-dasharray="4 4" stroke-opacity=".22"/><text x="8" y="${y + 12}" font-family="sans-serif" font-size="9" font-weight="700" fill="#1e4a6b" opacity=".75">${label}</text>`;
-      const ground = `<path d="M0,122 Q55,112 115,120 T240,118 L240,135 L0,135 Z" fill="#3a6b5c"/>`;
-      const shapes = {
-        ci: `<path d="M35,34 q30,-10 58,-2 M82,42 q38,-14 74,-3 M120,28 q35,-10 68,2" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".95"/>`,
-        ac: `<g fill="#f5f8fa" stroke="#a6bac7" stroke-width="1"><ellipse cx="52" cy="64" rx="18" ry="8"/><ellipse cx="86" cy="62" rx="22" ry="9"/><ellipse cx="126" cy="66" rx="20" ry="8"/><ellipse cx="164" cy="63" rx="22" ry="9"/><ellipse cx="198" cy="67" rx="16" ry="7"/></g>`,
-        cu: `<g fill="#fff" stroke="#b5c9d6" stroke-width="1"><path d="M62,98 h94 a16,16 0 0 0 -4,-30 a24,24 0 0 0 -42,-12 a20,20 0 0 0 -38,10 a16,16 0 0 0 -10,32Z"/></g>`,
-        st: `<rect x="0" y="76" width="240" height="24" fill="#c7d2d9"/><rect x="0" y="84" width="240" height="16" fill="#aebcc6" opacity=".8"/><path d="M40,104 l-4,10 M84,104 l-4,10 M132,104 l-4,10 M180,104 l-4,10" stroke="#5b84a1" stroke-width="1.5" opacity=".6"/>`,
-        ns: `<rect x="0" y="48" width="240" height="46" fill="#6f7f8c"/><path d="M0,74 Q60,64 120,76 T240,70 L240,96 L0,96 Z" fill="#52626f"/><path d="M36,96 l-5,18 M68,96 l-5,18 M100,96 l-5,18 M132,96 l-5,18 M164,96 l-5,18 M196,96 l-5,18" stroke="#31688f" stroke-width="2" stroke-linecap="round"/>`,
-        cb: `<path d="M58,100 h122 a14,14 0 0 0 2,-26 l-18,-26 h28 q10,-12 -6,-24 h-126 q-16,12 -6,24 h28 l-18,26 a14,14 0 0 0 2,26Z" fill="#5d6b78"/><path d="M74,24 h84 l16,14 h-116Z" fill="#e9eff2"/><path d="M118,98 l-10,16 h10 l-8,15" fill="none" stroke="#f5b82e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M80,102 l-4,15 M152,102 l-4,15" stroke="#2c6387" stroke-width="2"/>`
-      };
-      const sky = type === 'cb' ? '#b8c8d4' : type === 'ns' ? '#a5b5c1' : type === 'st' ? '#d4dee5' : '#cce4f4';
-      return svgWrap(sky, `${band(14, 28, 'ALTA · 6–12 km')}${band(48, 30, 'MEDIA · 2–6 km')}${band(82, 34, 'BAJA · 0–2 km')}${shapes[type]}${ground}`);
-    };
-
-    const canyonSvg = (mode) => {
-      const walls = `<path d="M0,0 H78 L92,88 L112,135 H0Z" fill="#6b635a"/><path d="M240,0 H164 L150,88 L130,135 H240Z" fill="#57514a"/>`;
-      const waterCalm = `<rect x="92" y="102" width="56" height="33" fill="#2d7c98"/>`;
-      const waterFast = `<rect x="86" y="88" width="68" height="47" fill="#1d5d7a"/><path d="M98,94 q12,8 0,16 M124,92 q14,10 -2,20 M142,96 q10,8 -4,18" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
-      const rope = mode === 'v1'
-        ? `<line x1="88" y1="16" x2="106" y2="92" stroke="#e9c496" stroke-width="2.5"/>`
-        : mode === 'v3'
-          ? `<line x1="84" y1="10" x2="102" y2="62" stroke="#e9c496" stroke-width="2.5"/><line x1="102" y1="62" x2="120" y2="112" stroke="#e9c496" stroke-width="2.5"/><circle cx="102" cy="62" r="3" fill="#fff"/>`
-          : '';
-      const flow = mode === 'a1'
-        ? `${waterCalm}<path d="M104,114 q16,-4 32,0" stroke="#bce6f5" stroke-width="2" fill="none"/>`
-        : mode === 'a3'
-          ? `<path d="M110,58 q18,22 22,52" stroke="#5db4d1" stroke-width="8" fill="none" opacity=".8"/><rect x="88" y="96" width="64" height="39" fill="#216a87"/><path d="M104,104 q16,-6 32,0" stroke="#fff" stroke-width="2.2" fill="none"/>`
-          : mode === 'a5'
-            ? `<path d="M106,36 q22,26 16,66" stroke="#7dd0ea" stroke-width="14" fill="none"/>${waterFast}`
-            : mode === 'comp'
-              ? `<path d="M0,0 H96 L108,135 H0Z" fill="#46413c"/><path d="M240,0 H144 L132,135 H240Z" fill="#3a3632"/><rect x="104" y="102" width="32" height="33" fill="#174d64"/><text x="120" y="64" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#e9c496">I–VI</text>`
-              : waterCalm;
-      return svgWrap('#d8e6ed', `${mode === 'comp' ? '' : walls}${flow}${rope}`);
-    };
-
-    const ferrataSvg = (k) => {
-      const configs = {
-        1: ['L55,120 L185,68 L240,68', '45°', '<path d="M85,108 h14 M112,96 h14 M140,84 h14" stroke="#1e4a6b" stroke-width="2.5"/>'],
-        2: ['L70,120 L120,62 L210,56 L240,56', '65°', '<path d="M88,98 h14 M102,82 h14 M116,68 h14" stroke="#1e4a6b" stroke-width="2.5"/>'],
-        3: ['L90,120 L105,48 L155,48 L240,48', '80° + puente', '<path d="M106,52 Q165,78 212,50" fill="none" stroke="#c59a6b" stroke-width="3"/>'],
-        4: ['L100,120 L105,82 L88,46 L160,34 L240,34', 'Extraplomo', '<path d="M102,94 h14 M96,70 h14 M92,50 h14" stroke="#d97f2b" stroke-width="2.5"/>'],
-        5: ['L112,120 L110,80 L80,38 L155,24 L240,24', 'Atlético', '<path d="M108,92 h14 M96,68 h14 M86,46 h14" stroke="#d97f2b" stroke-width="2.5"/>'],
-        6: ['L125,120 L120,76 L72,34 L140,18 L240,18', 'Techo / K6', '<path d="M116,92 h14 M98,64 h14 M80,40 h14" stroke="#9b3232" stroke-width="2.5"/>']
-      };
-      const [path, label, extra] = configs[k];
-      return rockSvg(path, k >= 5 ? '#59666b' : '#6f7e82', k >= 5 ? '#d97f2b' : '#e3be8e', label, extra);
-    };
-
-    const climbSvg = (lvl) => {
-      const configs = {
-        1: ['L60,125 L170,40 L240,40', 'Placa tumbada'],
-        2: ['L110,125 L118,32 L240,32', 'Vertical fácil'],
-        3: ['L120,125 L108,30 L240,30', 'Ligero desplome'],
-        4: ['L126,125 L94,28 L240,28', 'Desplome técnico'],
-        5: ['L134,125 L76,26 L240,26', 'Gran desplome'],
-        6: ['L144,125 L136,78 L58,28 L240,28', 'Techo / Élite']
-      };
-      const [path, label] = configs[lvl];
-      return rockSvg(path, lvl >= 4 ? '#55656b' : '#738285', lvl >= 5 ? '#9b3232' : '#e3be8e', label,
-        `<path d="M115,125 L105,65" stroke="#e9c496" stroke-width="2" stroke-dasharray="4 3"/>`);
-    };
+    const photo = (src, alt) => `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`;
 
     const datasets = [
       {
@@ -885,35 +781,37 @@
         image: 'assets/images/editorial/hermida.webp',
         imageAlt: 'Vía ferrata vertical equipada en montaña',
         ctaHref: 'articulo-destinos-via-ferrata.html',
-        ctaLabel: 'Ver destinos de vía ferrata',
+        ctaLabel: 'Ver guía y créditos de vías ferratas',
+        credit: 'Fotografías de referencia: entornos reales de España (Wikimedia Commons, licencias CC BY-SA / Dominio público). Ver autoría exacta en <a href="articulo-destinos-via-ferrata.html">Vía ferrata en España</a>.',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 10 5l4 8 3-4 3 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 13h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
         items: [
-          ['K1', 'Iniciación', 'Baja exposición, peldaños próximos y pendiente suave.', 'low', 1, '45°', ferrataSvg(1)],
-          ['K2', 'Poco difícil', 'Pasos verticales cortos y primeros tramos aéreos cómodos.', 'low', 2, '65°', ferrataSvg(2)],
-          ['K3', 'Algo difícil', 'Mayor verticalidad, puentes y esfuerzo moderado de brazos.', 'mid', 3, 'Vertical', ferrataSvg(3)],
-          ['K4', 'Difícil', 'Tramos extraplomados cortos, resistencia y buena lectura del vértigo.', 'mid', 4, 'Extraplomo', ferrataSvg(4)],
-          ['K5', 'Muy difícil', 'Largo, atlético y sostenido; requiere experiencia y técnica.', 'high', 5, 'Atlético', ferrataSvg(5)],
-          ['K6', 'Extremadamente difícil', 'Desplomes mantenidos y máxima exigencia física y mental.', 'ext', 6, 'Máximo', ferrataSvg(6)]
+          ['K1', 'Iniciación', 'Baja exposición, peldaños próximos y pendiente suave. Ejemplo: Mirador de Elda.', 'low', 1, 'Fácil', photo('assets/images/editorial/elda.webp', 'Entorno de iniciación K1 en Monte Bolón, Elda')],
+          ['K2', 'Poco difícil', 'Pasos verticales cortos y primeros tramos aéreos. Ejemplo: Cala del Molí (1.er tramo).', 'low', 2, 'Iniciación+', photo('assets/images/editorial/moli.webp', 'Cala del Molí, tramo K2')],
+          ['K3', 'Algo difícil', 'Mayor verticalidad, puentes y esfuerzo moderado. Ejemplo: La Mocha (Cazorla).', 'mid', 3, 'Moderada', photo('assets/images/editorial/iruela.jpg', 'Entorno de La Mocha, La Iruela, K3')],
+          ['K4', 'Difícil', 'Tramos extraplomados cortos y lectura del vértigo. Ejemplo: Vía ferrata de Valdeón.', 'mid', 4, 'Exigente', photo('assets/images/editorial/valdeon.webp', 'Cordiñanes de Valdeón, entorno K4')],
+          ['K5', 'Muy difícil', 'Largo, atlético y sostenido; exige técnica y fuerza. Ejemplo: Peñarruscos (La Hermida).', 'high', 5, 'Atlética', photo('assets/images/editorial/hermida.webp', 'Desfiladero de La Hermida, entorno K5')],
+          ['K6', 'Extremadamente difícil', 'Desplomes mantenidos y máxima exigencia física y mental. Ejemplo: Cágate Lorito.', 'ext', 6, 'Máxima', photo('assets/images/editorial/montgai.webp', 'Entorno de pared K6 en Sant Llorenç de Montgai')]
         ]
       },
       {
         id: 'beaufort',
         label: 'Viento y mar (Beaufort)',
         badge: 'Viento en nudos y km/h',
-        title: 'Escala Beaufort · F0 a F6+',
-        tip: 'Incluye el equivalente en nudos (kt) y km/h. En costa y aire la dirección del viento (tierra vs mar) importa tanto como la fuerza.',
+        title: 'Escala Beaufort · F0 a F6',
+        tip: 'Escala oficial OMM/NOAA con el equivalente en nudos (kt) y km/h. En costa y aire, la dirección del viento (tierra vs mar) importa tanto como la intensidad.',
         image: 'assets/images/optimized/waterman-weekend-640.webp',
         imageAlt: 'Condiciones de viento y mar en la costa mediterránea',
         ctaHref: '#referencia-meteo',
-        ctaLabel: 'Ver AEMET, Windguru y Windy',
+        ctaLabel: 'Ver widgets AEMET, Windguru y Windy',
+        credit: 'Fotografías del estado del mar por grado Beaufort: NOAA / National Weather Service (Dominio público vía Wikimedia Commons).',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h11a3 3 0 1 0-3-3M3 14h15a2.5 2.5 0 1 1-2.5 2.5M3 18h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         items: [
-          ['F0–F1', 'Calma · Ventana ideal', '0–5 nudos · 0–9 km/h. Mar llano o rizado; ideal para snorkel, kayak y vuelo suave.', 'low', 1, '0–9 km/h', seaSvg(0, '#e2f1f8', '#2a7999', '#164c64', 86, 1, false, 0)],
-          ['F2', 'Brisa ligera', '6–10 nudos · 11–19 km/h. Olas pequeñas; buenas condiciones de iniciación con control de vuelta.', 'low', 2, '11–19 km/h', seaSvg(1, '#dceef7', '#236e8c', '#134257', 84, 3, false, 1)],
-          ['F3', 'Brisa moderada', '11–16 nudos · 20–29 km/h. Borreguillos aislados; valorar grupo, ruta y alternativa en abrigo.', 'mid', 3, '20–29 km/h', seaSvg(2, '#d2e4ee', '#1e607c', '#10384a', 82, 5, true, 2)],
-          ['F4', 'Bonancible', '17–21 nudos · 30–39 km/h. Olas más largas y espuma; exige experiencia o cambio de actividad.', 'mid', 4, '30–39 km/h', seaSvg(3, '#c5d7e2', '#1b536b', '#0f2f3f', 80, 8, true, 3)],
-          ['F5', 'Fresquito', '22–27 nudos · 40–50 km/h. Mar gruesa; no apto para iniciación, revisar aplazamiento.', 'high', 5, '40–50 km/h', seaSvg(4, '#b2c4cf', '#184458', '#0d2633', 78, 11, true, 4)],
-          ['F6+', 'Fresco / Temporal', '≥28 nudos · ≥51 km/h. Viento fuerte y oleaje peligroso; cancelación operativa.', 'ext', 6, '≥51 km/h', seaSvg(6, '#96aab7', '#133748', '#0a1f2a', 76, 15, true, 5)]
+          ['F0', 'Calma · Espejo', '< 1 nudo · < 1 km/h. Mar como un espejo. Ventana ideal para snorkel, SUP, kayak y vuelo suave.', 'low', 1, '< 1 km/h', photo('assets/images/scales/beaufort-0.webp', 'Mar en calma, fuerza Beaufort 0')],
+          ['F2', 'Brisa ligera (Flojito)', '4–6 nudos · 6–11 km/h. Olas pequeñas sin romper. Buenas condiciones de iniciación.', 'low', 2, '6–11 km/h', photo('assets/images/scales/beaufort-2.webp', 'Brisa ligera en el mar, fuerza Beaufort 2')],
+          ['F3', 'Brisa moderada (Flojo)', '7–10 nudos · 12–19 km/h. Crestas que empiezan a romper y algún borreguillo aislado.', 'mid', 3, '12–19 km/h', photo('assets/images/scales/beaufort-3.webp', 'Brisa moderada con primeros borreguillos, Beaufort 3')],
+          ['F4', 'Bonancible', '11–16 nudos · 20–29 km/h. Olas algo más largas y bastantes borreguillos; valorar abrigo.', 'mid', 4, '20–29 km/h', photo('assets/images/scales/beaufort-4.webp', 'Mar bonancible con viento moderado, Beaufort 4')],
+          ['F5', 'Fresquito', '17–21 nudos · 30–38 km/h. Olas moderadas, mucha espuma y algo de roción; no iniciación.', 'high', 5, '30–38 km/h', photo('assets/images/scales/beaufort-5.webp', 'Mar con olas moderadas y borreguillos, Beaufort 5')],
+          ['F6', 'Fresco', '22–27 nudos · 39–49 km/h. Olas grandes y crestas blancas extensas; aplazar salidas.', 'ext', 6, '39–49 km/h', photo('assets/images/scales/beaufort-6.webp', 'Mar gruesa con viento fresco, Beaufort 6')]
         ]
       },
       {
@@ -924,16 +822,17 @@
         tip: 'Mide el estado de la mar por la altura significativa de ola (mar de viento o mar de fondo). Úsala junto a Beaufort y el periodo de ola.',
         image: 'assets/images/optimized/mar-de-acero-640.webp',
         imageAlt: 'Oleaje y estado del mar mediterráneo',
-        ctaHref: 'https://www.puertos.es/es-es/oceanografia/Paginas/portus.aspx',
-        ctaLabel: 'Consultar oleaje en Puertos',
+        ctaHref: 'https://portus.puertos.es/',
+        ctaLabel: 'Consultar oleaje en Portus',
+        credit: 'Fotografías ilustrativas del estado del mar: Wikimedia Commons y archivo NOAA / NWS (Dominio público).',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 4.5-3 5-2M2 18c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 4.5-2.5 5-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
         items: [
-          ['D0', 'Calma · Llana', 'Superficie como un espejo. Óptima para kayak, SUP, snorkel y bautismos.', 'low', 1, '0 m', seaSvg(0, '#e3f2fa', '#287a9c', '#154e66', 86, 0.5, false, 0)],
-          ['D1–D2', 'Rizada / Marejadilla', 'Ondulación suave sin espuma continua. Buenas condiciones de iniciación.', 'low', 2, '0–0,5 m', seaSvg(1, '#dcecf5', '#216e8f', '#134459', 84, 3, false, 0)],
-          ['D3', 'Marejada', 'Olas cortas con crestas visibles. Valorar entradas/salidas en cala y estabilidad.', 'mid', 3, '0,5–1,25 m', seaSvg(2, '#d2e2ec', '#1d5d7a', '#10394b', 81, 6, true, 1)],
-          ['D4', 'Fuerte marejada', 'Olas bien definidas y espuma frecuente. Limita kayak y coasteering a nivel medio.', 'mid', 4, '1,25–2,5 m', seaSvg(3, '#c2d3de', '#184e68', '#0d2e3f', 79, 9, true, 2)],
-          ['D5–D6', 'Gruesa / Muy gruesa', 'Crestas altas y rompientes intensas. No apta para actividades recreativas de costa.', 'high', 5, '2,5–6 m', seaSvg(5, '#a8bcc8', '#144156', '#0b2532', 76, 13, true, 3)],
-          ['D7–D9', 'Arbolada / Montañosa', 'Temporal marítimo severo. Peligro extremo; suspender toda salida.', 'ext', 6, '> 6 m', seaSvg(6, '#8ea1ae', '#103242', '#091b25', 74, 17, true, 4)]
+          ['D0', 'Calma · Llana', 'Superficie lisa como un espejo. Óptima para kayak, SUP, snorkel y bautismos.', 'low', 1, '0 m', photo('assets/images/scales/douglas-0.webp', 'Mar completamente en calma, Douglas 0')],
+          ['D1–D2', 'Rizada / Marejadilla', 'Ondulación suave sin espuma continua. Buenas condiciones de iniciación.', 'low', 2, '0–0,5 m', photo('assets/images/scales/douglas-1.webp', 'Mar rizada con olas pequeñas, Douglas 1-2')],
+          ['D3', 'Marejada', 'Olas cortas con crestas visibles. Valorar entradas y salidas en cala.', 'mid', 3, '0,5–1,25 m', photo('assets/images/scales/douglas-3.webp', 'Marejada moderada, Douglas 3')],
+          ['D4', 'Fuerte marejada', 'Olas bien definidas y espuma frecuente. Limita kayak y coasteering a nivel medio.', 'mid', 4, '1,25–2,5 m', photo('assets/images/scales/douglas-4.webp', 'Fuerte marejada con olas definidas, Douglas 4')],
+          ['D5–D6', 'Gruesa / Muy gruesa', 'Crestas altas y rompientes intensas. No apta para actividades recreativas de costa.', 'high', 5, '2,5–6 m', photo('assets/images/scales/douglas-5.webp', 'Mar gruesa con olas altas y espuma, Douglas 5-6')],
+          ['D7–D9', 'Arbolada / Montañosa', 'Temporal marítimo severo. Peligro extremo; suspender toda salida.', 'ext', 6, '> 6 m', photo('assets/images/scales/douglas-7.webp', 'Mar arbolada en temporal severo, Douglas 7-9')]
         ]
       },
       {
@@ -941,19 +840,20 @@
         label: 'Nubes (Atlas)',
         badge: 'Lectura del cielo y altitud',
         title: 'Principales géneros de nubes',
-        tip: 'Observar la altura, la forma y la evolución de las nubes anticipa cambios de viento, lluvia o tormenta antes de que lleguen a la zona.',
+        tip: 'Observar la altura, forma y evolución real de las nubes anticipa cambios de viento, lluvia o tormenta antes de que lleguen a la zona.',
         image: 'assets/images/optimized/cielo-nomada-640.webp',
         imageAlt: 'Formación de nubes en el cielo sobre entorno natural',
         ctaHref: 'https://www.aemet.es/es/eltiempo/prediccion/municipios/aguilas-id30003',
         ctaLabel: 'Ver avisos en AEMET · Águilas',
+        credit: 'Fotografías meteorológicas reales: Wikimedia Commons (licencias CC / Dominio público).',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h11a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7 8a3.8 3.8 0 0 0-1 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
         items: [
-          ['Ci', 'Cirros', 'Filamentos blancos muy altos. Buen tiempo actual, pero suelen avisar de frente en 24–48 h.', 'low', 1, '6–12 km', cloudSvg('ci')],
-          ['Cu', 'Cúmulos', 'Nubes de algodón con base plana. Buen tiempo mientras no crezcan en vertical.', 'low', 2, '0,5–2 km', cloudSvg('cu')],
-          ['Ac', 'Altocúmulos', 'Bancos empedrados en capas medias. Con calor húmedo pueden anunciar tormenta.', 'mid', 3, '2–6 km', cloudSvg('ac')],
-          ['St', 'Estratos', 'Manto gris bajo y uniforme. Niebla en cumbres, poca visibilidad y llovizna.', 'mid', 3, '0–2 km', cloudSvg('st')],
-          ['Ns', 'Nimboestratos', 'Capa oscura y densa que tapa el sol. Lluvia o nieve persistente y roca resbaladiza.', 'high', 5, '0–4 km', cloudSvg('ns')],
-          ['Cb', 'Cumulonimbo', 'Torre vertical con yunque. Tormenta eléctrica, rachas violentas y granizo: buscar refugio.', 'ext', 6, '0,5–12+ km', cloudSvg('cb')]
+          ['Ci', 'Cirros', 'Filamentos blancos muy altos. Buen tiempo actual, pero suelen avisar de frente en 24–48 h.', 'low', 1, '6–12 km', photo('assets/images/scales/cloud-ci.webp', 'Nubes Cirros en cielo azul')],
+          ['Cu', 'Cúmulos', 'Nubes de algodón con base plana. Buen tiempo mientras no crezcan en vertical.', 'low', 2, '0,5–2 km', photo('assets/images/scales/cloud-cu.webp', 'Nubes Cúmulos de buen tiempo')],
+          ['Ac', 'Altocúmulos', 'Bancos empedrados en capas medias. Con calor húmedo pueden anunciar tormenta.', 'mid', 3, '2–6 km', photo('assets/images/scales/cloud-ac.webp', 'Nubes Altocúmulos en capa media')],
+          ['St', 'Estratos', 'Manto gris bajo y uniforme. Niebla en cumbres, poca visibilidad y llovizna.', 'mid', 3, '0–2 km', photo('assets/images/scales/cloud-st.webp', 'Nubes Estratos bajas y uniformes')],
+          ['Ns', 'Nimboestratos', 'Capa oscura y densa que tapa el sol. Lluvia o nieve persistente y roca resbaladiza.', 'high', 5, '0–4 km', photo('assets/images/scales/cloud-ns.webp', 'Nubes Nimboestratos de lluvia')],
+          ['Cb', 'Cumulonimbo', 'Torre vertical con yunque. Tormenta eléctrica, rachas violentas y granizo: buscar refugio.', 'ext', 6, '0,5–12+ km', photo('assets/images/scales/cloud-cb.webp', 'Nube Cumulonimbo con yunque de tormenta')]
         ]
       },
       {
@@ -965,15 +865,16 @@
         image: 'assets/images/editorial/escalada.jpg',
         imageAlt: 'Escalada deportiva en pared de roca',
         ctaHref: 'articulo-destinos-escalada.html',
-        ctaLabel: 'Ver escuelas de escalada',
+        ctaLabel: 'Ver escuelas y créditos de escalada',
+        credit: 'Fotografías de escuelas reales de España (Wikimedia Commons). Ver autoría exacta en <a href="articulo-destinos-escalada.html">Escalada en España</a>.',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V8l5-4 4 6 5-3v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="11" r="1.4" fill="currentColor"/><circle cx="14" cy="15" r="1.4" fill="currentColor"/></svg>',
         items: [
-          ['3–4+', 'Iniciación', 'Presas grandes, inclinación amable y aprendizaje del aseguramiento.', 'low', 1, 'Placa', climbSvg(1)],
-          ['5–5+', 'Básico', 'Rutas más verticales que piden equilibrio, pies y calma.', 'low', 2, 'Vertical', climbSvg(2)],
-          ['6a–6b+', 'Intermedio', 'Presas menores, lectura de secuencia y continuidad moderada.', 'mid', 3, 'Desplome', climbSvg(3)],
-          ['6c–7a+', 'Avanzado', 'Exige fuerza de dedos, técnica precisa y gestión de caídas.', 'high', 4, 'Técnico', climbSvg(4)],
-          ['7b–8a+', 'Alto rendimiento', 'Entrenamiento específico, desplomes y gran exigencia técnica.', 'ext', 5, 'Fuerte', climbSvg(5)],
-          ['8b–9a+', 'Élite', 'Grado reservado a escaladores de muy alto nivel.', 'ext', 6, 'Techo', climbSvg(6)]
+          ['3–4+', 'Iniciación', 'Presas grandes, inclinación amable y aprendizaje del aseguramiento.', 'low', 1, 'Placa', photo('assets/images/editorial/cazorla.webp', 'Entorno de escalada de iniciación en Cazorla')],
+          ['5–5+', 'Básico', 'Rutas más verticales que piden equilibrio, pies y calma.', 'low', 2, 'Vertical', photo('assets/images/editorial/chorro.jpg', 'Paredes de escalada en El Chorro, Málaga')],
+          ['6a–6b+', 'Intermedio', 'Presas menores, lectura de secuencia y continuidad moderada.', 'mid', 3, 'Técnica', photo('assets/images/editorial/escalada.jpg', 'Escalada deportiva en pared de roca')],
+          ['6c–7a+', 'Avanzado', 'Exige fuerza de dedos, técnica precisa y gestión de caídas.', 'high', 4, 'Avanzada', photo('assets/images/editorial/siurana.jpg', 'Paredes calizas de Siurana, Tarragona')],
+          ['7b–8a+', 'Alto rendimiento', 'Entrenamiento específico, desplomes y gran exigencia técnica.', 'ext', 5, 'Desplome', photo('assets/images/editorial/margalef.webp', 'Conglomerado desplomado en Margalef')],
+          ['8b–9a+', 'Élite', 'Grado reservado a escaladores de muy alto nivel.', 'ext', 6, 'Élite', photo('assets/images/editorial/rodellar.webp', 'Grandes bóvedas de escalada en Rodellar')]
         ]
       },
       {
@@ -985,15 +886,16 @@
         image: 'assets/images/editorial/formiga.webp',
         imageAlt: 'Descenso de barrancos en cañón acuático',
         ctaHref: 'articulo-destinos-barranquismo.html',
-        ctaLabel: 'Ver destinos de barranquismo',
+        ctaLabel: 'Ver guía y créditos de barranquismo',
+        credit: 'Fotografías de barrancos reales de España (Wikimedia Commons). Ver autoría exacta en <a href="articulo-destinos-barranquismo.html">Barranquismo en España</a>.',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v10a4 4 0 0 0 8 0V4M4 19c2 1.2 4 1.2 6 0s4-1.2 6 0 4 1.2 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         items: [
-          ['v1–v2', 'Vertical baja', 'Rápeles cortos o destrepes sencillos; ideal para descubrir la cuerda.', 'low', 1, 'Vertical', canyonSvg('v1')],
-          ['v3–v4', 'Vertical media', 'Rápeles encadenados y maniobras que exigen control y ritmo.', 'mid', 3, 'Vertical', canyonSvg('v3')],
-          ['a1–a2', 'Acuático bajo', 'Poca corriente o caudal estacional; neopreno según temperatura.', 'low', 2, 'Agua baja', canyonSvg('a1')],
-          ['a3–a4', 'Acuático medio', 'Corriente apreciable, saltos o toboganes que requieren valoración.', 'mid', 4, 'Corriente', canyonSvg('a3')],
-          ['a5–a7', 'Acuático alto', 'Caudal fuerte, movimientos de agua complejos y alto compromiso.', 'ext', 6, 'Caudal alto', canyonSvg('a5')],
-          ['I–VI', 'Compromiso', 'Duración, escapatorias y aislamiento del entorno (de I a VI).', 'high', 5, 'Entorno', canyonSvg('comp')]
+          ['v1–v2', 'Vertical baja', 'Rápeles cortos o destrepes sencillos; ideal para descubrir la cuerda. Ej.: Formiga.', 'low', 1, 'Iniciación', photo('assets/images/editorial/formiga.webp', 'Barranco del Formiga en Sierra de Guara')],
+          ['a1–a2', 'Acuático bajo', 'Poca corriente o caudal estacional; neopreno según temperatura. Ej.: Peonera Inferior.', 'low', 2, 'Agua baja', photo('assets/images/editorial/bierge.webp', 'Peonera Inferior en Bierge, Huesca')],
+          ['a3–a4', 'Acuático medio', 'Corriente apreciable, saltos o toboganes que requieren valoración. Ej.: Río Verde.', 'mid', 4, 'Corriente', photo('assets/images/editorial/rio-verde.webp', 'Barranco de Río Verde en Otívar, Granada')],
+          ['v3–v4', 'Vertical media', 'Rápeles encadenados y maniobras que exigen control y ritmo. Ej.: Oscuros de Balcés.', 'mid', 3, 'Vertical', photo('assets/images/editorial/balces.webp', 'Garganta de los Oscuros de Balcés')],
+          ['I–VI', 'Compromiso', 'Duración, escapatorias y aislamiento del entorno (de I a VI). Ej.: Mascún Superior.', 'high', 5, 'Entorno', photo('assets/images/editorial/mascun.webp', 'Cañón de Mascún Superior, Rodellar')],
+          ['a5–a7', 'Acuático alto / Largo', 'Caudal exigente, gran duración y alto compromiso. Ej.: Gorgas Negras.', 'ext', 6, 'Alto', photo('assets/images/editorial/guara.webp', 'Entorno de Gorgas Negras en Sierra de Guara')]
         ]
       }
     ];
@@ -1006,6 +908,8 @@
     const grid = document.createElement('div');
     grid.className = 'scales-grid';
     grid.setAttribute('role', 'tabpanel');
+    const credit = document.createElement('p');
+    credit.className = 'scales-credit';
 
     const meter = (level, tone) =>
       `<div class="scale-meter" aria-label="Nivel ${level} de 6">${Array.from({ length: 6 }, (_, i) =>
@@ -1037,6 +941,7 @@
           <strong class="scale-card__title">${title}</strong>
           <p>${desc}</p>
         </article>`).join('');
+      credit.innerHTML = ds.credit || '';
     };
 
     datasets.forEach(ds => {
@@ -1050,7 +955,7 @@
     });
 
     show(datasets[0]);
-    host.append(tabs, hero, grid);
+    host.append(tabs, hero, grid, credit);
   }
 
   // 7. Fullscreen 5-slide presentation deck on proyecto-intermodular.html
