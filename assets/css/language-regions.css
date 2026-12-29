@@ -1,13 +1,13 @@
 /* Seven languages, complete flags, native-language geographic labels with optional mode toggle. */
 .nav-mobile-menu{z-index:13000!important}
 #nav .language-switcher--flags,.nav-mobile-menu .language-switcher--flags{position:relative;display:flex;align-items:center;gap:2px;padding:4px!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22);border-radius:20px;flex-shrink:0;backdrop-filter:blur(10px)}
-#nav.scrolled .language-switcher--flags{background:#e7eeef!important;border-color:#b4c7ce}
-#nav .language-switcher--flags>button[data-lang],.nav-mobile-menu .language-switcher--flags>button[data-lang]{width:34px;min-width:34px;height:48px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(255,255,255,.88)!important;color:#1d3f52!important;padding:4px 2px!important;border:0;border-radius:14px!important;font:700 9px/1.1 var(--sans,Arial,sans-serif)!important;letter-spacing:.02em!important;cursor:pointer;transition:transform .15s ease,background .15s ease}
+#nav.scrolled .language-switcher--flags{background:#e7eeef!important;border-color:#b4c7ce;padding:4px 6px 4px 4px!important;overflow:visible}
+#nav .language-switcher--flags>button[data-lang],.nav-mobile-menu .language-switcher--flags>button[data-lang]{width:34px;min-width:34px;height:46px;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(255,255,255,.88)!important;color:#1d3f52!important;padding:4px 2px!important;border:0;border-radius:14px!important;font:700 9px/1.1 var(--sans,Arial,sans-serif)!important;letter-spacing:.02em!important;cursor:pointer;transition:transform .15s ease,background .15s ease}
 #nav .language-switcher--flags>button[data-lang]:hover,.nav-mobile-menu .language-switcher--flags>button[data-lang]:hover{background:#fff!important;transform:translateY(-1px)}
 #nav .language-switcher--flags>button[data-lang].is-active,.nav-mobile-menu .language-switcher--flags>button[data-lang].is-active{background:#c59a6b!important;color:#0e212a!important;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 #nav.scrolled .language-switcher--flags>button[data-lang].is-active{background:#1e4a6b!important;color:#fff!important}
 .language-switcher--flags>button img{display:block;width:23px;height:16px;object-fit:contain;border-radius:2px;box-shadow:0 0 0 1px #17374626}
-.language-regions-toggle-btn{width:28px;min-width:28px;height:48px;min-height:48px;padding:0!important;display:grid;place-items:center;background:transparent!important;color:#e9eff2!important;border:0;border-radius:12px!important;cursor:pointer}
+.language-regions-toggle-btn{width:30px;min-width:30px;height:46px;min-height:46px;flex:0 0 30px;padding:0!important;display:grid;place-items:center;background:transparent!important;color:#e9eff2!important;border:0;border-radius:12px!important;cursor:pointer;margin-right:2px}
 .language-regions-toggle-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
 .language-regions-toggle-btn:hover,.language-regions-toggle-btn[aria-expanded="true"]{background:rgba(255,255,255,.16)!important;color:#fff!important}
 #nav.scrolled .language-regions-toggle-btn{color:#214c60!important}

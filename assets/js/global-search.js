@@ -398,7 +398,7 @@
         if(specsRes&&specsRes.ok){
           const specs=await specsRes.json();
           Object.entries(specs).forEach(([name,spec])=>{
-            const displayName=name.charAt(0)+name.slice(1).toLowerCase().replace(/\bssi\b/i,'SSI').replace(/\bbtt\b/i,'BTT').replace(/\bsup\b/i,'SUP');
+            const displayName=name.charAt(0)+name.slice(1).toLowerCase().replace(/\bssi\b/i,'SSI').replace(/\bbtt\b/i,'BTT').replace(/\bsup\b/i,'SUP').replace(/\btravesias\b/gi,'travesías').replace(/\btravesia\b/gi,'travesía');
             const href=spec.ficha||('actividades.html#'+slugify(name));
             if(existingHrefs.has(href))return;
             existingHrefs.add(href);

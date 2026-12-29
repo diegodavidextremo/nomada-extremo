@@ -399,6 +399,13 @@
     initChecklist();
     initRecommender();
     initZoneMap();
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (['mapa-interactivo', 'nomada-svg-map', 'activity-recommender', 'material-y-condiciones'].includes(id)) {
+        const el = document.getElementById(id);
+        if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'auto', block: 'start' }));
+      }
+    }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
   else run();

@@ -333,9 +333,35 @@
   const t = () => ui[getLang()] || ui.es;
   const r = key => replies[key]?.[getLang()] || replies[key]?.es || '';
   const normalize = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  const linkLabels = {
+    'Requisitos y seguridad': { en: 'Requirements and safety', fr: 'Conditions et sécurité', de: 'Anforderungen und Sicherheit', it: 'Requisiti e sicurezza', pt: 'Requisitos e segurança', nl: 'Vereisten en veiligheid' },
+    'Canales de contacto': { en: 'Contact channels', fr: 'Canaux de contact', de: 'Kontaktkanäle', it: 'Canali di contatto', pt: 'Canais de contacto', nl: 'Contactkanalen' },
+    'Qué es este proyecto': { en: 'About this project', fr: 'À propos du projet', de: 'Über dieses Projekt', it: 'Cos’è questo progetto', pt: 'Sobre este projeto', nl: 'Over dit project' },
+    'Meteorología y seguridad': { en: 'Weather and safety', fr: 'Météo et sécurité', de: 'Wetter und Sicherheit', it: 'Meteo e sicurezza', pt: 'Meteorologia e segurança', nl: 'Weer en veiligheid' },
+    'Mapa interactivo de zonas': { en: 'Interactive zone map', fr: 'Carte interactive des zones', de: 'Interaktive Gebietskarte', it: 'Mappa interattiva delle zone', pt: 'Mapa interativo de zonas', nl: 'Interactieve gebiedenkaart' },
+    'Recomendador de actividades': { en: 'Activity recommender', fr: 'Sélecteur d’activités', de: 'Aktivitäts-Auswahl', it: 'Selettore di attività', pt: 'Recomendador de atividades', nl: 'Activiteitenkeuzehulp' },
+    'Packs y bonos': { en: 'Packs and gift vouchers', fr: 'Packs et bons cadeaux', de: 'Pakete und Gutscheine', it: 'Pacchetti e buoni', pt: 'Packs e vales', nl: 'Pakketten en cadeaubonnen' },
+    'Resumen en 60 segundos': { en: '60-second summary', fr: 'Résumé en 60 secondes', de: '60-Sekunden-Überblick', it: 'Riassunto in 60 secondi', pt: 'Resumo em 60 segundos', nl: 'Samenvatting in 60 seconden' },
+    'Memoria intermodular': { en: 'Intermodular report', fr: 'Mémoire intermodulaire', de: 'Intermodularer Bericht', it: 'Memoria intermodulare', pt: 'Memória intermodular', nl: 'Intermodulair verslag' },
+    'Curso y profesorado': { en: 'Course and teaching team', fr: 'Année et enseignants', de: 'Kurs und Lehrteam', it: 'Corso e docenti', pt: 'Curso e docentes', nl: 'Opleiding en docenten' },
+    'Fundador': { en: 'Founder', fr: 'Fondateur', de: 'Gründer', it: 'Fondatore', pt: 'Fundador', nl: 'Oprichter' },
+    'Equipo': { en: 'Team', fr: 'Équipe', de: 'Team', it: 'Team', pt: 'Equipa', nl: 'Team' },
+    'Blog y guías': { en: 'Blog and guides', fr: 'Blog et guides', de: 'Blog und Ratgeber', it: 'Blog e guide', pt: 'Blog e guias', nl: 'Blog en gidsen' },
+    'Vía ferrata en España': { en: 'Via ferrata in Spain', fr: 'Via ferrata en Espagne', de: 'Klettersteige in Spanien', it: 'Via ferrata in Spagna', pt: 'Via ferrata em Espanha', nl: 'Klettersteig in Spanje' },
+    'Material y marcas': { en: 'Equipment and brands', fr: 'Matériel et marques', de: 'Ausrüstung und Marken', it: 'Attrezzatura e marchi', pt: 'Material e marcas', nl: 'Uitrusting en merken' },
+    'Economía del proyecto': { en: 'Project finances', fr: 'Économie du projet', de: 'Projektfinanzen', it: 'Economia del progetto', pt: 'Economia do projeto', nl: 'Projectfinanciën' },
+    'Propuestas para grupos': { en: 'Group proposals', fr: 'Propositions pour groupes', de: 'Gruppenangebote', it: 'Proposte per gruppi', pt: 'Propostas para grupos', nl: 'Groepsvoorstellen' },
+    'Naturaleza y educación': { en: 'Nature and education', fr: 'Nature et éducation', de: 'Natur und Bildung', it: 'Natura ed educazione', pt: 'Natureza e educação', nl: 'Natuur en educatie' },
+    'Explorar Logbook': { en: 'Explore Logbook', fr: 'Explorer le Logbook', de: 'Logbook erkunden', it: 'Esplora Logbook', pt: 'Explorar Logbook', nl: 'Logbook bekijken' },
+    'Credenciales y alcance': { en: 'Credentials and scope', fr: 'Certificats et portée', de: 'Nachweise und Umfang', it: 'Credenziali e portata', pt: 'Credenciais e alcance', nl: 'Certificaten en reikwijdte' },
+    'Preguntas frecuentes': { en: 'Frequently asked questions', fr: 'Questions fréquentes', de: 'Häufige Fragen', it: 'Domande frequenti', pt: 'Perguntas frequentes', nl: 'Veelgestelde vragen' },
+    'Ficha': { en: 'Activity card', fr: 'Fiche', de: 'Aktivität', it: 'Scheda', pt: 'Ficha', nl: 'Fiche' }
+  };
+
   const translateLabel = text => {
     const l = getLang();
     if (l === 'es') return text;
+    if (linkLabels[text]?.[l]) return linkLabels[text][l];
     return typeof window.noextTranslate === 'function' ? window.noextTranslate(text) : text;
   };
 

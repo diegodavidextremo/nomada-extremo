@@ -1,6 +1,8 @@
 /* October 14: readable activity sheets, editorial territory, quieter naturism. */
 :root{--editorial-deep:#163b45;--editorial-paper:#f3f1eb;--editorial-sand:#c59a6b}
-section[id],article[id],[id^="nivel-"],.im-chapter,.editorial-level,[data-chapter]{scroll-margin-top:var(--header-offset,160px)}
+section[id],article[id],[id^="nivel-"],.im-chapter,.editorial-level,[data-chapter]{scroll-margin-top:calc(var(--header-offset,160px) + 28px)}
+#nav.scrolled .nav-menu > li > a{color:#eef3f5!important}
+#nav.scrolled .nav-menu > li > a.activo,#nav.scrolled .nav-menu > li > a:hover{color:#e9c496!important}
 /* Shared audit components: indexes, focus and preparation use the existing design tokens. */
 .document-index{display:flex;flex-wrap:wrap;gap:.55rem;max-width:1280px;margin:1.5rem auto;padding:0 24px}
 .document-index a{display:block;padding:.7rem 1rem;border:1px solid #b9ccc7;border-radius:8px;background:#f5f4ef;color:#204c59;font:500 .9rem/1.5 var(--sans);text-decoration:none}
@@ -290,6 +292,8 @@ footer.footer-compact{background:#153740!important;padding:50px 0 26px!important
 .prep-checklist__reset{min-height:34px;padding:4px 10px;border:1px solid #9ab0b3;border-radius:999px;background:#fff;color:#214c59;font:600 .72rem/1 var(--sans);cursor:pointer}
 .prep-checklist__reset:hover{background:#edf3f2}
 .prep-checklist__list{list-style:none!important;padding:0!important;margin:0!important;display:grid;gap:.45rem}
+.prep-checklist__list li{list-style:none!important;padding:0!important;margin:0!important}
+.prep-checklist__list li::before{content:none!important;display:none!important}
 .prep-checklist__list label{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:#2d4a54;cursor:pointer;padding:.35rem .5rem;border-radius:8px;background:#f4f7f5}
 .prep-checklist__list label.is-checked span{text-decoration:line-through;color:#627b82}
 .prep-checklist__list input{width:18px;height:18px;min-height:18px;accent-color:#1e4a6b;margin:0;flex:none}
