@@ -262,7 +262,7 @@
               <a class="btn btn-mar" data-zone-cta href="#"></a>
               <a class="btn btn-outline" data-zone-gmaps href="#" target="_blank" rel="noopener noreferrer">Abrir ubicación ↗</a>
             </div>
-            <small class="zone-map-disclaimer">Cartografía base © OpenStreetMap · © CARTO. Ubicaciones aproximadas de referencia académica.</small>
+            <small class="zone-map-disclaimer">Cartografía base © OpenStreetMap / © OpenTopoMap. Ubicaciones aproximadas de referencia académica.</small>
           </aside>
         </div>
       </div>`;
@@ -277,17 +277,14 @@
     let currentFilter = 'all';
     const markers = new Map();
 
-    const makeIcon = (L, z, isActive) => {
-      const cls = ['nmd-pin', z.group === 'base' ? 'nmd-pin--base' : '', isActive ? 'is-active' : ''].filter(Boolean).join(' ');
-      const size = isActive ? 22 : (z.group === 'base' ? 18 : 14);
-      return L.divIcon({
-        className: 'nmd-pin-wrap',
-        html: `<span class="${cls}"></span>`,
-        iconSize: [size, size],
-        iconAnchor: [size / 2, size / 2],
-        popupAnchor: [0, -size / 2 - 2]
-      });
-    };
+    const pinStyle = (z, isActive) => ({
+      radius: isActive ? 10 : (z.group === 'base' ? 8 : 6.5),
+      fillColor: isActive ? '#d97f2b' : (z.group === 'base' ? '#c59a6b' : '#1e4a6b'),
+      color: isActive ? '#0f2d3b' : '#ffffff',
+      weight: isActive ? 3 : 2.5,
+      opacity: 1,
+      fillOpacity: 0.95
+    });
 
     const renderDetail = z => {
       activeId = z.id;
@@ -306,7 +303,10 @@
       if (map && window.L) {
         markers.forEach((m, id) => {
           const item = zones.find(x => x.id === id);
-          if (item) m.setIcon(makeIcon(window.L, item, id === z.id));
+          if (item) {
+            m.setStyle(pinStyle(item, id === z.id));
+            if (id === z.id) m.bringToFront();
+          }
         });
       }
     };
@@ -364,22 +364,30 @@
       .then(L => {
         mapEl.replaceChildren();
         map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true }).setView([37.75, -1.25], 9);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-          attribution: '&copy; OpenStreetMap &copy; CARTO',
-          subdomains: 'abcd',
+        const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
           maxZoom: 18
-        }).addTo(map);
+        });
+        const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap · &copy; OpenTopoMap',
+          maxZoom: 17
+        });
+        osm.addTo(map);
+        L.control.layers({ 'Mapa (OSM)': osm, 'Topográfico': topo }, null, { position: 'topright', collapsed: true }).addTo(map);
 
         zones.forEach(z => {
-          const m = L.marker(z.coords, { icon: makeIcon(L, z, z.id === activeId), title: z.name })
+          const m = L.circleMarker(z.coords, pinStyle(z, z.id === activeId))
             .bindPopup(`<strong>${z.name}</strong><br><small>${z.env} · ${z.season}</small>`)
             .on('click', () => focusZone(z, false))
             .addTo(map);
           markers.set(z.id, m);
         });
 
+        const activeMarker = markers.get(activeId);
+        if (activeMarker) activeMarker.bringToFront();
+
         map.fitBounds(L.latLngBounds(zones.map(z => z.coords)).pad(0.16), { maxZoom: 10 });
-        setTimeout(() => map.invalidateSize(), 200);
+        setTimeout(() => map.invalidateSize(), 250);
         if (currentFilter !== 'all') applyFilter(currentFilter);
       })
       .catch(() => {
