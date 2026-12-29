@@ -763,15 +763,246 @@
     updaters.push(update);
   }
 
+  // 6. Interactive technical scales (Ferratas K1-K6, Beaufort/Douglas, Climbing, Canyoning)
+  function initTechScales() {
+    const host = document.getElementById('tech-scales-root');
+    if (!host || host.dataset.ready) return;
+    host.dataset.ready = '1';
+
+    const datasets = [
+      {
+        id: 'ferrata',
+        label: 'Vía ferrata (K1–K6)',
+        items: [
+          ['K1', 'Iniciación', 'Baja exposición, peldaños próximos y pendiente suave.', 'low'],
+          ['K2', 'Poco difícil', 'Pasos verticales cortos y primeros tramos aéreos cómodos.', 'low'],
+          ['K3', 'Algo difícil', 'Mayor verticalidad, puentes y esfuerzo moderado de brazos.', 'mid'],
+          ['K4', 'Difícil', 'Tramos extraplomados cortos, resistencia y buena lectura del vértigo.', 'mid'],
+          ['K5', 'Muy difícil', 'Largo, atlético y sostenido; requiere experiencia y técnica.', 'high'],
+          ['K6', 'Extremadamente difícil', 'Desplomes mantenidos y máxima exigencia física y mental.', 'ext']
+        ]
+      },
+      {
+        id: 'beaufort',
+        label: 'Viento y mar (Beaufort)',
+        items: [
+          ['F0–F1', 'Calma · 0–5 nudos', 'Mar llano o rizado. Ventana ideal para snorkel, kayak y vuelo suave.', 'low'],
+          ['F2', 'Brisa ligera · 6–10 nudos', 'Olas pequeñas. Buenas condiciones de iniciación con control de vuelta.', 'low'],
+          ['F3', 'Brisa moderada · 11–16 nudos', 'Borreguillos aislados. Valorar grupo, ruta y alternativa en abrigo.', 'mid'],
+          ['F4', 'Bonancible · 17–21 nudos', 'Olas más largas y espuma. Exige experiencia o cambio de actividad.', 'mid'],
+          ['F5', 'Fresquito · 22–27 nudos', 'Mar gruesa. No apto para iniciación; revisar aplazamiento.', 'high'],
+          ['F6+', 'Fresco / Temporal · ≥28 nudos', 'Viento fuerte y oleaje peligroso. Cancelación operativa.', 'ext']
+        ]
+      },
+      {
+        id: 'escalada',
+        label: 'Escalada deportiva',
+        items: [
+          ['3–4+', 'Iniciación', 'Presas grandes, inclinación amable y aprendizaje del aseguramiento.', 'low'],
+          ['5–5+', 'Básico', 'Rutas más verticales que piden equilibrio, pies y calma.', 'low'],
+          ['6a–6b+', 'Intermedio', 'Presas menores, lectura de secuencia y continuidad moderada.', 'mid'],
+          ['6c–7a+', 'Avanzado', 'Exige fuerza de dedos, técnica precisa y gestión de caídas.', 'high'],
+          ['7b–8a+', 'Alto rendimiento', 'Entrenamiento específico, desplomes y gran exigencia técnica.', 'ext'],
+          ['8b–9a+', 'Élite', 'Grado reservado a escaladores de muy alto nivel.', 'ext']
+        ]
+      },
+      {
+        id: 'barrancos',
+        label: 'Barrancos (v / a / I–VI)',
+        items: [
+          ['v1–v2', 'Vertical baja', 'Rápeles cortos o destrepes sencillos; ideal para descubrir la cuerda.', 'low'],
+          ['v3–v4', 'Vertical media', 'Rápeles encadenados y maniobras que exigen control y ritmo.', 'mid'],
+          ['a1–a2', 'Acuático bajo', 'Poca corriente o caudal estacional; neopreno según temperatura.', 'low'],
+          ['a3–a4', 'Acuático medio', 'Corriente apreciable, saltos o toboganes que requieren valoración.', 'mid'],
+          ['a5–a7', 'Acuático alto', 'Caudal fuerte, movimientos de agua complejos y alto compromiso.', 'ext'],
+          ['I–VI', 'Compromiso', 'Duración, escapatorias y aislamiento del entorno (de I a VI).', 'high']
+        ]
+      }
+    ];
+
+    const tabs = document.createElement('div');
+    tabs.className = 'scales-tabs';
+    tabs.setAttribute('role', 'tablist');
+    const grid = document.createElement('div');
+    grid.className = 'scales-grid';
+    grid.setAttribute('role', 'tabpanel');
+
+    const show = ds => {
+      tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.scale === ds.id)));
+      grid.innerHTML = ds.items.map(([grade, title, desc, tone]) => `
+        <article class="scale-card scale-card--${tone}">
+          <span class="scale-card__grade">${grade}</span>
+          <strong class="scale-card__title">${title}</strong>
+          <p>${desc}</p>
+        </article>`).join('');
+    };
+
+    datasets.forEach(ds => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.scale = ds.id;
+      btn.setAttribute('role', 'tab');
+      btn.textContent = ds.label;
+      btn.addEventListener('click', () => show(ds));
+      tabs.append(btn);
+    });
+
+    show(datasets[0]);
+    host.append(tabs, grid);
+  }
+
+  // 7. Fullscreen 5-slide presentation deck on proyecto-intermodular.html
+  function initPresentationDeck() {
+    const trigger = document.getElementById('open-deck-btn');
+    if (!trigger || document.getElementById('deck-overlay')) return;
+
+    const slides = [
+      {
+        num: 'Diapositiva 01 / 05 · Problema',
+        title: '¿POR QUÉ NÓMADA EXTREMO?',
+        text: 'En Águilas conviven mar, montaña, roca y cielo, pero la oferta y la preparación para el visitante suelen estar dispersas.',
+        points: [
+          'Falta una entrada clara que oriente por nivel, entorno y tiempo disponible.',
+          'Muchas personas no saben qué material llevar ni qué condiciones vigilar.',
+          'Las experiencias se entienden mejor cuando unen aventura, formación y cultura outdoor.'
+        ]
+      },
+      {
+        num: 'Diapositiva 02 / 05 · Propuesta',
+        title: 'UNA MARCA CON MÉTODO',
+        text: 'Nómada Extremo conecta catálogo, escuela, seguridad, logística y audiovisual en una arquitectura digital clara.',
+        points: [
+          '33 experiencias agrupadas en 8 familias, con distinción entre equipo propio y centro colaborador.',
+          'Mapa real OpenStreetMap + Topográfico de 12 zonas, buscador local y 7 idiomas.',
+          'Checklist interactiva e imprimible en cada ficha + enlaces oficiales de meteorología.'
+        ]
+      },
+      {
+        num: 'Diapositiva 03 / 05 · Piloto',
+        title: 'EMPEZAR PEQUEÑO Y REALISTA',
+        text: 'Antes de crecer, el proyecto plantea un piloto acotado de 3 meses para validar logística, seguridad y acogida.',
+        points: [
+          '6 salidas en 3 meses: senderismo interpretativo, orientación y BTT de iniciación.',
+          'Fichas de campo imprimibles A4: Cabo Cope, Sierra Almenara y Cuatro Calas.',
+          'Seguimiento semanal del documento de clase en 2.º GMN.'
+        ]
+      },
+      {
+        num: 'Diapositiva 04 / 05 · Viabilidad',
+        title: 'SIMULACIÓN ECONÓMICA EN VIVO',
+        text: 'En la sección de viabilidad de esta página puedes ajustar en tiempo real el escenario del piloto con la calculadora interactiva.',
+        points: [
+          'Ejemplo base: 6 salidas × 10 personas × 25 € = 1.500 € de ingresos estimados.',
+          'Costes de ejemplo: 6 × (90 € fijos + 10 × 6 € variables) = 900 €.',
+          'Resultado orientativo: +600 € · punto de equilibrio en 5 participantes por salida.'
+        ]
+      },
+      {
+        num: 'Diapositiva 05 / 05 · Estado actual',
+        title: 'HONESTIDAD Y SIGUIENTES PASOS',
+        text: 'Nómada Extremo es actualmente un proyecto académico no operativo desarrollado en el IES Europa de Águilas (2.º GMN, 2026–2027).',
+        points: [
+          'Sin reservas, cobros, ventas ni acuerdos comerciales cerrados todavía.',
+          'Web PWA offline-ready (Service Worker) para poder presentarla incluso sin conexión.',
+          'Siguiente paso: seguir completando la memoria intermodular y las guías editoriales.'
+        ]
+      }
+    ];
+
+    const overlay = document.createElement('div');
+    overlay.id = 'deck-overlay';
+    overlay.className = 'deck-overlay';
+    overlay.hidden = true;
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Presentación de Nómada Extremo');
+    overlay.innerHTML = `
+      <div class="deck-top">
+        <span class="deck-brand">NÓMADA EXTREMO · 2.º GMN · 2026–2027</span>
+        <button type="button" class="deck-close" aria-label="Cerrar presentación">×</button>
+      </div>
+      <div class="deck-stage">
+        <article class="deck-slide">
+          <span class="deck-slide__num"></span>
+          <h2></h2>
+          <p></p>
+          <ul></ul>
+        </article>
+      </div>
+      <div class="deck-foot">
+        <div class="deck-dots" aria-label="Progreso"></div>
+        <div class="deck-nav">
+          <button type="button" data-deck-prev>← Anterior</button>
+          <button type="button" data-deck-next>Siguiente →</button>
+        </div>
+      </div>`;
+    document.body.append(overlay);
+
+    let idx = 0;
+    const numEl = overlay.querySelector('.deck-slide__num');
+    const h2El = overlay.querySelector('h2');
+    const pEl = overlay.querySelector('p');
+    const ulEl = overlay.querySelector('ul');
+    const dotsEl = overlay.querySelector('.deck-dots');
+    const prevBtn = overlay.querySelector('[data-deck-prev]');
+    const nextBtn = overlay.querySelector('[data-deck-next]');
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'deck-dot';
+      dot.setAttribute('aria-label', `Diapositiva ${i + 1}`);
+      dot.addEventListener('click', () => { idx = i; render(); });
+      dotsEl.append(dot);
+    });
+
+    const render = () => {
+      const s = slides[idx];
+      numEl.textContent = s.num;
+      h2El.textContent = s.title;
+      pEl.textContent = s.text;
+      ulEl.innerHTML = s.points.map(pt => `<li>${pt}</li>`).join('');
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === slides.length - 1;
+      dotsEl.querySelectorAll('button').forEach((d, i) => d.setAttribute('aria-current', String(i === idx)));
+    };
+
+    const openDeck = () => {
+      idx = 0;
+      render();
+      overlay.hidden = false;
+      document.body.style.overflow = 'hidden';
+      overlay.querySelector('.deck-close').focus();
+    };
+    const closeDeck = () => {
+      overlay.hidden = true;
+      document.body.style.overflow = '';
+      trigger.focus();
+    };
+
+    trigger.addEventListener('click', openDeck);
+    overlay.querySelector('.deck-close').addEventListener('click', closeDeck);
+    prevBtn.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+    nextBtn.addEventListener('click', () => { if (idx < slides.length - 1) { idx++; render(); } });
+    document.addEventListener('keydown', e => {
+      if (overlay.hidden) return;
+      if (e.key === 'Escape') closeDeck();
+      if (e.key === 'ArrowRight' && idx < slides.length - 1) { idx++; render(); }
+      if (e.key === 'ArrowLeft' && idx > 0) { idx--; render(); }
+    });
+  }
+
   const run = () => {
     initChecklist();
     initFavorites();
     initRecommender();
     initZoneMap();
     initPilotCalculator();
+    initTechScales();
+    initPresentationDeck();
     if (location.hash) {
       const id = decodeURIComponent(location.hash.slice(1));
-      if (['mapa-interactivo', 'nomada-svg-map', 'activity-recommender', 'material-y-condiciones', 'pilot-viability-calc'].includes(id)) {
+      if (['mapa-interactivo', 'nomada-svg-map', 'activity-recommender', 'material-y-condiciones', 'pilot-viability-calc', 'escalas-tecnicas'].includes(id)) {
         const el = document.getElementById(id);
         if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'auto', block: 'start' }));
       }

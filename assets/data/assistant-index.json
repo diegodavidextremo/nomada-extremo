@@ -26,6 +26,11 @@
       "keywords": "Bautismo de buceo: qué esperar antes de entrar al agua, briefing, señales, respiración y seguridad. Antes de equiparte En el agua Lo normal Lo importante Antes de elegir una salida"
     },
     {
+      "title": "QUÉ LLEVAR A UNA RUTA POR CABO COPE",
+      "href": "articulo-cabo-cope.html",
+      "keywords": "Checklist práctica para una ruta por Cabo Cope: calzado, agua, protección solar, cortavientos y lectura del terreno mediterráneo. Calzado y ropa por capas Hidratación y energía Protección y seguridad básica Descarga la ficha de campo"
+    },
+    {
       "title": "Barranquismo en España",
       "href": "articulo-destinos-barranquismo.html",
       "keywords": "Dos elecciones por nivel y una sección de descensos habitualmente secos. Los niveles son una orientación editorial. El caudal, el frío y el compromiso pueden cambiar mucho la dificultad real. Iniciación acuática Formiga Peonera Inferior Nivel intermedio Río Verde Oscuros de Balcés Nivel avanzado Mascún Superior Gorgas Negras Barrancos habitualmente secos Barranco Seco Cerrada de Túnez"
@@ -49,6 +54,11 @@
       "title": "QUÉ LLEVAR A TU PRIMERA RUTA DE KAYAK DE MAR EN ÁGUILAS",
       "href": "articulo-kayak-aguilas.html",
       "keywords": "Qué llevar a tu primera ruta de kayak de mar en Águilas: guía práctica de material, seguridad y preparación. Material personal Lo que debe aportar la organización Consejo Nómada Antes de elegir una salida"
+    },
+    {
+      "title": "KAYAK, SUP O COASTEERING: QUÉ ELEGIR EN LA COSTA",
+      "href": "articulo-kayak-sup-coasteering.html",
+      "keywords": "Comparativa clara entre kayak de mar, paddle surf (SUP) y coasteering para elegir según mar, esfuerzo, grupo y objetivo. Kayak de mar: recorrido y autonomía Paddle surf (SUP): calma y equilibrio Coasteering: roca, agua y progresión Resumen rápido Explora cada ficha"
     },
     {
       "title": "Material de barranquismo",
@@ -76,6 +86,11 @@
       "keywords": "Parapente, paramotor o paratrike: diferencias para elegir tu primer vuelo de aventura. Parapente biplaza Paramotor Paratrike Cómo elegir Antes de elegir una salida"
     },
     {
+      "title": "CÓMO ELEGIR TU PRIMERA ACTIVIDAD DE AVENTURA",
+      "href": "articulo-primera-actividad.html",
+      "keywords": "Guía práctica para elegir tu primera actividad de aventura según entorno, nivel físico, vértigo, temporada y grupo. 1. Empieza por el entorno en el que te sientes cómodo 2. Revisa nivel físico, miedo y tiempo real 3. Mira la temporada y la meteorología 4. Pregunta qué se incluye antes de salir Antes de elegir una salida"
+    },
+    {
       "title": "CAPTURA TU AVENTURA",
       "href": "audiovisual.html",
       "keywords": "Arsenal audiovisual Nómada Extremo: Insta360 X5, DJI Osmo Action 6, GoPro MISSION 1 PRO, Insta360 GO Ultra, dron 4K y FPV sujeto a normativa AESA. ARSENAL AUDIOVISUAL NÓMADA QUÉ SE PUEDE GRABAR PACKS NÓMADA CONTENIDO A MEDIDA PRECIOS ORIENTATIVOS"
@@ -98,7 +113,7 @@
     {
       "title": "BLOG NÓMADA",
       "href": "blog.html",
-      "keywords": "Blog de Nómada Extremo sobre aventura en Águilas, actividades de aventura en la Región de Murcia, kayak, senderismo, buceo, coasteering, parapente y seguridad en montaña y costa mediterránea. Material y destinos Barranquismo Escalada Espeleología Vía ferrata CRITERIO NÓMADA Puenting vs Rope Jumping: no son lo mismo Buceo y vuelo: por qué el orden importa Senderismo, trekking y marcha de montaña Tecnología avanzada sobre el agua Cómo se diseña una experiencia Nómada LECTURAS DESTACADAS Qué llevar a tu primera ruta de kayak de mar en Águilas Bautismo de buceo: qué esperar antes de entrar al agua Parapente, paramotor o paratrike: diferencias para elegir tu primer vuelo PRÓXIMOS TEMAS PREVISTOS Cómo elegir tu primera actividad de aventura Qué llevar a una ruta por Cabo Cope Kayak, SUP o coasteering: qué elegir Cómo prepararte para una vía ferrata Qué es un briefing de seguridad Por qué el viento manda en el mar y en el aire Cómo grabar una aventura con cámara 360 Qué es un logbook de aventura Águilas como base mediterránea de aventura Actividades para familias aventureras Actividades extremas con validación previa Seguridad en actividades de costa Primer contacto con el parapente o paramotor Cómo cuidar el entorno durante una aventura"
+      "keywords": "Blog de Nómada Extremo sobre aventura en Águilas, actividades de aventura en la Región de Murcia, kayak, senderismo, buceo, coasteering, parapente y seguridad en montaña y costa mediterránea. Material y destinos Barranquismo Escalada Espeleología Vía ferrata CRITERIO NÓMADA Puenting vs Rope Jumping: no son lo mismo Buceo y vuelo: por qué el orden importa Senderismo, trekking y marcha de montaña Tecnología avanzada sobre el agua Cómo se diseña una experiencia Nómada LECTURAS DESTACADAS Qué llevar a tu primera ruta de kayak de mar en Águilas Bautismo de buceo: qué esperar antes de entrar al agua Parapente, paramotor o paratrike: diferencias para elegir tu primer vuelo Cómo elegir tu primera actividad de aventura Qué llevar a una ruta por Cabo Cope Kayak, SUP o coasteering: qué elegir en la costa PRÓXIMOS TEMAS PREVISTOS Cómo prepararte para una vía ferrata Qué es un briefing de seguridad Por qué el viento manda en el mar y en el aire Cómo grabar una aventura con cámara 360 Qué es un logbook de aventura Águilas como base mediterránea de aventura Actividades para familias aventureras Actividades extremas con validación previa Seguridad en actividades de costa Primer contacto con el parapente o paramotor Cómo cuidar el entorno durante una aventura"
     },
     {
       "title": "BTT COSTERA",
@@ -283,7 +298,7 @@
     {
       "title": "SEGURIDAD Y GESTIÓN DEL RIESGO",
       "href": "seguridad.html",
-      "keywords": "Seguridad y gestión del riesgo en Nómada Extremo: evaluación previa, briefing, ratios, material, meteorología, cancelaciones, primeros auxilios y validaciones especiales. Actividad antes que calendario Todos entienden el plan Grupo compatible Check técnico realista El entorno decide Adaptar no es fallar Puntos de evacuación Botiquín y criterio No todo es para todos Elegir bien también cuida La actitud importa Asumido, controlado, imprudente LEER EL TERRENO ANTES DE ACTUAR Montaña Vertical Mar y costa Aire Buceo FICHAS, ANEXOS Y VALIDACIONES METEOROLOGÍA Y ESTADO DEL MAR AEMET · Águilas Windy · Viento y rachas Puertos del Estado · Oleaje SEGUROS, DOCUMENTACIÓN Y RESPONSABILIDAD Responsabilidad civil Seguro de accidentes Seguro federativo Centro autorizado Consentimiento informado Ficha de salud Permisos y autorizaciones Protocolo de emergencia"
+      "keywords": "Seguridad y gestión del riesgo en Nómada Extremo: evaluación previa, briefing, ratios, material, meteorología, cancelaciones, primeros auxilios y validaciones especiales. Actividad antes que calendario Todos entienden el plan Grupo compatible Check técnico realista El entorno decide Adaptar no es fallar Puntos de evacuación Botiquín y criterio No todo es para todos Elegir bien también cuida La actitud importa Asumido, controlado, imprudente LEER EL TERRENO ANTES DE ACTUAR Montaña Vertical Mar y costa Aire Buceo FICHAS, ANEXOS Y VALIDACIONES METEOROLOGÍA Y ESTADO DEL MAR AEMET · Águilas Windy · Viento y rachas Puertos del Estado · Oleaje ESCALAS TÉCNICAS SEGUROS, DOCUMENTACIÓN Y RESPONSABILIDAD Responsabilidad civil Seguro de accidentes Seguro federativo Centro autorizado Consentimiento informado Ficha de salud Permisos y autorizaciones Protocolo de emergencia"
     },
     {
       "title": "SENDERISMO GUIADO",
