@@ -803,7 +803,7 @@
         imageAlt: 'Condiciones de viento y mar en la costa mediterránea',
         ctaHref: '#referencia-meteo',
         ctaLabel: 'Ver widgets AEMET, Windguru y Windy',
-        credit: 'Fotografías del estado del mar por grado Beaufort: NOAA / National Weather Service (Dominio público vía Wikimedia Commons).',
+        credit: 'Imágenes de referencia educativa generadas con estilo fotorrealista para mostrar claramente cada estado de viento sin barcos ni distracciones. Valores basados en la escala oficial OMM/NOAA.',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h11a3 3 0 1 0-3-3M3 14h15a2.5 2.5 0 1 1-2.5 2.5M3 18h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         items: [
           ['F0', 'Calma · Espejo', '< 1 nudo · < 1 km/h. Mar como un espejo. Ventana ideal para snorkel, SUP, kayak y vuelo suave.', 'low', 1, '< 1 km/h', photo('assets/images/scales/beaufort-0.webp', 'Mar en calma, fuerza Beaufort 0')],
@@ -824,7 +824,7 @@
         imageAlt: 'Oleaje y estado del mar mediterráneo',
         ctaHref: 'https://portus.puertos.es/',
         ctaLabel: 'Consultar oleaje en Portus',
-        credit: 'Fotografías ilustrativas del estado del mar: Wikimedia Commons y archivo NOAA / NWS (Dominio público).',
+        credit: 'D0: fotografía real (Wikimedia Commons). D1–D9: visualizaciones fotorrealistas educativas para distinguir con claridad la altura de ola en metros según la escala oficial Douglas.',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 4.5-3 5-2M2 18c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 4.5-2.5 5-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
         items: [
           ['D0', 'Calma · Llana', 'Superficie lisa como un espejo. Óptima para kayak, SUP, snorkel y bautismos.', 'low', 1, '0 m', photo('assets/images/scales/douglas-0.webp', 'Mar completamente en calma, Douglas 0')],
@@ -954,8 +954,92 @@
       tabs.append(btn);
     });
 
+    // Extra reference strip: Beaufort F7-F12, wave period note, and dual unit converters
+    const extra = document.createElement('div');
+    extra.className = 'scales-extra';
+    extra.innerHTML = `
+      <div class="scales-note">
+        <strong>¿Por qué importa el periodo de ola (s)?</strong> Una ola de <strong>0,8 m con 4 s</strong> de periodo es mar picada y muy incómoda para kayak o SUP; en cambio, <strong>0,8 m con 10 s</strong> es mar tendida, mucho más noble y predecible. Revisa siempre <em>altura + periodo + dirección</em> juntos.
+      </div>
+      <div class="scales-note scales-note--warn">
+        <strong>Beaufort F7–F12 (fuera de rango recreativo):</strong> F7 Frescachón (50–61 km/h · 28–33 kt) · F8 Temporal (62–74 km/h · 34–40 kt) · F9 Temporal fuerte (75–88 km/h · 41–47 kt) · F10 Temporal duro (89–102 km/h · 48–55 kt) · F11 Temporal muy duro (103–117 km/h · 56–63 kt) · F12 Huracán (≥118 km/h · ≥64 kt). Suspender toda actividad de costa, montaña expuesta o aire.
+      </div>
+      <div class="unit-converters" id="unit-converters">
+        <div class="unit-conv-card">
+          <h4>Conversor de viento · Wind Converter</h4>
+          <p>Escribe en cualquier casilla para convertir al instante entre unidades.</p>
+          <div class="unit-conv-row">
+            <label>km/h<input type="number" step="0.1" min="0" data-wind="kmh" value="18" inputmode="decimal"></label>
+            <label>nudos (kt)<input type="number" step="0.1" min="0" data-wind="kt" value="9.7" inputmode="decimal"></label>
+            <label>m/s<input type="number" step="0.1" min="0" data-wind="ms" value="5.0" inputmode="decimal"></label>
+            <label>mph<input type="number" step="0.1" min="0" data-wind="mph" value="11.2" inputmode="decimal"></label>
+          </div>
+          <div class="unit-conv-badge" id="wind-bft-out">Beaufort F3 · Brisa moderada (Flojo)</div>
+        </div>
+        <div class="unit-conv-card">
+          <h4>Conversor de altura y distancia · Length Converter</h4>
+          <p>Útil para olas, desniveles, cuerdas y visitantes internacionales.</p>
+          <div class="unit-conv-row">
+            <label>metros (m)<input type="number" step="0.01" min="0" data-len="m" value="1.5" inputmode="decimal"></label>
+            <label>pies (ft)<input type="number" step="0.01" min="0" data-len="ft" value="4.92" inputmode="decimal"></label>
+            <label>pulgadas (in)<input type="number" step="0.1" min="0" data-len="in" value="59.1" inputmode="decimal"></label>
+          </div>
+          <div class="unit-conv-badge" id="len-douglas-out">Ola equiv.: D4 · Fuerte marejada (1,25–2,5 m)</div>
+        </div>
+      </div>`;
+
     show(datasets[0]);
-    host.append(tabs, hero, grid, credit);
+    host.append(tabs, hero, grid, credit, extra);
+
+    // Wire wind converter
+    const bftFromKmh = k => {
+      const table = [
+        [1, 'F0 · Calma'], [5, 'F1 · Ventolina'], [11, 'F2 · Brisa ligera (Flojito)'],
+        [19, 'F3 · Brisa moderada (Flojo)'], [28, 'F4 · Bonancible'], [38, 'F5 · Fresquito'],
+        [49, 'F6 · Fresco'], [61, 'F7 · Frescachón'], [74, 'F8 · Temporal'],
+        [88, 'F9 · Temporal fuerte'], [102, 'F10 · Temporal duro'], [117, 'F11 · Temporal muy duro']
+      ];
+      for (const [max, name] of table) if (k <= max) return name;
+      return 'F12 · Huracán';
+    };
+    const wInputs = extra.querySelectorAll('[data-wind]');
+    const bftOut = extra.querySelector('#wind-bft-out');
+    wInputs.forEach(inp => inp.addEventListener('input', () => {
+      const v = parseFloat(inp.value);
+      if (isNaN(v) || v < 0) return;
+      const t = inp.dataset.wind;
+      const kmh = t === 'kmh' ? v : t === 'kt' ? v * 1.852 : t === 'ms' ? v * 3.6 : v * 1.60934;
+      wInputs.forEach(other => {
+        if (other === inp) return;
+        const k = other.dataset.wind;
+        other.value = (k === 'kmh' ? kmh : k === 'kt' ? kmh / 1.852 : k === 'ms' ? kmh / 3.6 : kmh / 1.60934).toFixed(1);
+      });
+      bftOut.textContent = 'Beaufort ' + bftFromKmh(kmh);
+    }));
+
+    // Wire length converter (meters / feet / inches)
+    const dFromM = m => {
+      if (m < 0.1) return 'D0 · Calma (0 m)';
+      if (m < 0.5) return 'D1–D2 · Rizada / Marejadilla (0–0,5 m)';
+      if (m < 1.25) return 'D3 · Marejada (0,5–1,25 m)';
+      if (m < 2.5) return 'D4 · Fuerte marejada (1,25–2,5 m)';
+      if (m < 6) return 'D5–D6 · Gruesa / Muy gruesa (2,5–6 m)';
+      return 'D7–D9 · Arbolada / Montañosa (> 6 m)';
+    };
+    const lInputs = extra.querySelectorAll('[data-len]');
+    const lenOut = extra.querySelector('#len-douglas-out');
+    lInputs.forEach(inp => inp.addEventListener('input', () => {
+      const v = parseFloat(inp.value);
+      if (isNaN(v) || v < 0) return;
+      const t = inp.dataset.len;
+      const m = t === 'm' ? v : t === 'ft' ? v * 0.3048 : v * 0.0254;
+      lInputs.forEach(other => {
+        if (other === inp) return;
+        const k = other.dataset.len;
+        other.value = k === 'm' ? m.toFixed(2) : k === 'ft' ? (m / 0.3048).toFixed(2) : (m / 0.0254).toFixed(1);
+      });
+      lenOut.textContent = 'Ola equiv.: ' + dFromM(m);
+    }));
   }
 
   // 6b. Live marine & wind readout for Águilas (Open-Meteo Marine + Forecast, zero API key)
@@ -999,6 +1083,14 @@
         const windKt = windKmh != null ? (windKmh / 1.852).toFixed(1) : '—';
         const temp = wc.temperature_2m;
         const timeStr = (wc.time || mc.time || '').slice(11, 16) || 'ahora';
+        const gust = gustKmh != null ? gustKmh : (windKmh || 0);
+        const w = windKmh || 0;
+        const h = wh || 0;
+        const rate = (ok, mid) => ok ? ['ok', 'Favorable'] : mid ? ['mid', 'Precaución'] : ['no', 'Aplazar'];
+        const tKayak = rate(w <= 15 && h <= 0.45, w <= 24 && h <= 0.9);
+        const tSnorkel = rate(h <= 0.35 && w <= 16, h <= 0.7 && w <= 22);
+        const tVuelo = rate(w <= 18 && gust <= 25, w <= 26 && gust <= 34);
+        const tRuta = rate(gust <= 35, gust <= 50);
 
         host.innerHTML = `
           <div class="marine-grid">
@@ -1023,14 +1115,45 @@
               <small>Aire: ${temp != null ? temp.toFixed(1) + ' °C' : '—'}</small>
             </div>
           </div>
+          <div class="marine-traffic" aria-label="Semáforo orientativo por actividad">
+            <div class="marine-pill marine-pill--${tKayak[0]}">Kayak/SUP<b>${tKayak[1]}</b></div>
+            <div class="marine-pill marine-pill--${tSnorkel[0]}">Snorkel<b>${tSnorkel[1]}</b></div>
+            <div class="marine-pill marine-pill--${tVuelo[0]}">Vuelo<b>${tVuelo[1]}</b></div>
+            <div class="marine-pill marine-pill--${tRuta[0]}">Senderismo<b>${tRuta[1]}</b></div>
+          </div>
           <div class="marine-meta">
             <span>Águilas · 37.41°N, 1.58°O · <strong>${timeStr}</strong></span>
-            <span>Fuente: Open-Meteo Marine · Oficial: Portus</span>
+            <span>Open-Meteo Marine · Oficial: Portus</span>
           </div>`;
       })
       .catch(() => {
         host.innerHTML = '<div class="marine-loading">No se pudo actualizar ahora mismo. Consulta la boya oficial en <strong>Abrir Portus ↗</strong>.</div>';
       });
+  }
+
+  // 6c. Quick English summary box for the 8 Spanish editorial guides
+  function initEditorialEnSummaries() {
+    const page = location.pathname.split('/').pop() || '';
+    const summaries = {
+      'articulo-material-barranquismo.html': 'Essential canyoning gear explained: helmet, abrasion-resistant harness, canyon descender, lanyards, semi-static rope, wetsuit, drainage backpack and dry barrel. Always check water flow, cold exposure and guide requirements.',
+      'articulo-destinos-barranquismo.html': 'Selected Spanish canyons grouped by difficulty and water presence—from beginner aquatic routes (Formiga, Peonera Inferior) to intermediate (Río Verde, Balcés), advanced (Mascún Superior, Gorgas Negras) and dry gorges (Castril).',
+      'articulo-material-escalada.html': 'Core sport climbing equipment: adjustable harness, lightweight helmet, climbing shoes, dynamic rope, assisted-braking belay device (GRIGRI), locking carabiners, quickdraws, chalk bag and approach essentials.',
+      'articulo-destinos-escalada.html': 'Notable Spanish sport climbing crags ordered by climber profile—from friendly beginner walls (Cazorla, guided El Chorro) to renowned limestone schools (Siurana, Margalef, Rodellar).',
+      'articulo-material-espeleologia.html': 'Caving essentials: helmet with primary and backup lights, protective layers/suit, gloves and knee pads, vertical SRT kit (harness, STOP descender, ASCENSION & CROLL ascenders) and low-impact cave care.',
+      'articulo-destinos-espeleologia.html': 'Spanish caves organized by visit style—from tourist-friendly show caves (Nerja, El Soplao) to active speleotourism (Cueva del Puerto, Calasparra) and technical adventure traverses (Valporquero, La Leze).',
+      'articulo-material-via-ferrata.html': 'Via ferrata kit overview: energy-absorbing lanyard set (e.g. SCORPIO EASHOOK), climbing harness, helmet, gloves, grippy approach shoes, compact pack and optional guide rope assistance.',
+      'articulo-destinos-via-ferrata.html': 'Twelve Spanish via ferratas covering two examples per Hüsler grade from K1 (Mirador de Elda, La Graja) through K3 (La Mocha, El Chorro) up to K6 (Cágate Lorito, Camorro 4).'
+    };
+    const text = summaries[page];
+    if (!text || document.querySelector('.editorial-en-summary')) return;
+    const head = document.querySelector('.editorial-head');
+    if (!head) return;
+    const box = document.createElement('aside');
+    box.className = 'editorial-en-summary';
+    box.lang = 'en';
+    box.setAttribute('translate', 'no');
+    box.innerHTML = `<strong>English Quick Summary</strong>${text}`;
+    head.insertAdjacentElement('afterend', box);
   }
 
   // 7. Fullscreen 5-slide presentation deck on proyecto-intermodular.html
@@ -1182,6 +1305,7 @@
     initPilotCalculator();
     initTechScales();
     initAguilasMarineWidget();
+    initEditorialEnSummaries();
     initPresentationDeck();
     if (location.hash) {
       const id = decodeURIComponent(location.hash.slice(1));
