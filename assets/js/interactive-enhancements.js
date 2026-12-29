@@ -778,19 +778,19 @@
         badge: 'Progresión vertical equipada',
         title: 'Escala Hüsler · K1 a K6',
         tip: 'Valora exposición, fuerza de brazos y longitud total del tramo antes de elegir grado. Un paso corto K4 puede exigir más cabeza que fuerza.',
-        image: 'assets/images/editorial/hermida.webp',
-        imageAlt: 'Vía ferrata vertical equipada en montaña',
+        image: 'assets/images/scales/ferrata-3.webp',
+        imageAlt: 'Puente colgante real en una vía ferrata',
         ctaHref: 'articulo-destinos-via-ferrata.html',
-        ctaLabel: 'Ver guía y créditos de vías ferratas',
-        credit: 'Fotografías de referencia: entornos reales de España (Wikimedia Commons, licencias CC BY-SA / Dominio público). Ver autoría exacta en <a href="articulo-destinos-via-ferrata.html">Vía ferrata en España</a>.',
+        ctaLabel: 'Ver guía de vías ferratas en España',
+        credit: 'Fotografías reales en color de vías ferratas y paredes verticales (Wikimedia Commons, licencias CC BY-SA / Dominio público).',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 10 5l4 8 3-4 3 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 13h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
         items: [
-          ['K1', 'Iniciación', 'Baja exposición, peldaños próximos y pendiente suave. Ejemplo: Mirador de Elda.', 'low', 1, 'Fácil', photo('assets/images/editorial/elda.webp', 'Entorno de iniciación K1 en Monte Bolón, Elda')],
-          ['K2', 'Poco difícil', 'Pasos verticales cortos y primeros tramos aéreos. Ejemplo: Cala del Molí (1.er tramo).', 'low', 2, 'Iniciación+', photo('assets/images/editorial/moli.webp', 'Cala del Molí, tramo K2')],
-          ['K3', 'Algo difícil', 'Mayor verticalidad, puentes y esfuerzo moderado. Ejemplo: La Mocha (Cazorla).', 'mid', 3, 'Moderada', photo('assets/images/editorial/iruela.jpg', 'Entorno de La Mocha, La Iruela, K3')],
-          ['K4', 'Difícil', 'Tramos extraplomados cortos y lectura del vértigo. Ejemplo: Vía ferrata de Valdeón.', 'mid', 4, 'Exigente', photo('assets/images/editorial/valdeon.webp', 'Cordiñanes de Valdeón, entorno K4')],
-          ['K5', 'Muy difícil', 'Largo, atlético y sostenido; exige técnica y fuerza. Ejemplo: Peñarruscos (La Hermida).', 'high', 5, 'Atlética', photo('assets/images/editorial/hermida.webp', 'Desfiladero de La Hermida, entorno K5')],
-          ['K6', 'Extremadamente difícil', 'Desplomes mantenidos y máxima exigencia física y mental. Ejemplo: Cágate Lorito.', 'ext', 6, 'Máxima', photo('assets/images/editorial/montgai.webp', 'Entorno de pared K6 en Sant Llorenç de Montgai')]
+          ['K1', 'Iniciación', 'Baja exposición, sendero protegido y pendiente suave.', 'low', 1, 'Fácil', photo('assets/images/scales/ferrata-4.webp', 'Sendero de pared equipado de iniciación K1')],
+          ['K2', 'Poco difícil', 'Pasos cortos sobre roca equipada con cable de vida.', 'low', 2, 'Iniciación+', photo('assets/images/scales/ferrata-2.webp', 'Dos personas con casco progresando por una vía ferrata K2')],
+          ['K3', 'Algo difícil', 'Mayor verticalidad, pasos aéreos y puentes colgantes.', 'mid', 3, 'Moderada', photo('assets/images/scales/ferrata-3.webp', 'Puente colgante con cables en vía ferrata K3')],
+          ['K4', 'Difícil', 'Paredes verticales largas que exigen fuerza y control del vértigo.', 'mid', 4, 'Exigente', photo('assets/images/editorial/chorro.jpg', 'Paredes verticales en El Chorro, referencia visual K4')],
+          ['K5', 'Muy difícil', 'Alta montaña, largos tramos atléticos y mucha exposición.', 'high', 5, 'Atlética', photo('assets/images/scales/ferrata-5.webp', 'Torres verticales en el macizo de Brenta, entorno K5')],
+          ['K6', 'Extremadamente difícil', 'Exposición máxima y desplomes sostenidos; solo expertos.', 'ext', 6, 'Máxima', photo('assets/images/scales/ferrata-6.webp', 'Escaladores cruzando repisa aérea de gran exposición K6')]
         ]
       },
       {
@@ -862,19 +862,19 @@
         badge: 'Escala francesa de dificultad',
         title: 'Grados deportivos · 3 a 9a+',
         tip: 'El grado orienta sobre el paso más difícil o la continuidad de la vía, pero no mide la calidad de la roca ni el tipo de aseguramiento.',
-        image: 'assets/images/editorial/escalada.jpg',
-        imageAlt: 'Escalada deportiva en pared de roca',
+        image: 'assets/images/scales/climb-3.webp',
+        imageAlt: 'Escalada deportiva en roca caliza desplomada',
         ctaHref: 'articulo-destinos-escalada.html',
-        ctaLabel: 'Ver escuelas y créditos de escalada',
-        credit: 'Fotografías de escuelas reales de España (Wikimedia Commons). Ver autoría exacta en <a href="articulo-destinos-escalada.html">Escalada en España</a>.',
+        ctaLabel: 'Ver escuelas de escalada en España',
+        credit: 'Fotografías reales en color de escalada deportiva y paredes (Wikimedia Commons, licencias CC BY-SA).',
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V8l5-4 4 6 5-3v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="11" r="1.4" fill="currentColor"/><circle cx="14" cy="15" r="1.4" fill="currentColor"/></svg>',
         items: [
-          ['3–4+', 'Iniciación', 'Presas grandes, inclinación amable y aprendizaje del aseguramiento.', 'low', 1, 'Placa', photo('assets/images/editorial/cazorla.webp', 'Entorno de escalada de iniciación en Cazorla')],
-          ['5–5+', 'Básico', 'Rutas más verticales que piden equilibrio, pies y calma.', 'low', 2, 'Vertical', photo('assets/images/editorial/chorro.jpg', 'Paredes de escalada en El Chorro, Málaga')],
-          ['6a–6b+', 'Intermedio', 'Presas menores, lectura de secuencia y continuidad moderada.', 'mid', 3, 'Técnica', photo('assets/images/editorial/escalada.jpg', 'Escalada deportiva en pared de roca')],
-          ['6c–7a+', 'Avanzado', 'Exige fuerza de dedos, técnica precisa y gestión de caídas.', 'high', 4, 'Avanzada', photo('assets/images/editorial/siurana.jpg', 'Paredes calizas de Siurana, Tarragona')],
-          ['7b–8a+', 'Alto rendimiento', 'Entrenamiento específico, desplomes y gran exigencia técnica.', 'ext', 5, 'Desplome', photo('assets/images/editorial/margalef.webp', 'Conglomerado desplomado en Margalef')],
-          ['8b–9a+', 'Élite', 'Grado reservado a escaladores de muy alto nivel.', 'ext', 6, 'Élite', photo('assets/images/editorial/rodellar.webp', 'Grandes bóvedas de escalada en Rodellar')]
+          ['3–4+', 'Iniciación', 'Presas grandes, inclinación amable y aprendizaje del aseguramiento.', 'low', 1, 'Placa', photo('assets/images/editorial/siurana.jpg', 'Sectores calizos de escalada deportiva en Siurana')],
+          ['5–5+', 'Básico', 'Rutas más verticales que piden equilibrio, pies y calma.', 'low', 2, 'Vertical', photo('assets/images/editorial/chorro.jpg', 'Paredes verticales de escalada en El Chorro, Málaga')],
+          ['6a–6b+', 'Intermedio', 'Presas menores, lectura de secuencia y continuidad moderada.', 'mid', 3, 'Arco', photo('assets/images/editorial/rodellar.webp', 'Escalador cruzando el arco natural en Rodellar')],
+          ['6c–7a+', 'Avanzado', 'Exige fuerza de dedos, técnica precisa y gestión de caídas.', 'high', 4, 'Desplome', photo('assets/images/scales/climb-5.webp', 'Escalador chapando en sección desplomada')],
+          ['7b–8a+', 'Alto rendimiento', 'Entrenamiento específico, techos y gran exigencia física.', 'ext', 5, 'Techo', photo('assets/images/scales/climb-1.webp', 'Escalador en techo horizontal de roca')],
+          ['8b–9a+', 'Élite', 'Grado reservado a escaladores de muy alto nivel.', 'ext', 6, '8b+ Élite', photo('assets/images/scales/climb-3.webp', 'Escaladora progresando en una vía deportiva de grado 8b')]
         ]
       },
       {
@@ -891,11 +891,11 @@
         icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v10a4 4 0 0 0 8 0V4M4 19c2 1.2 4 1.2 6 0s4-1.2 6 0 4 1.2 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         items: [
           ['v1–v2', 'Vertical baja', 'Rápeles cortos o destrepes sencillos; ideal para descubrir la cuerda. Ej.: Formiga.', 'low', 1, 'Iniciación', photo('assets/images/editorial/formiga.webp', 'Barranco del Formiga en Sierra de Guara')],
-          ['a1–a2', 'Acuático bajo', 'Poca corriente o caudal estacional; neopreno según temperatura. Ej.: Peonera Inferior.', 'low', 2, 'Agua baja', photo('assets/images/editorial/bierge.webp', 'Peonera Inferior en Bierge, Huesca')],
-          ['a3–a4', 'Acuático medio', 'Corriente apreciable, saltos o toboganes que requieren valoración. Ej.: Río Verde.', 'mid', 4, 'Corriente', photo('assets/images/editorial/rio-verde.webp', 'Barranco de Río Verde en Otívar, Granada')],
-          ['v3–v4', 'Vertical media', 'Rápeles encadenados y maniobras que exigen control y ritmo. Ej.: Oscuros de Balcés.', 'mid', 3, 'Vertical', photo('assets/images/editorial/balces.webp', 'Garganta de los Oscuros de Balcés')],
-          ['I–VI', 'Compromiso', 'Duración, escapatorias y aislamiento del entorno (de I a VI). Ej.: Mascún Superior.', 'high', 5, 'Entorno', photo('assets/images/editorial/mascun.webp', 'Cañón de Mascún Superior, Rodellar')],
-          ['a5–a7', 'Acuático alto / Largo', 'Caudal exigente, gran duración y alto compromiso. Ej.: Gorgas Negras.', 'ext', 6, 'Alto', photo('assets/images/editorial/guara.webp', 'Entorno de Gorgas Negras en Sierra de Guara')]
+          ['a1–a2', 'Acuático bajo', 'Poca corriente o caudal estacional; neopreno según temperatura. Ej.: Peonera Inferior.', 'low', 2, 'Agua baja', photo('assets/images/editorial/bierge.webp', 'Poza y salto de agua en Bierge, Huesca')],
+          ['a3–a4', 'Acuático medio', 'Corriente apreciable, saltos o toboganes que requieren valoración. Ej.: Río Verde.', 'mid', 4, 'Corriente', photo('assets/images/editorial/rio-verde.webp', 'Cascada y poza de Río Verde en Otívar, Granada')],
+          ['v3–v4', 'Vertical media', 'Rápeles encadenados y maniobras que exigen control y ritmo.', 'mid', 3, 'Rápel', photo('assets/images/scales/canyon-5.webp', 'Grupo de barranquistas en rápel sobre cascada')],
+          ['I–VI', 'Compromiso', 'Duración, escapatorias y aislamiento del entorno (de I a VI).', 'high', 5, 'Garganta', photo('assets/images/editorial/guara.webp', 'Estrechos profundos en Sierra de Guara')],
+          ['a5–a7', 'Acuático alto / Largo', 'Caudal potente, maniobras de agua exigentes y alto compromiso.', 'ext', 6, 'Caudal alto', photo('assets/images/scales/canyon-3.webp', 'Equipo de barranquismo con cuerdas en cascada de caudal fuerte')]
         ]
       }
     ];
@@ -956,6 +956,81 @@
 
     show(datasets[0]);
     host.append(tabs, hero, grid, credit);
+  }
+
+  // 6b. Live marine & wind readout for Águilas (Open-Meteo Marine + Forecast, zero API key)
+  function initAguilasMarineWidget() {
+    const host = document.getElementById('aguilas-marine-live');
+    if (!host || host.dataset.ready) return;
+    host.dataset.ready = '1';
+
+    const douglasFromMeters = h => {
+      if (h == null) return '—';
+      if (h < 0.1) return 'D0 · Calma';
+      if (h < 0.5) return 'D1–D2 · Marejadilla';
+      if (h < 1.25) return 'D3 · Marejada';
+      if (h < 2.5) return 'D4 · Fuerte marejada';
+      if (h < 6) return 'D5–D6 · Gruesa';
+      return 'D7+ · Temporal';
+    };
+
+    const dirLabel = deg => {
+      if (deg == null) return '—';
+      const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+      return dirs[Math.round(deg / 45) % 8];
+    };
+
+    const marineUrl = 'https://marine-api.open-meteo.com/v1/marine?latitude=37.406&longitude=-1.582&current=wave_height,wave_period,wave_direction,sea_surface_temperature&timezone=Europe%2FMadrid';
+    const weatherUrl = 'https://api.open-meteo.com/v1/forecast?latitude=37.406&longitude=-1.582&current=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m&timezone=Europe%2FMadrid';
+
+    Promise.all([
+      fetch(marineUrl).then(r => r.json()),
+      fetch(weatherUrl).then(r => r.json())
+    ])
+      .then(([marine, weather]) => {
+        const mc = marine.current || {};
+        const wc = weather.current || {};
+        const wh = mc.wave_height;
+        const wp = mc.wave_period;
+        const wd = mc.wave_direction;
+        const sst = mc.sea_surface_temperature;
+        const windKmh = wc.wind_speed_10m;
+        const gustKmh = wc.wind_gusts_10m;
+        const windKt = windKmh != null ? (windKmh / 1.852).toFixed(1) : '—';
+        const temp = wc.temperature_2m;
+        const timeStr = (wc.time || mc.time || '').slice(11, 16) || 'ahora';
+
+        host.innerHTML = `
+          <div class="marine-grid">
+            <div class="marine-stat">
+              <span>Altura de ola</span>
+              <strong>${wh != null ? wh.toFixed(2) + ' m' : '—'}</strong>
+              <small>${douglasFromMeters(wh)}</small>
+            </div>
+            <div class="marine-stat">
+              <span>Periodo · Dir.</span>
+              <strong>${wp != null ? wp.toFixed(1) + ' s' : '—'}</strong>
+              <small>${dirLabel(wd)}${wd != null ? ' (' + Math.round(wd) + '°)' : ''}</small>
+            </div>
+            <div class="marine-stat">
+              <span>Viento actual</span>
+              <strong>${windKmh != null ? Math.round(windKmh) + ' km/h' : '—'}</strong>
+              <small>${windKt} kt · ${dirLabel(wc.wind_direction_10m)}${gustKmh != null ? ' · rachas ' + Math.round(gustKmh) + ' km/h' : ''}</small>
+            </div>
+            <div class="marine-stat">
+              <span>Agua / Aire</span>
+              <strong>${sst != null ? sst.toFixed(1) + ' °C' : '—'}</strong>
+              <small>Aire: ${temp != null ? temp.toFixed(1) + ' °C' : '—'}</small>
+            </div>
+          </div>
+          <div class="marine-meta">
+            <span>Águilas · 37.41°N, 1.58°O · <strong>${timeStr}</strong></span>
+            <span>Fuente: Open-Meteo Marine · Oficial: Portus</span>
+          </div>`;
+      })
+      .catch(() => {
+        host.innerHTML = '<div class="marine-loading">No se pudo actualizar ahora mismo. Consulta la boya oficial en <strong>Abrir Portus ↗</strong>.</div>';
+      });
   }
 
   // 7. Fullscreen 5-slide presentation deck on proyecto-intermodular.html
@@ -1106,6 +1181,7 @@
     initZoneMap();
     initPilotCalculator();
     initTechScales();
+    initAguilasMarineWidget();
     initPresentationDeck();
     if (location.hash) {
       const id = decodeURIComponent(location.hash.slice(1));

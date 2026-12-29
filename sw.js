@@ -1,5 +1,5 @@
 /* NÓMADA EXTREMO — Lightweight Service Worker for offline academic showcase */
-const CACHE_NAME = 'nomada-extremo-v20261229-9';
+const CACHE_NAME = 'nomada-extremo-v20261229-10';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -48,15 +48,19 @@ self.addEventListener('fetch', event => {
   // Skip cross-origin requests (OSM/OpenTopoMap tiles, Leaflet CDN, external links)
   if (url.origin !== self.location.origin) return;
 
-  if (req.mode === 'navigate') {
+  // Network-first for HTML/CSS/JS so returning visitors always see fresh updates
+  const isCode = /\.(html|js|css|json)(\?|$)/i.test(url.pathname + url.search);
+  if (req.mode === 'navigate' || isCode) {
     event.respondWith(
       fetch(req)
         .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy));
+          if (res && res.status === 200 && res.type === 'basic') {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(c => c.put(req, copy));
+          }
           return res;
         })
-        .catch(() => caches.match(req).then(m => m || caches.match('./offline.html') || caches.match('./index.html')))
+        .catch(() => caches.match(req).then(m => m || (req.mode === 'navigate' ? (caches.match('./offline.html') || caches.match('./index.html')) : undefined)))
     );
     return;
   }

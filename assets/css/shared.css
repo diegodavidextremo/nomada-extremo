@@ -410,7 +410,9 @@ footer.footer-compact{background:#153740!important;padding:50px 0 26px!important
 .scale-hero__body p{margin:0;font-size:.88rem;line-height:1.55;color:#445e66;max-width:60ch}
 .scale-hero__link{width:fit-content;margin-top:.2rem;font:700 .82rem/1.2 var(--sans);color:#1e4a6b;text-decoration:none;border-bottom:1px solid rgba(30,74,107,.35);padding-bottom:2px}
 .scale-hero__link:hover{color:#12334a;border-bottom-color:#12334a}
-.scales-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.scales-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:960px){.scales-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.scales-grid{grid-template-columns:1fr}}
 .scale-card{padding:14px;border:1px solid #d4e0dd;border-left:4px solid #1e4a6b;border-radius:12px;background:#fff;display:grid;gap:.42rem;align-content:start}
 .scale-card--low{border-left-color:#2d6a4f}
 .scale-card--mid{border-left-color:#c59a6b}
@@ -451,6 +453,15 @@ footer.footer-compact{background:#153740!important;padding:50px 0 26px!important
 .weather-widget-frame--windguru{min-height:240px;max-height:360px;overflow:auto;padding:6px;background:#fff}
 .weather-widget-frame--windy{height:300px}
 .weather-widget-frame--portus{height:260px}
+.weather-widget-frame--marine{min-height:260px;padding:16px;display:grid;align-content:center;gap:12px;background:linear-gradient(155deg,#0f3548 0%,#164b63 100%);color:#f2f6f8}
+.marine-loading{text-align:center;font-size:.86rem;color:#c9dde5}
+.marine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.marine-stat{padding:12px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);display:grid;gap:3px}
+.marine-stat span{font:700 .66rem/1.1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#a9cedc}
+.marine-stat strong{font:700 1.25rem/1.15 var(--sans);color:#fff}
+.marine-stat small{font-size:.72rem;color:#d6e7ee}
+.marine-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.74rem;color:#c5dde6;border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
+.marine-meta strong{color:#f5d5a3}
 @media(max-width:900px){.weather-ref-grid--widgets{grid-template-columns:1fr}}
 @media(max-width:720px){.scale-hero{grid-template-columns:1fr;gap:12px}.scale-hero__body{padding:0 2px 4px}}
 /* Fullscreen presentation deck modal */

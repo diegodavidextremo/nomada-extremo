@@ -106,5 +106,73 @@
     "artist": "kallerna",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Cumulonimbus_cloud_over_Italy.jpg"
+  },
+  "ferrata-2": {
+    "title": "File:Via ferrata Strobel in Italy.jpg",
+    "label": "Vía ferrata K2",
+    "artist": "Blue Plover",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Via_ferrata_Strobel_in_Italy.jpg"
+  },
+  "climb-5": {
+    "title": "File:Blue mountains Rock Climb 1.jpg",
+    "label": "Escalada 7b-8a+",
+    "artist": "Adam Kubalica",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_mountains_Rock_Climb_1.jpg"
+  },
+  "ferrata-1": {
+    "title": "File:Blick auf Klettersteig - panoramio.jpg",
+    "artist": "wusel007",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blick_auf_Klettersteig_-_panoramio.jpg"
+  },
+  "ferrata-3": {
+    "title": "File:Bridge on via ferrat de Planfoy - panoramio.jpg",
+    "artist": "wusel007",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bridge_on_via_ferrat_de_Planfoy_-_panoramio.jpg"
+  },
+  "ferrata-4": {
+    "title": "File:Calmont-Klettersteig.jpg",
+    "artist": "Elmar Zenner",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Calmont-Klettersteig.jpg"
+  },
+  "ferrata-5": {
+    "title": "File:Campanil Basso, cengia Bocchette Centrali.jpg",
+    "artist": "Ste Valentini",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Campanil_Basso,_cengia_Bocchette_Centrali.jpg"
+  },
+  "ferrata-6": {
+    "title": "File:Cengia Stanchina Bocchette Centrali.jpg",
+    "artist": "Ste Valentini",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cengia_Stanchina_Bocchette_Centrali.jpg"
+  },
+  "climb-1": {
+    "title": "File:BBA8283.jpg",
+    "artist": "Merijane76",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BBA8283.jpg"
+  },
+  "climb-3": {
+    "title": "File:Caty Bardon on Degna Merita 8b Destel Gorge Toulon France.jpg",
+    "artist": "koac",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Caty_Bardon_on_Degna_Merita_8b_Destel_Gorge_Toulon_France.jpg"
+  },
+  "canyon-3": {
+    "title": "File:Baños Ecuador718.jpg",
+    "artist": "Arabsalam",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ba%C3%B1os_Ecuador718.jpg"
+  },
+  "canyon-5": {
+    "title": "File:Canyoning Bali - Adventure & Spirit - 2 Kalimudah abseil champuan - Bali canyoning.JPG",
+    "artist": "Dleex07",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Canyoning_Bali_-_Adventure_%26_Spirit_-_2_Kalimudah_abseil_champuan_-_Bali_canyoning.JPG"
   }
 }
