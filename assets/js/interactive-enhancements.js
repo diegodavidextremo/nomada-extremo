@@ -1,4 +1,4 @@
-/* Interactive enhancements: recommender (actividades), SVG zone map (zonas), and printable checklist (activity sheets). */
+/* Interactive enhancements: recommender (actividades), real Leaflet geographic map (zonas), and printable checklist (activity sheets). */
 (() => {
   'use strict';
 
@@ -178,101 +178,213 @@
     target.before(section);
   }
 
-  // 3. Lightweight interactive SVG map on zonas.html
+  // 3. Real interactive geographic map on zonas.html (Leaflet + CartoDB Voyager / OpenStreetMap with real GPS coords)
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    return new Promise((resolve, reject) => {
+      const cssId = 'leaflet-cdn-css';
+      if (!document.getElementById(cssId)) {
+        const link = document.createElement('link');
+        link.id = cssId;
+        link.rel = 'stylesheet';
+        link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+        link.crossOrigin = '';
+        document.head.appendChild(link);
+      }
+      const existing = document.getElementById('leaflet-cdn-js');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(window.L));
+        existing.addEventListener('error', reject);
+        return;
+      }
+      const script = document.createElement('script');
+      script.id = 'leaflet-cdn-js';
+      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.crossOrigin = '';
+      script.async = true;
+      script.onload = () => (window.L ? resolve(window.L) : reject(new Error('Leaflet missing')));
+      script.onerror = () => reject(new Error('Leaflet CDN unavailable'));
+      document.head.appendChild(script);
+    });
+  }
+
   function initZoneMap() {
     const tierSection = document.getElementById('mapa-territorial-ampliado');
-    if (!tierSection || document.getElementById('nomada-svg-map')) return;
+    if (!tierSection || document.getElementById('mapa-interactivo')) return;
 
     const zones = [
-      { id: 'aguilas', name: 'Águilas (base)', x: 162, y: 274, tier: '01 · Base', desc: 'Calas, puerto, Isla del Fraile, senderos y litoral cercano para kayak, snorkel, BTT y rutas interpretativas.', href: 'actividades.html#mar', label: 'Ver actividades de mar' },
-      { id: 'cope', name: 'Cabo Cope y Calabardina', x: 196, y: 264, tier: '01 · Base', desc: 'Referencia para kayak, coasteering controlado, snorkel y senderismo costero.', href: 'kayak-mar.html', label: 'Ver Kayak de mar' },
-      { id: 'cuatrocalas', name: 'Cuatro Calas', x: 132, y: 288, tier: '01 · Base', desc: 'Calas someras ideales para snorkel, iniciación y educación ambiental.', href: 'snorkel-aventura.html', label: 'Ver Snorkel' },
-      { id: 'almenara', name: 'Sierra de la Almenara', x: 174, y: 224, tier: '02 · Cercanía', desc: 'Senderismo, crestas suaves, orientación y BTT con vistas al Mediterráneo.', href: 'senderismo-guiado.html', label: 'Ver Senderismo' },
-      { id: 'mazarron', name: 'Mazarrón y La Azohía', x: 256, y: 248, tier: '03 · Murcia', desc: 'Costa salvaje, cuevas costeras, kayak y buceo en salidas especiales.', href: 'bautismo-buceo.html', label: 'Ver Buceo' },
-      { id: 'tinoso', name: 'Cabo Tiñoso', x: 282, y: 260, tier: '03 · Murcia', desc: 'Acantilado técnico para kayak avanzado y fotografía marina con mar estable.', href: 'actividades.html#mar', label: 'Ver Mar y Costa' },
-      { id: 'espuna', name: 'Sierra Espuña', x: 210, y: 158, tier: '03 · Murcia', desc: 'Montaña, barrancos secos, vías ferratas, escalada y rápel técnico.', href: 'via-ferrata.html', label: 'Ver Vía ferrata' },
-      { id: 'almadenes', name: 'Almadenes y Calasparra', x: 154, y: 74, tier: '03 · Murcia', desc: 'Cañón interior, rafting, kayak de río y espeleoaventura.', href: 'actividades.html#barrancos', label: 'Ver Barrancos y río' },
-      { id: 'ricote', name: 'Valle de Ricote y Cieza', x: 248, y: 88, tier: '03 · Murcia', desc: 'Rutas interpretativas, BTT y agua interior en salidas de jornada.', href: 'actividades.html#btt', label: 'Ver BTT' },
-      { id: 'cresta', name: 'Cresta del Gallo', x: 300, y: 132, tier: '03 · Murcia', desc: 'Roca próxima a Murcia para escalada, rápel y progresión vertical.', href: 'actividades.html#vertical', label: 'Ver Vertical' },
-      { id: 'marmenor', name: 'Mar Menor', x: 382, y: 204, tier: '03 · Murcia', desc: 'Laguna litoral para windsurf, wingfoil, kitesurf y SUP según normativa y viento.', href: 'actividades.html#foil', label: 'Ver Foil y viento' },
-      { id: 'palos', name: 'Cabo de Palos', x: 406, y: 238, tier: '03 · Murcia', desc: 'Referente de buceo y formación SSI mediante centros autorizados.', href: 'open-water.html', label: 'Ver Open Water SSI' }
+      { id: 'aguilas', name: 'Águilas (base)', short: 'Águilas', group: 'base', coords: [37.4061, -1.5829], tier: '01 · Base principal', season: 'Todo el año', env: 'Costa y litoral', desc: 'Calas, puerto, Isla del Fraile, senderos y litoral cercano para kayak, snorkel, BTT y rutas interpretativas.', href: 'actividades.html#mar', label: 'Ver actividades de mar' },
+      { id: 'cope', name: 'Cabo Cope y Calabardina', short: 'Cabo Cope', group: 'base', coords: [37.4285, -1.4956], tier: '01 · Base principal', season: 'Abril – octubre', env: 'Roca, costa y calas', desc: 'Referencia para kayak, coasteering controlado, snorkel y senderismo costero.', href: 'kayak-mar.html', label: 'Ver Kayak de mar' },
+      { id: 'cuatrocalas', name: 'Cuatro Calas', short: 'Cuatro Calas', group: 'base', coords: [37.3792, -1.6305], tier: '01 · Base principal', season: 'Mayo – octubre', env: 'Cala, arena y roca', desc: 'Calas someras ideales para snorkel, iniciación y educación ambiental.', href: 'snorkel-aventura.html', label: 'Ver Snorkel' },
+      { id: 'almenara', name: 'Sierra de la Almenara', short: 'Almenara', group: 'cercania', coords: [37.5080, -1.5730], tier: '02 · Entorno próximo', season: 'Otoño – primavera', env: 'Montaña costera', desc: 'Senderismo, crestas suaves, orientación y BTT con vistas al Mediterráneo.', href: 'senderismo-guiado.html', label: 'Ver Senderismo' },
+      { id: 'mazarron', name: 'Mazarrón y La Azohía', short: 'La Azohía', group: 'murcia', coords: [37.5625, -1.1780], tier: '03 · Región de Murcia', season: 'Primavera y otoño', env: 'Costa salvaje y buceo', desc: 'Costa salvaje, cuevas costeras, kayak y buceo en salidas especiales.', href: 'bautismo-buceo.html', label: 'Ver Buceo' },
+      { id: 'tinoso', name: 'Cabo Tiñoso', short: 'Cabo Tiñoso', group: 'murcia', coords: [37.5378, -1.1066], tier: '03 · Región de Murcia', season: 'Mar en calma', env: 'Acantilado técnico', desc: 'Acantilado técnico para kayak avanzado y fotografía marina con mar estable.', href: 'actividades.html#mar', label: 'Ver Mar y Costa' },
+      { id: 'espuna', name: 'Sierra Espuña', short: 'Sierra Espuña', group: 'murcia', coords: [37.8685, -1.5535], tier: '03 · Región de Murcia', season: 'Otoño – primavera', env: 'Montaña y vertical', desc: 'Montaña, barrancos secos, vías ferratas, escalada y rápel técnico.', href: 'via-ferrata.html', label: 'Ver Vía ferrata' },
+      { id: 'almadenes', name: 'Almadenes y Calasparra', short: 'Almadenes', group: 'murcia', coords: [38.2345, -1.6130], tier: '03 · Región de Murcia', season: 'Según caudal', env: 'Cañón y río', desc: 'Cañón interior, rafting, kayak de río y espeleoaventura.', href: 'actividades.html#barrancos', label: 'Ver Barrancos y río' },
+      { id: 'ricote', name: 'Valle de Ricote y Cieza', short: 'Ricote / Cieza', group: 'murcia', coords: [38.1520, -1.3680], tier: '03 · Región de Murcia', season: 'Floración y otoño', env: 'Río y huerta', desc: 'Rutas interpretativas, BTT y agua interior en salidas de jornada.', href: 'actividades.html#btt', label: 'Ver BTT' },
+      { id: 'cresta', name: 'Cresta del Gallo', short: 'Cresta del Gallo', group: 'murcia', coords: [37.9347, -1.0736], tier: '03 · Región de Murcia', season: 'Otoño – primavera', env: 'Roca y vertical', desc: 'Roca próxima a Murcia para escalada, rápel y progresión vertical.', href: 'actividades.html#vertical', label: 'Ver Vertical' },
+      { id: 'marmenor', name: 'Mar Menor', short: 'Mar Menor', group: 'murcia', coords: [37.7340, -0.7880], tier: '03 · Región de Murcia', season: 'Primavera y verano', env: 'Laguna y viento', desc: 'Laguna litoral para windsurf, wingfoil, kitesurf y SUP según normativa y viento.', href: 'actividades.html#foil', label: 'Ver Foil y viento' },
+      { id: 'palos', name: 'Cabo de Palos', short: 'Cabo de Palos', group: 'murcia', coords: [37.6347, -0.6975], tier: '03 · Región de Murcia', season: 'Mayo – noviembre', env: 'Reserva y buceo', desc: 'Referente de buceo y formación SSI mediante centros autorizados.', href: 'open-water.html', label: 'Ver Open Water SSI' }
     ];
 
     const wrapper = document.createElement('section');
-    wrapper.id = 'nomada-svg-map';
+    wrapper.id = 'mapa-interactivo';
     wrapper.className = 'zone-map-section bg-blanco';
     wrapper.innerHTML = `
+      <span id="nomada-svg-map" aria-hidden="true"></span>
       <div class="container">
-        <span class="label">Mapa esquemático interactivo</span>
-        <h2 class="titulo">EXPLORA <span class="mar">EL TERRITORIO</span></h2>
+        <span class="label">Cartografía real · Región de Murcia</span>
+        <h2 class="titulo">MAPA DE <span class="mar">ZONAS</span></h2>
         <div class="divisor"></div>
+        <div class="zone-map-filters" role="group" aria-label="Filtrar zonas del mapa">
+          <button type="button" data-map-filter="all" aria-pressed="true">Todas · 12</button>
+          <button type="button" data-map-filter="base" aria-pressed="false">Base Águilas · 3</button>
+          <button type="button" data-map-filter="cercania" aria-pressed="false">Cercanía · 1</button>
+          <button type="button" data-map-filter="murcia" aria-pressed="false">Región de Murcia · 8</button>
+        </div>
         <div class="zone-map-layout">
-          <div class="zone-map-canvas">
-            <svg viewBox="0 0 470 330" role="img" aria-label="Mapa esquemático de zonas de aventura de Águilas y la Región de Murcia">
-              <rect width="470" height="330" rx="16" fill="#dceaf0"/>
-              <path d="M25,20 L315,20 L370,65 L408,145 L430,225 L410,250 L365,246 L310,268 L260,252 L212,268 L165,280 L122,296 L78,312 L25,312 Z" fill="#f3f0e7" stroke="#9ab2b7" stroke-width="2"/>
-              <path d="M368,175 Q395,180 398,215 Q388,236 370,228 Z" fill="#b7d7e6" stroke="#7da3b4" stroke-width="1.5"/>
-              <text x="58" y="56" fill="#6f8990" font-size="11" font-weight="700" letter-spacing="1.5">REGIÓN DE MURCIA</text>
-              <text x="335" y="294" fill="#3a6b82" font-size="11" font-weight="700" letter-spacing="2">MAR MEDITERRÁNEO</text>
-              <text x="394" y="170" fill="#3a6b82" font-size="9" font-weight="600">Mar Menor</text>
-              <g class="zone-pins"></g>
-            </svg>
+          <div class="zone-map-stage">
+            <div id="nomada-leaflet-map" class="zone-leaflet-canvas" aria-label="Mapa interactivo real de las zonas de aventura en Águilas y la Región de Murcia">
+              <div class="zone-map-loading">Cargando mapa de la Región de Murcia…</div>
+            </div>
+            <div class="zone-map-chips" role="list" aria-label="Acceso rápido a zonas"></div>
           </div>
           <aside class="zone-map-detail" aria-live="polite">
             <span class="zone-kicker"></span>
             <h3></h3>
+            <dl class="zone-map-facts">
+              <div><dt>Entorno</dt><dd data-zone-env></dd></div>
+              <div><dt>Mejor época</dt><dd data-zone-season></dd></div>
+              <div><dt>Coordenadas</dt><dd data-zone-coords></dd></div>
+            </dl>
             <p></p>
-            <a class="btn btn-mar" href="#"></a>
-            <small class="zone-map-disclaimer">Mapa esquemático orientativo (no cartografía náutica ni topográfica oficial).</small>
+            <div class="zone-map-actions">
+              <a class="btn btn-mar" data-zone-cta href="#"></a>
+              <a class="btn btn-outline" data-zone-gmaps href="#" target="_blank" rel="noopener noreferrer">Abrir ubicación ↗</a>
+            </div>
+            <small class="zone-map-disclaimer">Cartografía base © OpenStreetMap · © CARTO. Ubicaciones aproximadas de referencia académica.</small>
           </aside>
         </div>
       </div>`;
 
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const pinsGroup = wrapper.querySelector('.zone-pins');
-    const detail = wrapper.querySelector('.zone-map-detail');
+    tierSection.before(wrapper);
 
-    const selectZone = z => {
-      detail.querySelector('.zone-kicker').textContent = z.tier;
-      detail.querySelector('h3').textContent = z.name;
-      detail.querySelector('p').textContent = z.desc;
-      const link = detail.querySelector('a');
-      link.href = z.href;
-      link.textContent = z.label + ' →';
-      pinsGroup.querySelectorAll('g').forEach(g => {
-        const active = g.dataset.zone === z.id;
-        g.classList.toggle('is-active', active);
-        g.setAttribute('aria-pressed', String(active));
+    const chipsHost = wrapper.querySelector('.zone-map-chips');
+    const detail = wrapper.querySelector('.zone-map-detail');
+    const mapEl = wrapper.querySelector('#nomada-leaflet-map');
+    let map = null;
+    let activeId = zones[0].id;
+    let currentFilter = 'all';
+    const markers = new Map();
+
+    const makeIcon = (L, z, isActive) => {
+      const cls = ['nmd-pin', z.group === 'base' ? 'nmd-pin--base' : '', isActive ? 'is-active' : ''].filter(Boolean).join(' ');
+      const size = isActive ? 22 : (z.group === 'base' ? 18 : 14);
+      return L.divIcon({
+        className: 'nmd-pin-wrap',
+        html: `<span class="${cls}"></span>`,
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+        popupAnchor: [0, -size / 2 - 2]
       });
     };
 
-    zones.forEach(z => {
-      const g = document.createElementNS(svgNS, 'g');
-      g.setAttribute('class', 'zone-pin' + (z.id === 'aguilas' ? ' is-base' : ''));
-      g.setAttribute('transform', `translate(${z.x},${z.y})`);
-      g.setAttribute('tabindex', '0');
-      g.setAttribute('role', 'button');
-      g.setAttribute('aria-label', z.name);
-      g.dataset.zone = z.id;
+    const renderDetail = z => {
+      activeId = z.id;
+      detail.querySelector('.zone-kicker').textContent = z.tier;
+      detail.querySelector('h3').textContent = z.name;
+      detail.querySelector('[data-zone-env]').textContent = z.env;
+      detail.querySelector('[data-zone-season]').textContent = z.season;
+      detail.querySelector('[data-zone-coords]').textContent = `${z.coords[0].toFixed(4)}, ${z.coords[1].toFixed(4)}`;
+      detail.querySelector('p').textContent = z.desc;
+      const cta = detail.querySelector('[data-zone-cta]');
+      cta.href = z.href;
+      cta.textContent = z.label + ' →';
+      const gm = detail.querySelector('[data-zone-gmaps]');
+      gm.href = `https://www.openstreetmap.org/?mlat=${z.coords[0]}&mlon=${z.coords[1]}#map=13/${z.coords[0]}/${z.coords[1]}`;
+      chipsHost.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.zone === z.id)));
+      if (map && window.L) {
+        markers.forEach((m, id) => {
+          const item = zones.find(x => x.id === id);
+          if (item) m.setIcon(makeIcon(window.L, item, id === z.id));
+        });
+      }
+    };
 
-      const c = document.createElementNS(svgNS, 'circle');
-      c.setAttribute('r', z.id === 'aguilas' ? '10' : '7.5');
-      const t = document.createElementNS(svgNS, 'text');
-      t.setAttribute('x', z.x > 330 ? '-12' : '12');
-      t.setAttribute('y', '4');
-      t.setAttribute('text-anchor', z.x > 330 ? 'end' : 'start');
-      t.textContent = z.name.split(' (')[0].split(' y ')[0];
-      g.append(c, t);
+    const focusZone = (z, pan = true) => {
+      renderDetail(z);
+      if (map && pan) {
+        const zoom = z.group === 'base' ? 12 : Math.max(map.getZoom(), 10);
+        map.flyTo(z.coords, zoom, { duration: 0.55 });
+        const m = markers.get(z.id);
+        if (m) m.openPopup();
+      }
+    };
 
-      g.addEventListener('click', () => selectZone(z));
-      g.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectZone(z); }
+    const renderChips = filter => {
+      chipsHost.replaceChildren();
+      const visible = filter === 'all' ? zones : zones.filter(z => z.group === filter);
+      visible.forEach(z => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.zone = z.id;
+        btn.className = 'zone-chip' + (z.group === 'base' ? ' is-base' : '');
+        btn.textContent = z.short;
+        btn.setAttribute('aria-pressed', String(z.id === activeId));
+        btn.addEventListener('click', () => focusZone(z, true));
+        chipsHost.append(btn);
       });
-      pinsGroup.append(g);
+    };
+
+    const applyFilter = filter => {
+      currentFilter = filter;
+      wrapper.querySelectorAll('[data-map-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mapFilter === filter)));
+      renderChips(filter);
+      const visible = filter === 'all' ? zones : zones.filter(z => z.group === filter);
+      if (map && window.L) {
+        markers.forEach((m, id) => {
+          const show = visible.some(z => z.id === id);
+          if (show && !map.hasLayer(m)) m.addTo(map);
+          if (!show && map.hasLayer(m)) map.removeLayer(m);
+        });
+        if (visible.length === 1) map.flyTo(visible[0].coords, 12, { duration: 0.45 });
+        else if (visible.length > 1) map.fitBounds(window.L.latLngBounds(visible.map(z => z.coords)).pad(0.18), { maxZoom: 12 });
+      }
+      if (!visible.some(z => z.id === activeId) && visible[0]) renderDetail(visible[0]);
+    };
+
+    wrapper.querySelectorAll('[data-map-filter]').forEach(btn => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.mapFilter));
     });
 
-    selectZone(zones[0]);
-    tierSection.before(wrapper);
+    renderChips('all');
+    renderDetail(zones[0]);
+
+    loadLeaflet()
+      .then(L => {
+        mapEl.replaceChildren();
+        map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true }).setView([37.75, -1.25], 9);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          attribution: '&copy; OpenStreetMap &copy; CARTO',
+          subdomains: 'abcd',
+          maxZoom: 18
+        }).addTo(map);
+
+        zones.forEach(z => {
+          const m = L.marker(z.coords, { icon: makeIcon(L, z, z.id === activeId), title: z.name })
+            .bindPopup(`<strong>${z.name}</strong><br><small>${z.env} · ${z.season}</small>`)
+            .on('click', () => focusZone(z, false))
+            .addTo(map);
+          markers.set(z.id, m);
+        });
+
+        map.fitBounds(L.latLngBounds(zones.map(z => z.coords)).pad(0.16), { maxZoom: 10 });
+        setTimeout(() => map.invalidateSize(), 200);
+        if (currentFilter !== 'all') applyFilter(currentFilter);
+      })
+      .catch(() => {
+        mapEl.innerHTML = `<div class="zone-map-fallback"><strong>No se pudo cargar el mapa externo</strong><span>Puedes explorar igualmente las 12 zonas usando los botones de abajo y el enlace «Abrir ubicación ↗».</span></div>`;
+      });
   }
 
   const run = () => {

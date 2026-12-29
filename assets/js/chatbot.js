@@ -491,7 +491,7 @@
     if (/buce|inmersi/.test(q) && /volar|vuelo|avion|altitud/.test(q)) return [r('divingFly'), [safety]];
     if (/reserv|pagar|comprar|contratar|disponibilidad/.test(q)) return [r('booking'), [contact, ['Qué es este proyecto', 'proyecto-academico.html']]];
     if (/meteo|aemet|windy|oleaje|viento|lluvia|tormenta|tiempo/.test(q)) return [r('weather'), [['Meteorología y seguridad', 'seguridad.html#referencia-meteo'], ...(context ? [[context[0], context[2]]] : [])]];
-    if (/mapa|zonas|donde|cabo cope|almenara|espuna|almadenes|mar menor|cuatro calas/.test(q)) return [r('map'), [['Mapa interactivo de zonas', 'zonas.html#nomada-svg-map']]];
+    if (/mapa|zonas|donde|cabo cope|almenara|espuna|almadenes|mar menor|cuatro calas/.test(q)) return [r('map'), [['Mapa interactivo de zonas', 'zonas.html#mapa-interactivo']]];
     if (/encaja|recomienda|empezar|principiante|elegir|suit/.test(q)) return [r('recommender'), [['Recomendador de actividades', 'actividades.html#activity-recommender'], ['Packs y bonos', 'packs.html']]];
     if (/intermodular|resumen|presentacion|modulos|profesores|profesorado|segundo|2 gmn/.test(q)) return [r('project'), [['Resumen en 60 segundos', 'proyecto-intermodular.html#resumen-ejecutivo'], ['Memoria intermodular', 'proyecto-intermodular.html'], ['Curso y profesorado', 'segundo-gmn.html']]];
     if (/nuria|diego|fundador|trayectoria|cronologia|equipo/.test(q)) return [r('founder'), [['Fundador', 'fundador.html#cronologia-aventuras'], ['Equipo', 'equipo.html#direccion-principal']]];
