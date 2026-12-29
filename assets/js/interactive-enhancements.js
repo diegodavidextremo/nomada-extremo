@@ -773,49 +773,81 @@
       {
         id: 'ferrata',
         label: 'Vía ferrata (K1–K6)',
+        badge: 'Progresión vertical equipada',
+        title: 'Escala Hüsler · K1 a K6',
+        tip: 'Valora exposición, fuerza de brazos y longitud total del tramo antes de elegir grado. Un paso corto K4 puede exigir más cabeza que fuerza.',
+        image: 'assets/images/editorial/hermida.webp',
+        imageAlt: 'Vía ferrata vertical equipada en montaña',
+        ctaHref: 'articulo-destinos-via-ferrata.html',
+        ctaLabel: 'Ver destinos de vía ferrata',
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 10 5l4 8 3-4 3 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 13h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
         items: [
-          ['K1', 'Iniciación', 'Baja exposición, peldaños próximos y pendiente suave.', 'low'],
-          ['K2', 'Poco difícil', 'Pasos verticales cortos y primeros tramos aéreos cómodos.', 'low'],
-          ['K3', 'Algo difícil', 'Mayor verticalidad, puentes y esfuerzo moderado de brazos.', 'mid'],
-          ['K4', 'Difícil', 'Tramos extraplomados cortos, resistencia y buena lectura del vértigo.', 'mid'],
-          ['K5', 'Muy difícil', 'Largo, atlético y sostenido; requiere experiencia y técnica.', 'high'],
-          ['K6', 'Extremadamente difícil', 'Desplomes mantenidos y máxima exigencia física y mental.', 'ext']
+          ['K1', 'Iniciación', 'Baja exposición, peldaños próximos y pendiente suave.', 'low', 1],
+          ['K2', 'Poco difícil', 'Pasos verticales cortos y primeros tramos aéreos cómodos.', 'low', 2],
+          ['K3', 'Algo difícil', 'Mayor verticalidad, puentes y esfuerzo moderado de brazos.', 'mid', 3],
+          ['K4', 'Difícil', 'Tramos extraplomados cortos, resistencia y buena lectura del vértigo.', 'mid', 4],
+          ['K5', 'Muy difícil', 'Largo, atlético y sostenido; requiere experiencia y técnica.', 'high', 5],
+          ['K6', 'Extremadamente difícil', 'Desplomes mantenidos y máxima exigencia física y mental.', 'ext', 6]
         ]
       },
       {
         id: 'beaufort',
         label: 'Viento y mar (Beaufort)',
+        badge: 'Meteo y estado del mar',
+        title: 'Escala Beaufort · F0 a F6+',
+        tip: 'En costa y aire la dirección del viento (tierra vs mar) importa tanto como la fuerza. Ante rachas sostenidas, prevalece siempre la opción conservadora.',
+        image: 'assets/images/optimized/waterman-weekend-640.webp',
+        imageAlt: 'Condiciones de viento y mar en la costa mediterránea',
+        ctaHref: '#referencia-meteo',
+        ctaLabel: 'Ver referencia meteorológica',
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h11a3 3 0 1 0-3-3M3 14h15a2.5 2.5 0 1 1-2.5 2.5M3 18h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         items: [
-          ['F0–F1', 'Calma · 0–5 nudos', 'Mar llano o rizado. Ventana ideal para snorkel, kayak y vuelo suave.', 'low'],
-          ['F2', 'Brisa ligera · 6–10 nudos', 'Olas pequeñas. Buenas condiciones de iniciación con control de vuelta.', 'low'],
-          ['F3', 'Brisa moderada · 11–16 nudos', 'Borreguillos aislados. Valorar grupo, ruta y alternativa en abrigo.', 'mid'],
-          ['F4', 'Bonancible · 17–21 nudos', 'Olas más largas y espuma. Exige experiencia o cambio de actividad.', 'mid'],
-          ['F5', 'Fresquito · 22–27 nudos', 'Mar gruesa. No apto para iniciación; revisar aplazamiento.', 'high'],
-          ['F6+', 'Fresco / Temporal · ≥28 nudos', 'Viento fuerte y oleaje peligroso. Cancelación operativa.', 'ext']
+          ['F0–F1', 'Calma · 0–5 nudos', 'Mar llano o rizado. Ventana ideal para snorkel, kayak y vuelo suave.', 'low', 1],
+          ['F2', 'Brisa ligera · 6–10 nudos', 'Olas pequeñas. Buenas condiciones de iniciación con control de vuelta.', 'low', 2],
+          ['F3', 'Brisa moderada · 11–16 nudos', 'Borreguillos aislados. Valorar grupo, ruta y alternativa en abrigo.', 'mid', 3],
+          ['F4', 'Bonancible · 17–21 nudos', 'Olas más largas y espuma. Exige experiencia o cambio de actividad.', 'mid', 4],
+          ['F5', 'Fresquito · 22–27 nudos', 'Mar gruesa. No apto para iniciación; revisar aplazamiento.', 'high', 5],
+          ['F6+', 'Fresco / Temporal · ≥28 nudos', 'Viento fuerte y oleaje peligroso. Cancelación operativa.', 'ext', 6]
         ]
       },
       {
         id: 'escalada',
         label: 'Escalada deportiva',
+        badge: 'Escala francesa de dificultad',
+        title: 'Grados deportivos · 3 a 9a+',
+        tip: 'El grado orienta sobre el paso más difícil o la continuidad de la vía, pero no mide la calidad de la roca ni el tipo de aseguramiento.',
+        image: 'assets/images/editorial/escalada.jpg',
+        imageAlt: 'Escalada deportiva en pared de roca',
+        ctaHref: 'articulo-destinos-escalada.html',
+        ctaLabel: 'Ver escuelas de escalada',
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V8l5-4 4 6 5-3v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="11" r="1.4" fill="currentColor"/><circle cx="14" cy="15" r="1.4" fill="currentColor"/></svg>',
         items: [
-          ['3–4+', 'Iniciación', 'Presas grandes, inclinación amable y aprendizaje del aseguramiento.', 'low'],
-          ['5–5+', 'Básico', 'Rutas más verticales que piden equilibrio, pies y calma.', 'low'],
-          ['6a–6b+', 'Intermedio', 'Presas menores, lectura de secuencia y continuidad moderada.', 'mid'],
-          ['6c–7a+', 'Avanzado', 'Exige fuerza de dedos, técnica precisa y gestión de caídas.', 'high'],
-          ['7b–8a+', 'Alto rendimiento', 'Entrenamiento específico, desplomes y gran exigencia técnica.', 'ext'],
-          ['8b–9a+', 'Élite', 'Grado reservado a escaladores de muy alto nivel.', 'ext']
+          ['3–4+', 'Iniciación', 'Presas grandes, inclinación amable y aprendizaje del aseguramiento.', 'low', 1],
+          ['5–5+', 'Básico', 'Rutas más verticales que piden equilibrio, pies y calma.', 'low', 2],
+          ['6a–6b+', 'Intermedio', 'Presas menores, lectura de secuencia y continuidad moderada.', 'mid', 3],
+          ['6c–7a+', 'Avanzado', 'Exige fuerza de dedos, técnica precisa y gestión de caídas.', 'high', 4],
+          ['7b–8a+', 'Alto rendimiento', 'Entrenamiento específico, desplomes y gran exigencia técnica.', 'ext', 5],
+          ['8b–9a+', 'Élite', 'Grado reservado a escaladores de muy alto nivel.', 'ext', 6]
         ]
       },
       {
         id: 'barrancos',
         label: 'Barrancos (v / a / I–VI)',
+        badge: 'Cotación francesa de descenso',
+        title: 'Vertical (v), acuático (a) y compromiso (I–VI)',
+        tip: 'La dificultad real se lee combinando las tres letras. Un caudal que sube tras tormentas transforma por completo un barranco sencillo.',
+        image: 'assets/images/editorial/formiga.webp',
+        imageAlt: 'Descenso de barrancos en cañón acuático',
+        ctaHref: 'articulo-destinos-barranquismo.html',
+        ctaLabel: 'Ver destinos de barranquismo',
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v10a4 4 0 0 0 8 0V4M4 19c2 1.2 4 1.2 6 0s4-1.2 6 0 4 1.2 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         items: [
-          ['v1–v2', 'Vertical baja', 'Rápeles cortos o destrepes sencillos; ideal para descubrir la cuerda.', 'low'],
-          ['v3–v4', 'Vertical media', 'Rápeles encadenados y maniobras que exigen control y ritmo.', 'mid'],
-          ['a1–a2', 'Acuático bajo', 'Poca corriente o caudal estacional; neopreno según temperatura.', 'low'],
-          ['a3–a4', 'Acuático medio', 'Corriente apreciable, saltos o toboganes que requieren valoración.', 'mid'],
-          ['a5–a7', 'Acuático alto', 'Caudal fuerte, movimientos de agua complejos y alto compromiso.', 'ext'],
-          ['I–VI', 'Compromiso', 'Duración, escapatorias y aislamiento del entorno (de I a VI).', 'high']
+          ['v1–v2', 'Vertical baja', 'Rápeles cortos o destrepes sencillos; ideal para descubrir la cuerda.', 'low', 1],
+          ['v3–v4', 'Vertical media', 'Rápeles encadenados y maniobras que exigen control y ritmo.', 'mid', 3],
+          ['a1–a2', 'Acuático bajo', 'Poca corriente o caudal estacional; neopreno según temperatura.', 'low', 2],
+          ['a3–a4', 'Acuático medio', 'Corriente apreciable, saltos o toboganes que requieren valoración.', 'mid', 4],
+          ['a5–a7', 'Acuático alto', 'Caudal fuerte, movimientos de agua complejos y alto compromiso.', 'ext', 6],
+          ['I–VI', 'Compromiso', 'Duración, escapatorias y aislamiento del entorno (de I a VI).', 'high', 5]
         ]
       }
     ];
@@ -823,15 +855,36 @@
     const tabs = document.createElement('div');
     tabs.className = 'scales-tabs';
     tabs.setAttribute('role', 'tablist');
+    const hero = document.createElement('div');
+    hero.className = 'scale-hero';
     const grid = document.createElement('div');
     grid.className = 'scales-grid';
     grid.setAttribute('role', 'tabpanel');
 
+    const meter = (level, tone) =>
+      `<div class="scale-meter" aria-label="Nivel ${level} de 6">${Array.from({ length: 6 }, (_, i) =>
+        `<span class="scale-meter__seg${i < level ? ` is-on is-${tone}` : ''}"></span>`
+      ).join('')}</div>`;
+
     const show = ds => {
       tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.scale === ds.id)));
-      grid.innerHTML = ds.items.map(([grade, title, desc, tone]) => `
+      hero.innerHTML = `
+        <figure class="scale-hero__media">
+          <img src="${ds.image}" alt="${ds.imageAlt}" loading="lazy" decoding="async">
+        </figure>
+        <div class="scale-hero__body">
+          <span class="scale-hero__badge">${ds.badge}</span>
+          <h3>${ds.title}</h3>
+          <p>${ds.tip}</p>
+          <a class="scale-hero__link" href="${ds.ctaHref}">${ds.ctaLabel} →</a>
+        </div>`;
+      grid.innerHTML = ds.items.map(([grade, title, desc, tone, level]) => `
         <article class="scale-card scale-card--${tone}">
-          <span class="scale-card__grade">${grade}</span>
+          <div class="scale-card__head">
+            <span class="scale-card__grade">${grade}</span>
+            <span class="scale-card__icon">${ds.icon}</span>
+          </div>
+          ${meter(level, tone)}
           <strong class="scale-card__title">${title}</strong>
           <p>${desc}</p>
         </article>`).join('');
@@ -848,7 +901,7 @@
     });
 
     show(datasets[0]);
-    host.append(tabs, grid);
+    host.append(tabs, hero, grid);
   }
 
   // 7. Fullscreen 5-slide presentation deck on proyecto-intermodular.html
