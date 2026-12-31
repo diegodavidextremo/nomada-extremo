@@ -10,7 +10,7 @@
     "href": "actividades.html",
     "columns": [
       [
-        "Descubrir",
+        "Catálogo",
         [
           "Actividades",
           "actividades.html"
@@ -25,7 +25,7 @@
         ]
       ],
       [
-        "Explorar",
+        "Formatos",
         [
           "Nómada Naturista",
           "naturistas.html"
@@ -54,10 +54,6 @@
         [
           "Formación GMN",
           "formacion-gmn.html"
-        ],
-        [
-          "Proyecto intermodular",
-          "proyecto-intermodular.html"
         ]
       ],
       [
@@ -84,7 +80,7 @@
       [
         "Criterio",
         [
-          "Seguridad",
+          "Seguridad y escalas",
           "seguridad.html"
         ],
         [
@@ -248,6 +244,9 @@
     'Preparar':['Prepare','Préparer','Vorbereiten','Preparare','Preparar','Voorbereiden'],
     'Proyecto':['Project','Projet','Projekt','Progetto','Projeto','Project'],
     'Descubrir':['Discover','Découvrir','Entdecken','Scoprire','Descobrir','Ontdekken'],
+    'Catálogo':['Catalog','Catalogue','Katalog','Catalogo','Catálogo','Catalogus'],
+    'Formatos':['Formats','Formats','Formate','Formati','Formatos','Formaten'],
+    'Seguridad y escalas':['Safety & scales','Sécurité et échelles','Sicherheit & Skalen','Sicurezza e scale','Segurança e escalas','Veiligheid en schalen'],
     'Explorar':['Explore','Explorer','Entdecken','Esplorare','Explorar','Verkennen'],
     'Curso activo':['Active year','Année active','Aktuelles Jahr','Anno attivo','Ano ativo','Actief jaar'],
     'Progresar':['Progress','Progresser','Fortschritt','Progresso','Progredir','Vooruitgang'],

@@ -116,7 +116,7 @@
 
   if (!document.querySelector('script[data-noext-global-search]')) {
     const searchScript = document.createElement('script');
-    searchScript.src = 'assets/js/global-search.js?v=20261013-1';
+    searchScript.src = 'assets/js/global-search.js?v=20261231-2';
     searchScript.defer = true;
     searchScript.dataset.noextGlobalSearch = 'runtime';
     document.body.appendChild(searchScript);
@@ -390,7 +390,7 @@
 
 // Carga la capa modular de animaciones sin obligar a duplicar imports en cada HTML.
 (function loadNoextEnhancementLayer(){
-  var version = '20261231-1';
+  var version = '20261231-2';
 
   ['navbar','ui-extras','interactive-enhancements'].forEach(function(name){
     var src = 'assets/js/' + name + '.js?v=' + version;

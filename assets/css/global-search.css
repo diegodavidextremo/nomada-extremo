@@ -4,11 +4,11 @@
 .nav-search-trigger__key{position:absolute;right:-3px;bottom:-3px;display:grid;place-items:center;width:17px;height:17px;color:#fff;font:700 .55rem/1 var(--sans,sans-serif);border:2px solid #18363f;border-radius:50%;background:var(--search-sand)}
 .nav-menu--architecture{gap:clamp(.25rem,.6vw,.65rem)!important}
 .nav-mega-parent{position:static!important}
-.nav-mega{position:absolute;z-index:20;top:calc(100% + 12px);left:50%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(880px,calc(100vw - 2rem));padding:16px;gap:10px;color:var(--search-ink);border:1px solid rgba(255,255,255,.65);border-radius:8px;background:rgba(251,250,247,.98);box-shadow:0 28px 70px rgba(7,25,26,.2);opacity:0;visibility:hidden;transform:translate(-50%,-8px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.nav-mega{position:absolute;z-index:20;top:calc(100% + 12px);left:50%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(880px,calc(100vw - 2rem));padding:16px;gap:10px;color:var(--search-ink);border:1px solid rgba(255,255,255,.65);border-radius:8px;background:#fbfaf7;box-shadow:0 28px 70px rgba(7,25,26,.2);opacity:0;visibility:hidden;transform:translate(-50%,-8px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
 .nav-mega--compact{grid-template-columns:repeat(2,minmax(0,1fr));width:min(650px,calc(100vw - 2rem))}
 .nav-mega-parent:hover>.nav-mega,.nav-mega-parent:focus-within>.nav-mega,.nav-mega-parent.is-open>.nav-mega{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .nav-mega section{min-width:0;padding:12px;border-radius:6px}.nav-mega__featured{background:rgba(30,74,107,.055)}
-.nav-mega__eyebrow{display:block;margin:0 0 7px;color:var(--search-sand);font:700 .62rem/1.2 var(--sans,sans-serif);letter-spacing:.16em;text-transform:uppercase}
+.nav-mega__eyebrow{display:block;margin:0 0 7px;padding-left:8px;color:var(--search-sand);font:700 .62rem/1.2 var(--sans,sans-serif);letter-spacing:.16em;text-transform:uppercase}
 .nav-mega a{display:block!important;min-height:0!important;padding:7px 8px!important;color:#4f5654!important;font:500 .76rem/1.35 var(--sans,sans-serif)!important;letter-spacing:0!important;text-transform:none!important;border-radius:4px}
 .nav-mega a:hover,.nav-mega a:focus-visible{color:var(--search-blue)!important;background:rgba(30,74,107,.065)}
 .nav-mega a strong{display:block;color:var(--search-ink);font-size:.84rem}.nav-mega a small{display:block;margin-top:3px;color:#707875;font-size:.7rem}

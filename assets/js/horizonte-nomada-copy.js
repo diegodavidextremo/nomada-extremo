@@ -60,7 +60,7 @@
       'principles.kicker': 'Criterio editorial',
       'principles.titleA': 'SOÑAR',
       'principles.titleB': 'CON LOS PIES EN EL SUELO',
-      'principles.p1Title': 'Sin acuerdos inventados.',
+      'principles.p1Title': 'Propuestas en estudio.',
       'principles.p1Text': 'Las marcas son referencias de afinidad, nunca patrocinadores confirmados.',
       'principles.p2Title': 'Sin datos de relleno.',
       'principles.p2Text': 'Modelos, fechas, presupuestos e imágenes solo aparecen cuando existe información fiable.',
@@ -85,7 +85,7 @@
       'preview.2Title': 'Bases y expediciones',
       'preview.2Text': 'Espacios, logística, viajes y documentales.',
       'preview.3Title': 'Alianzas con propósito',
-      'preview.3Text': 'Ideas de colaboración sin acuerdos inventados.',
+      'preview.3Text': 'Propuestas de colaboración para el estudio del proyecto.',
       'preview.4Title': 'Impacto a largo plazo',
       'preview.4Text': 'Accesibilidad, educación y sostenibilidad.'
     },
@@ -116,7 +116,7 @@
       'timeline.step3Title': 'Long term', 'timeline.step3Text': 'Design a connected base, expand expeditions and build a sustainable professional structure.',
       'timeline.step4Title': 'Decades-long vision', 'timeline.step4Text': 'Turn learning, territory, community and technology into lasting impact projects.',
       'principles.kicker': 'Editorial criteria', 'principles.titleA': 'DREAMING', 'principles.titleB': 'WITH FEET ON THE GROUND',
-      'principles.p1Title': 'No invented agreements.', 'principles.p1Text': 'Brands are affinity references, never confirmed sponsors.',
+      'principles.p1Title': 'Proposals under study.', 'principles.p1Text': 'Brands are affinity references, never confirmed sponsors.',
       'principles.p2Title': 'No filler data.', 'principles.p2Text': 'Models, dates, budgets and images only appear when reliable information exists.',
       'principles.p3Title': 'Real connections.', 'principles.p3Text': 'Each idea links to current areas it could improve: safety, school, equipment, travel, audiovisual or community.',
       'related.kicker': 'Keep exploring', 'related.titleA': 'FROM HORIZON', 'related.titleB': 'TO PROJECT',
@@ -128,7 +128,7 @@
       'preview.cta': 'Explore Nomad Horizon',
       'preview.1Title': 'Mobility and technology', 'preview.1Text': 'Vehicles, navigation, safety and production.',
       'preview.2Title': 'Bases and expeditions', 'preview.2Text': 'Spaces, logistics, travel and documentaries.',
-      'preview.3Title': 'Purposeful partnerships', 'preview.3Text': 'Collaboration ideas without invented agreements.',
+      'preview.3Title': 'Purposeful partnerships', 'preview.3Text': 'Collaboration proposals for project study.',
       'preview.4Title': 'Long-term impact', 'preview.4Text': 'Accessibility, education and sustainability.'
     }, nl: {"meta.title":"Nomad Horizon De toekomstvisie van NÓMADA EXTREMO","meta.description":"Nomad Horizon brengt de ideeën, technologieën, partnerschappen en projecten samen die de toekomstige evolutie van NÓMADA EXTREMO.","nav.home":"Start","nav.current":"Nomad Horizon","hero.kicker":"Langetermijnvisie","hero.titleA":"NOMAD","hero.titleB":"HORIZON","hero.lead":"De ideeën, technologieën, partnerschappen en dromen die de komende decennia van Nómada Extremo.","hero.note":"Een bewerkbare, realistische visie: toekomstige concepten, niet bevestigde aankopen, overeenkomsten of verbintenissen.","hero.primary":"Bestudeer concepten","hero.secondary":"Tijdlijn weergeven","intro.kicker":"Een verbonden toekomst","intro.titleA":"IDEEËN DIE","intro.titleB":"EEN ROUTE WORDEN","intro.p1":"Nomad Horizon organiseert de toekomstvisie van het merk: welke problemen elk idee kan oplossen, welke gebieden het zou kunnen verbinden en wat gevalideerd moet worden voordat het werkelijkheid wordt.","intro.p2":"Elk concept scheidt duidelijk inspiratie, ontwerp, onderzoek en prioriteit. De kaarten impliceren geen bestaande sponsoring, aankoop, faciliteit of partnerschap.","categories.kicker":"Acht richtingen","categories.titleA":"EEN MAP","categories.titleB":"VAN POSSITABEL 4","category.movilidad":"Mobiliteit en voertuigen","category.tecnologia":"Persoonlijke technologie","category.audiovisual":"Camera's en inhoud","category.alianzas":"Droompartnerschappen","category.bases":"Basissen en kampen","category.expediciones":"Expedities en bestemmingen","category.impacto":"Effectprojecten","category.timeline":"Visietijdlijn","explorer.kicker":"Conceptverkenner","explorer.titleA":"FILTER DE","explorer.titleB":"GEZICHTSVERMOGEN","explorer.lead":"Combineer categorie, horizon en status om te begrijpen hoe elk idee kan evolueren.","explorer.dataNote":"Lokale gegevens bewerken · geen externe diensten","filter.category":"Categorie","filter.horizon":"Horizon","filter.state":"Status","filter.all":"Alles","filter.viewLabel":"Weergavemodus","filter.grid":"Raster","filter.timeline":"Tijdlijn","filter.reset":"Filters wissen","empty.title":"Geen concepten komen overeen met deze combinatie.","empty.text":"Probeer een andere horizon of ontruim de filters.","timeline.kicker":"Visieroutekaart","timeline.titleA":"GROEIEN ZONDER","timeline.titleB":"OVERBELOVEND","timeline.step1Title":"Volgende stappen","timeline.step1Text":"Organiseer behoeften, vergelijk technologie, valideer lokale hulpmiddelen en sluit de huidige inhoud effectiever aan.","timeline.step2Title":"Middellange termijn","timeline.step2Text":"Beproef mobiliteit, toegankelijkheid, onderwijs, partnerschap en logistieke concepten tegen controleerbare criteria.","timeline.step3Title":"Lange termijn","timeline.step3Text":"Ontwerp een verbonden basis, breid expedities uit en bouw een duurzame professionele structuur.","timeline.step4Title":"Decades-lang zicht","timeline.step4Text":"Learning, territorium, gemeenschap en technologie veranderen in duurzame impactprojecten.","principles.kicker":"Editoriale criteria","principles.titleA":"DROMEN","principles.titleB":"MET VOETEN OP DE GROND","principles.p1Title":"Geen uitgevonden overeenkomsten.","principles.p1Text":"Merken zijn affiniteit referenties, nooit bevestigde sponsors.","principles.p2Title":"Geen vulgegevens.","principles.p2Text":"Modellen, data, budgetten en afbeeldingen verschijnen alleen wanneer betrouwbare informatie bestaat.","principles.p3Title":"Echte connecties.","principles.p3Text":"Elk idee dat verband houdt met de huidige gebieden zou kunnen verbeteren: veiligheid, school, apparatuur, reizen, audiovisuele of gemeenschap.","related.kicker":"Blijf verkennen.","related.titleA":"VANAF DE HORIZON","related.titleB":"PROJECTEREN","related.base":"Basis en kamp","related.baseText":"Ruimten, vloot en geleidelijke groei.","related.tech":"Technologie","related.techText":"Gereedschap toegepast op veiligheid en ervaring.","related.travel":"Reis","related.travelText":"Bestemmingen en avontuurlijke ramen.","related.project":"Voltooi project","related.projectText":"De volledige architectuur van Nómada Extremo.","preview.kicker":"Toekomstvisie","preview.lead":"Ideeën, technologieën, partnerschappen en dromen die de komende decennia van Nómada Extremo, zorgvuldig georganiseerd zonder onbevestigde overeenkomsten of middelen als reëel te presenteren.","preview.cta":"Nomad Horizon verkennen","preview.1Title":"Mobiliteit en technologie","preview.1Text":"Voertuigen, navigatie, veiligheid en productie.","preview.2Title":"Basissen en expedities","preview.2Text":"Ruimten, logistiek, reizen en documentaires.","preview.3Title":"Doelgerichte partnerschappen","preview.3Text":"Samenwerking ideeën zonder uitgevonden overeenkomsten.","preview.4Title":"Effect op lange termijn","preview.4Text":"Toegankelijkheid, onderwijs en duurzaamheid."},
     fr: {
@@ -170,7 +170,7 @@
       'preview.cta': 'Explorer Horizon Nomade',
       'preview.1Title': 'Mobilité et technologie', 'preview.1Text': 'Véhicules, navigation, sécurité et production.',
       'preview.2Title': 'Bases et expéditions', 'preview.2Text': 'Espaces, logistique, voyages et documentaires.',
-      'preview.3Title': 'Alliances utiles', 'preview.3Text': 'Idées de collaboration sans accords inventés.',
+      'preview.3Title': 'Alliances utiles', 'preview.3Text': 'Propositions de collaboration pour l’étude du projet.',
       'preview.4Title': 'Impact à long terme', 'preview.4Text': 'Accessibilité, éducation et durabilité.'
     },
     de: {
@@ -200,7 +200,7 @@
       'timeline.step3Title': 'Langfristig', 'timeline.step3Text': 'Eine vernetzte Basis entwerfen, Expeditionen erweitern und eine nachhaltige professionelle Struktur aufbauen.',
       'timeline.step4Title': 'Vision über Jahrzehnte', 'timeline.step4Text': 'Lernen, Region, Gemeinschaft und Technologie in Projekte mit dauerhafter Wirkung verwandeln.',
       'principles.kicker': 'Redaktionelle Kriterien', 'principles.titleA': 'TRÄUMEN', 'principles.titleB': 'MIT BODENHAFTUNG',
-      'principles.p1Title': 'Keine erfundenen Abkommen.', 'principles.p1Text': 'Marken sind Affinitätsreferenzen, niemals bestätigte Sponsoren.',
+      'principles.p1Title': 'Vorschläge in Prüfung.', 'principles.p1Text': 'Marken sind Affinitätsreferenzen, niemals bestätigte Sponsoren.',
       'principles.p2Title': 'Keine Fülldaten.', 'principles.p2Text': 'Modelle, Termine, Budgets und Bilder erscheinen nur bei verlässlichen Informationen.',
       'principles.p3Title': 'Echte Verbindungen.', 'principles.p3Text': 'Jede Idee verweist auf bestehende Bereiche, die sie verbessern könnte: Sicherheit, Schule, Ausrüstung, Reisen, Audiovisuelles oder Gemeinschaft.',
       'related.kicker': 'Weiter erkunden', 'related.titleA': 'VOM HORIZONT', 'related.titleB': 'ZUM PROJEKT',
@@ -212,7 +212,7 @@
       'preview.cta': 'Nomadenhorizont erkunden',
       'preview.1Title': 'Mobilität und Technologie', 'preview.1Text': 'Fahrzeuge, Navigation, Sicherheit und Produktion.',
       'preview.2Title': 'Basen und Expeditionen', 'preview.2Text': 'Räume, Logistik, Reisen und Dokumentarfilme.',
-      'preview.3Title': 'Sinnvolle Partnerschaften', 'preview.3Text': 'Kooperationsideen ohne erfundene Abkommen.',
+      'preview.3Title': 'Sinnvolle Partnerschaften', 'preview.3Text': 'Kooperationsvorschläge für die Projektstudie.',
       'preview.4Title': 'Langfristige Wirkung', 'preview.4Text': 'Barrierefreiheit, Bildung und Nachhaltigkeit.'
     },
     it: {
@@ -254,7 +254,7 @@
       'preview.cta': 'Esplora Orizzonte Nomade',
       'preview.1Title': 'Mobilità e tecnologia', 'preview.1Text': 'Veicoli, navigazione, sicurezza e produzione.',
       'preview.2Title': 'Basi e spedizioni', 'preview.2Text': 'Spazi, logistica, viaggi e documentari.',
-      'preview.3Title': 'Alleanze con uno scopo', 'preview.3Text': 'Idee di collaborazione senza accordi inventati.',
+      'preview.3Title': 'Alleanze con uno scopo', 'preview.3Text': 'Proposte di collaborazione per lo studio del progetto.',
       'preview.4Title': 'Impatto a lungo termine', 'preview.4Text': 'Accessibilità, istruzione e sostenibilità.'
     },
     pt: {
@@ -284,7 +284,7 @@
       'timeline.step3Title': 'Longo prazo', 'timeline.step3Text': 'Conceber uma base conectada, ampliar expedições e criar uma estrutura profissional sustentável.',
       'timeline.step4Title': 'Visão de décadas', 'timeline.step4Text': 'Transformar aprendizagem, território, comunidade e tecnologia em projetos de impacto duradouro.',
       'principles.kicker': 'Critério editorial', 'principles.titleA': 'SONHAR', 'principles.titleB': 'COM OS PÉS NO CHÃO',
-      'principles.p1Title': 'Sem acordos inventados.', 'principles.p1Text': 'As marcas são referências de afinidade, nunca patrocinadores confirmados.',
+      'principles.p1Title': 'Propostas em estudo.', 'principles.p1Text': 'As marcas são referências de afinidade, nunca patrocinadores confirmados.',
       'principles.p2Title': 'Sem dados de preenchimento.', 'principles.p2Text': 'Modelos, datas, orçamentos e imagens só aparecem quando existe informação fiável.',
       'principles.p3Title': 'Com ligações reais.', 'principles.p3Text': 'Cada ideia liga-se a áreas atuais que poderia melhorar: segurança, escola, material, viagens, audiovisual ou comunidade.',
       'related.kicker': 'Continue a explorar', 'related.titleA': 'DO HORIZONTE', 'related.titleB': 'AO PROJETO',
@@ -296,7 +296,7 @@
       'preview.cta': 'Explorar Horizonte Nómada',
       'preview.1Title': 'Mobilidade e tecnologia', 'preview.1Text': 'Veículos, navegação, segurança e produção.',
       'preview.2Title': 'Bases e expedições', 'preview.2Text': 'Espaços, logística, viagens e documentários.',
-      'preview.3Title': 'Alianças com propósito', 'preview.3Text': 'Ideias de colaboração sem acordos inventados.',
+      'preview.3Title': 'Alianças com propósito', 'preview.3Text': 'Propostas de colaboração para o estudo do projeto.',
       'preview.4Title': 'Impacto a longo prazo', 'preview.4Text': 'Acessibilidade, educação e sustentabilidade.'
     }
   };
