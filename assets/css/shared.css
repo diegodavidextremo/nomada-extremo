@@ -550,11 +550,12 @@ section .divisor + [class*="-grid"]{margin-top:clamp(1.6rem,3vw,2.4rem)!importan
 .logbook-insight-grid p,.logbook-map-stats p,.group-card p,.process-card p{font-size:.9rem!important;line-height:1.62!important;color:#3c5259!important}
 .nature-activities-grid article>span{margin-top:auto!important;align-self:flex-start!important}
 
-/* Balanced 3-col / 4-col symmetry for impact/pillars/deep grids */
+/* Balanced 3-col / 4-col symmetry for impact/pillars/deep/groups grids */
 .nature-deep-grid,.nature-pillars-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.nature-route-grid,.nature-activities-grid,.impact-metrics-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-@media(max-width:1024px){.nature-deep-grid,.nature-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.nature-route-grid,.nature-activities-grid,.impact-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:600px){.nature-deep-grid,.nature-pillars-grid,.nature-route-grid,.nature-activities-grid,.impact-metrics-grid{grid-template-columns:1fr!important}}
+.nature-route-grid,.nature-activities-grid,.impact-metrics-grid,.groups-grid--expanded{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:1024px){.nature-deep-grid,.nature-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.nature-route-grid,.nature-activities-grid,.impact-metrics-grid,.groups-grid--expanded{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.nature-deep-grid,.nature-pillars-grid,.nature-route-grid,.nature-activities-grid,.impact-metrics-grid,.groups-grid--expanded{grid-template-columns:1fr!important}}
+section[id],main [id]{scroll-margin-top:124px}
 
 /* Orphan card prevention on 7-card and 13-card 3-column grids */
 .grid-3>article:last-child:nth-child(3n+1),
