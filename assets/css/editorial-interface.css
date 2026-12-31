@@ -500,6 +500,68 @@ footer.footer-compact{background:#153740!important;padding:50px 0 26px!important
 #material-marcas-pro .reading-tools button.is-active{background:#1e4a6b;border-color:#1e4a6b;color:#fff}
 @media(max-width:960px){#brandProGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#brandProGrid .brand-pro-card--wide{grid-column:1/-1!important}}
 @media(max-width:600px){#brandProGrid{grid-template-columns:1fr!important}}
+/* Global design-system polish: uniform spacing, equal-height cards, balanced typography across all pages */
+.texto-compacto,.texto,.nomada-section-lead{color:#26393f!important;font-size:clamp(.98rem,1.15vw,1.06rem)!important;line-height:1.68!important;max-width:68ch}
+.bg-blanco p + [class*="-grid"],.bg-crema p + [class*="-grid"],.bg-cielo p + [class*="-grid"],
+section p + .grid-2,section p + .grid-3,section p + .grid-4,
+section p + .nature-deep-grid,section p + .nature-route-grid,section p + .nature-pillars-grid,
+section p + .nature-activities-grid,section p + .impact-metrics-grid,section p + .featured-article-grid,
+section p + .editorial-roadmap-grid,section p + .faq-premium-grid,section p + .credential-pro-grid,
+section p + .logbook-pro-grid,section p + .groups-program-grid,section p + .finance-scenario-grid,
+section p + .eco-commitment-grid,section p + .route-reference-grid,section p + .teacher-grid,
+section p + .rental-grid,section p + .equipment-status-grid,section p + .base-phase-grid,
+section p + .contact-hub-grid,section p + .leadership-grid,section p + .insurance-documentation__grid,
+section p + .weather-ref-grid,section p + .final-grid,section p + .tech-water-grid,section p + .viajes-grid,
+section .divisor + [class*="-grid"]{margin-top:clamp(1.6rem,3vw,2.4rem)!important}
+
+/* Equal card heights (eliminate jagged bottom edges from align-items:start) */
+.nature-deep-grid,.nature-route-grid,.nature-pillars-grid,.nature-activities-grid,
+.impact-metrics-grid,.groups-grid--expanded,.groups-program-grid,.finance-scenario-grid,
+.eco-commitment-grid,.route-reference-grid,.logbook-insight-grid,.logbook-map-stats,
+.faq-premium-grid,.credential-pro-grid,.logbook-pro-grid,.featured-article-grid,
+.editorial-roadmap-grid,.final-grid,.compact-grid,.grid-2,.grid-3,.grid-4,
+.process-grid,.group-process-grid,.equipment-status-grid,.rental-grid,
+.base-phase-grid,.contact-hub-grid,.leadership-grid,.teacher-grid,
+.school-overview__grid,.common-training__grid,.tech-water-grid,.viajes-grid,
+.insurance-documentation__grid,.weather-ref-grid{align-items:stretch!important}
+.nature-deep-grid>article,.nature-route-grid>article,.nature-pillars-grid>article,
+.nature-activities-grid>article,.impact-metrics-grid>article,.groups-grid--expanded .group-card,
+.groups-program-grid>article,.finance-scenario-grid>article,.eco-commitment-grid>article,
+.route-reference-grid>article,.logbook-insight-grid>article,.faq-premium-card,
+.credential-pro,.logbook-pro-grid>article,.featured-article-card,.roadmap-card,
+.final-card,.compact-grid>article,.process-card,.equipment-status-grid>article,
+.rental-grid>article,.base-phase-grid>article,.contact-hub-grid>article,
+.leadership-grid>article,.teacher-grid>article,.insurance-documentation__grid>article,
+.weather-ref-grid>article{height:100%!important;display:flex!important;flex-direction:column!important;align-self:stretch!important}
+
+/* Harmonized card heading / badge / body rhythm */
+.nature-route-grid article>span,.credential-pro-head span,.logbook-pro-top span,
+.logbook-pro-status span,.brand-pro-card>span,.featured-article-card>span{margin-bottom:.65rem!important;font-size:.7rem!important;letter-spacing:.07em!important;line-height:1.2!important;padding:.28rem .68rem!important}
+.nature-deep-grid h3,.nature-route-grid h3,.nature-pillars-grid h3,.nature-activities-grid h3,
+.impact-metrics-grid strong,.eco-commitment-grid strong,.route-reference-grid strong,
+.faq-premium-card h3,.credential-pro h3,.logbook-pro-grid h3,.featured-article-card h3,
+.groups-program-grid h3,.finance-scenario-grid h3,.group-card h3,.process-card h3{font-size:clamp(1.22rem,1.8vw,1.5rem)!important;line-height:1.12!important;margin:.15rem 0 .6rem!important;letter-spacing:.02em!important}
+.groups-grid--expanded .group-kicker,.process-card .step{margin-bottom:.6rem!important;font-size:.7rem!important;letter-spacing:.08em!important}
+.nature-deep-grid p,.nature-route-grid p,.nature-pillars-grid p,.nature-activities-grid p,
+.impact-metrics-grid span,.eco-commitment-grid p,.route-reference-grid span,
+.faq-premium-card p,.credential-pro p,.logbook-pro-grid p,.featured-article-card p,
+.logbook-insight-grid p,.logbook-map-stats p,.group-card p,.process-card p{font-size:.9rem!important;line-height:1.62!important;color:#3c5259!important}
+.nature-activities-grid article>span{margin-top:auto!important;align-self:flex-start!important}
+
+/* Balanced 3-col / 4-col symmetry for impact/pillars/deep grids */
+.nature-deep-grid,.nature-pillars-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.nature-route-grid,.nature-activities-grid,.impact-metrics-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:1024px){.nature-deep-grid,.nature-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.nature-route-grid,.nature-activities-grid,.impact-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.nature-deep-grid,.nature-pillars-grid,.nature-route-grid,.nature-activities-grid,.impact-metrics-grid{grid-template-columns:1fr!important}}
+
+/* Orphan card prevention on 7-card and 13-card 3-column grids */
+.grid-3>article:last-child:nth-child(3n+1),
+.editorial-gear-grid>article:last-child:nth-child(3n+1){grid-column:1/-1!important}
+
+/* Consistent breathing room above notice/disclaimer boxes after grids */
+[class*="-grid"] + .notice-card,[class*="-grid"] + .demo-inline-note,
+[class*="-grid"] + .territory-review-note,article + .notice-card,
+article + .demo-inline-note{margin-top:2rem!important}
 @media(max-width:900px){.weather-ref-grid--widgets{grid-template-columns:1fr}.unit-converters{grid-template-columns:1fr}}
 @media(max-width:520px){.marine-traffic{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.scale-hero{grid-template-columns:1fr;gap:12px}.scale-hero__body{padding:0 2px 4px}}
