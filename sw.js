@@ -1,5 +1,5 @@
 /* NÓMADA EXTREMO — Lightweight Service Worker for offline academic showcase */
-const CACHE_NAME = 'nomada-extremo-v20261231-2';
+const CACHE_NAME = 'nomada-extremo-v20261231-3';
 const CORE_ASSETS = [
   './',
   './index.html',
