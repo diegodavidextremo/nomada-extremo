@@ -299,26 +299,56 @@
     if (notes[0]) notes[0].innerHTML = `<strong>${copy.periodTitle}</strong> ${copy.periodBody}`;
     if (notes[1]) notes[1].innerHTML = `<strong>${copy.bftHighTitle}</strong> ${copy.bftHighBody}`;
 
-    // 4. Wind & Length converter headings and labels
+    // 4. Wind & Length converter headings, labels and live badge prefixes
+    const setLabelText = (input, text) => {
+      const label = input?.parentElement;
+      if (!label) return;
+      for (const node of label.childNodes) {
+        if (node.nodeType === 3 && node.textContent.trim()) {
+          node.textContent = text;
+          return;
+        }
+      }
+      label.insertBefore(document.createTextNode(text), input);
+    };
     const convs = document.querySelectorAll('#unit-converters .unit-conv-card');
     if (convs[0]) {
       const h = convs[0].querySelector('h4'); if (h) h.textContent = copy.windTitle;
       const p = convs[0].querySelector('p'); if (p) p.textContent = copy.windDesc;
-      const ktInp = convs[0].querySelector('[data-wind="kt"]');
-      if (ktInp && ktInp.parentElement?.firstChild) ktInp.parentElement.firstChild.textContent = copy.units.kt;
+      setLabelText(convs[0].querySelector('[data-wind="kt"]'), copy.units.kt);
+      const bftOut = convs[0].querySelector('#wind-bft-out');
+      if (bftOut && lang !== 'es') {
+        const bftWord = bftOut.textContent.match(/F\d+/);
+        if (bftWord) bftOut.textContent = `Beaufort ${bftWord[0]} · ${copy.windTitle.split('·')[0].trim()}`;
+      }
     }
     if (convs[1]) {
       const h = convs[1].querySelector('h4'); if (h) h.textContent = copy.lenTitle;
       const p = convs[1].querySelector('p'); if (p) p.textContent = copy.lenDesc;
-      ['m', 'ft', 'in'].forEach(k => {
-        const inp = convs[1].querySelector(`[data-len="${k}"]`);
-        if (inp && inp.parentElement?.firstChild) inp.parentElement.firstChild.textContent = copy.units[k];
-      });
+      ['m', 'ft', 'in'].forEach(k => setLabelText(convs[1].querySelector(`[data-len="${k}"]`), copy.units[k]));
+      const lenOut = convs[1].querySelector('#len-douglas-out');
+      if (lenOut && lang !== 'es') {
+        const dMatch = lenOut.textContent.match(/D\d+(?:–D\d+)?/);
+        if (dMatch) lenOut.textContent = `Douglas ${dMatch[0]}`;
+      }
     }
 
-    // 5. Marine widget stat labels & traffic light labels
+    // 5. Marine widget stat labels, sub-words & traffic light labels
     const mStats = document.querySelectorAll('#aguilas-marine-live .marine-stat span');
     mStats.forEach((el, i) => { if (copy.marineLabels[i]) el.textContent = copy.marineLabels[i]; });
+    const gustWords = { es: 'rachas', en: 'gusts', fr: 'rafales', de: 'Böen', it: 'raffiche', pt: 'rajadas', nl: 'stoten' };
+    const airWords = { es: 'Aire:', en: 'Air:', fr: 'Air :', de: 'Luft:', it: 'Aria:', pt: 'Ar:', nl: 'Lucht:' };
+    document.querySelectorAll('#aguilas-marine-live .marine-stat small').forEach(el => {
+      if (lang === 'es') return;
+      el.textContent = el.textContent
+        .replace(/rachas/g, gustWords[lang] || 'gusts')
+        .replace(/Aire:/g, airWords[lang] || 'Air:');
+    });
+    const mMeta = document.querySelector('#aguilas-marine-live .marine-meta span:last-child');
+    if (mMeta) {
+      const official = { es: 'Oficial', en: 'Official', fr: 'Officiel', de: 'Offiziell', it: 'Ufficiale', pt: 'Oficial', nl: 'Officieel' };
+      mMeta.textContent = `Open-Meteo Marine · ${official[lang] || 'Official'}: Portus`;
+    }
     document.querySelectorAll('#aguilas-marine-live .marine-pill').forEach((el, i) => {
       const b = el.querySelector('b');
       if (copy.acts[i] && el.firstChild) el.firstChild.textContent = copy.acts[i];

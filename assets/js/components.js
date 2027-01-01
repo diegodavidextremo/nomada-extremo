@@ -390,7 +390,7 @@
 
 // Carga la capa modular de animaciones sin obligar a duplicar imports en cada HTML.
 (function loadNoextEnhancementLayer(){
-  var version = '20270101-1';
+  var version = '20270101-2';
 
   ['navbar','ui-extras','interactive-enhancements','enhancements-i18n'].forEach(function(name){
     var src = 'assets/js/' + name + '.js?v=' + version;
