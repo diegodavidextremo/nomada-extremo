@@ -1305,7 +1305,6 @@
     initPilotCalculator();
     initTechScales();
     initAguilasMarineWidget();
-    initEditorialEnSummaries();
     initPresentationDeck();
     if (location.hash) {
       const id = decodeURIComponent(location.hash.slice(1));
